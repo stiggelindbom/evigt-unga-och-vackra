@@ -303,6 +303,31 @@
     },
     {
       "slappt": false,
+      "titel": "NATTEN ÄR VÅR ",
+      "info": "Ja, natten är vår",
+      "typ": "Radio Demo",
+      "spotify": "",
+      "fil": "natten-ar-var-3nb5.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "De Evigt Unga å Vackra",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House"
+      },
+      "datum": "2026-12-14T21:46:37.556Z",
+      "omslag": "omslag-dj-stigge.jpg",
+      "niva": {
+        "lufs": -10,
+        "topp": -0.3
+      }
+    },
+    {
+      "slappt": false,
       "titel": "Vilken härlig dag!",
       "info": "Reggaepop med strandkänsla.",
       "typ": "Demo Radio",
