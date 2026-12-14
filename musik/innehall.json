@@ -324,6 +324,32 @@
       "niva": {
         "lufs": -10,
         "topp": -0.3
+      },
+      "klipp": 87
+    },
+    {
+      "slappt": false,
+      "titel": "Natten är vår",
+      "info": "Ja, natten är vår",
+      "typ": "Dans Demo",
+      "spotify": "",
+      "fil": "natten-ar-var-7qln.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "DJ Stigge",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House"
+      },
+      "datum": "2026-12-14T21:53:01.988Z",
+      "omslag": "omslag-dj-stigge.jpg",
+      "niva": {
+        "lufs": -10.3,
+        "topp": -0.3
       }
     },
     {
