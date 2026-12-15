@@ -303,11 +303,11 @@
     },
     {
       "slappt": false,
-      "titel": "NATTEN ÄR VÅR ",
+      "titel": "DJ Stigges - Natten är vår (Stigges Vip) ",
       "info": "Ja, natten är vår",
-      "typ": "Radio Demo",
+      "typ": "Stigges Vip ",
       "spotify": "",
-      "fil": "natten-ar-var-3nb5.mp3",
+      "fil": "dj-stigges-natten-ar-var-stigges-vip-kfeg.mp3",
       "ladda": true,
       "kredit": {
         "artist": "De Evigt Unga å Vackra",
@@ -317,39 +317,13 @@
         "mixning": "Stig Lindbom",
         "mastering": "Stig Lindbom",
         "ar": "2026",
-        "genre": "House"
+        "genre": "Reggae swing"
       },
-      "datum": "2026-12-14T21:46:37.556Z",
+      "datum": "2026-12-15T20:25:18.790Z",
       "omslag": "omslag-dj-stigge.jpg",
       "niva": {
-        "lufs": -10,
-        "topp": -0.3
-      },
-      "klipp": null
-    },
-    {
-      "slappt": false,
-      "titel": "Natten är vår",
-      "info": "Ja, natten är vår",
-      "typ": "Dans Demo",
-      "spotify": "",
-      "fil": "natten-ar-var-7qln.mp3",
-      "ladda": true,
-      "kredit": {
-        "artist": "DJ Stigge",
-        "kompositor": "Stig Lindbom",
-        "textforfattare": "Stig Lindbom",
-        "producent": "Stig Lindbom",
-        "mixning": "Stig Lindbom",
-        "mastering": "Stig Lindbom",
-        "ar": "2026",
-        "genre": "House"
-      },
-      "datum": "2026-12-14T21:53:01.988Z",
-      "omslag": "omslag-dj-stigge.jpg",
-      "niva": {
-        "lufs": -10.3,
-        "topp": -0.3
+        "lufs": -10.9,
+        "topp": 0
       }
     },
     {
