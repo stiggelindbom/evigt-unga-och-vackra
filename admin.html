@@ -892,13 +892,13 @@
             <div class="fil">
               ${l.fil ? filStatus : `<span class="status">Ingen låtfil – spelas bara via Spotify</span>`}
               <button class="knapp kontur liten" type="button" data-ladda-upp ${uppladdning !== null ? "disabled" : ""}>${l.fil && filer.has(l.fil) ? "Byt låtfil" : "Ladda upp mp3/wav för nedladdning"}</button>
-              ${l.fil && filer.has(l.fil) ? `<button class="knapp kontur liten" type="button" data-video>🎬 Gör video</button>` : ""}
+              ${l.fil && filer.has(l.fil) ? `<button class="knapp kontur liten" type="button" data-video>🎬 Gör video</button>${scKnapp(l)}` : ""}
               ${l.fil ? `<label class="kryss"><input type="checkbox" data-falt="ladda" ${l.ladda ? "checked" : ""}> Får laddas ner</label>` : ""}
             </div>` : `
             <div class="fil">
               ${filStatus}
               <button class="knapp kontur liten" type="button" data-ladda-upp ${uppladdning !== null ? "disabled" : ""}>${l.fil && filer.has(l.fil) ? "Byt låtfil" : "Ladda upp mp3/wav"}</button>
-              ${l.fil && filer.has(l.fil) ? `<button class="knapp kontur liten" type="button" data-video>🎬 Gör video</button>` : ""}
+              ${l.fil && filer.has(l.fil) ? `<button class="knapp kontur liten" type="button" data-video>🎬 Gör video</button>${scKnapp(l)}` : ""}
               <label class="kryss"><input type="checkbox" data-falt="ladda" ${l.ladda ? "checked" : ""}> ${typeof l.klipp === "number" ? "Får laddas ner med kod (smakprov)" : "Får laddas ner"}</label>
               <button class="knapp gron liten" type="button" data-slapp-oppna style="margin-left:auto">🚀 Släpp låten</button>
             </div>
@@ -1417,6 +1417,7 @@
       }
       if (e.target.closest("[data-ladda-upp]")) { valjFil(i); }
       if (e.target.closest("[data-video]")) { oppnaVideo(data.latar[i]); return; }
+      if (e.target.closest("[data-soundcloud]")) { laggPaSoundcloud(data.latar[i]); return; }
       if (e.target.closest("[data-omslag]")) { bildFor = i; $("bildval").value = ""; $("bildval").click(); return; }
       if (e.target.closest("[data-omslag-bort]")) { delete data.latar[i].omslag; rita(); andrat(); return; }
       if (e.target.closest("[data-klipp-lyssna]")) { lyssnaKlipp(data.latar[i]); return; }
@@ -1490,6 +1491,44 @@
       if (/stigge/i.test(artist)) return "#DJStigge #clubmusic #dance #house #housemusic #dancefloor";
       if (/evigt unga/i.test(artist)) return "#DeEvigtUngaÅVackra #fest #sommarhit #svenskmusik";
       return "#" + String(artist).replace(/[^\p{L}\p{N}]/gu, "") + " #svenskmusik";
+    }
+    // ===== ☁️ SoundCloud: låten (mp3 från hemsidan) + titel, omslag, genre, taggar och beskrivning till Make =====
+    // Make-grenen "SoundCloud" filtrerar på typ = soundcloud (till_facebook/instagram/youtube = nej, så de andra vägarna hoppar över).
+    function scKnapp(l) {
+      const sc = l.soundcloud, kv = sc && kvitton[sc.id], url = kv?.lankar?.soundcloud;
+      if (url) return `<a class="knapp kontur liten" href="${esc(url)}" target="_blank" rel="noopener" title="Ligger ute på SoundCloud">☁️ På SoundCloud ↗</a>`;
+      const text = !sc ? "☁️ SoundCloud" : kv?.klar ? "☁️ Ute på SoundCloud" : Date.now() - new Date(sc.skickad) < 2 * 3600e3 ? "☁️ Väntar på SoundCloud…" : "☁️ Inget kvitto – skicka igen?";
+      return `<button class="knapp kontur liten" type="button" data-soundcloud title="Lägg upp låten på SoundCloud via Make">${text}</button>`;
+    }
+    async function laggPaSoundcloud(l) {
+      const url = hemlighet("make");
+      if (!url) return status(harValv() && !valv ? "Lås upp valvet (🔐 Valv & koder) så kan låten skickas till Make." : "Lägg in Make-webhooken i 🔐 Valvet först.", "fel");
+      const artist = artistFor(l), titel = utanArtist(l.titel);
+      if (l.soundcloud?.skickad && !confirm(`”${titel}” skickades till SoundCloud ${new Date(l.soundcloud.skickad).toLocaleString("sv-SE", { dateStyle: "medium", timeStyle: "short" })}. Skicka igen? Det blir en dubblett där.`)) return;
+      let publik = confirm(`Lägga upp ”${titel}” (${artist}) på SoundCloud?\n\nOK = publikt (alla kan lyssna)\nAvbryt = välj privat i stället`);
+      if (!publik && !confirm(`Lägga upp ”${titel}” som PRIVAT på SoundCloud (bara du ser den)?\n\nAvbryt = skicka inte alls`)) return;
+      const k = l.kredit || {};
+      const upphov = KREDIT.map(([r, namn]) => namnLista(k[r]).length ? `${namn}: ${namnLista(k[r]).join(", ")}` : "").filter(Boolean);
+      const lank = SIDA + "#lat-" + slugga(l.titel);
+      const id = `sc-${slugga(titel).slice(0, 40)}-${Date.now().toString(36).slice(-4)}`;
+      const abs = p => /^https?:/.test(p) ? p : SIDA + p.split("/").map(encodeURIComponent).join("/");
+      const falt = {
+        typ: "soundcloud", format: "ljud", id, titel, artist, datum: new Date().toISOString(),
+        media_url: abs("musik/" + l.fil), mime: "audio/mpeg",
+        omslag_url: abs(l.omslag ? (/^https?:/.test(l.omslag) ? l.omslag : "musik/" + l.omslag) : "assets/omslag.jpg"),
+        genre: k.genre || "", taggar: hashtaggar(artist).replace(/#/g, ""),
+        beskrivning: [l.info, l.info ? "" : null, ...upphov, "", "🎧 " + lank].filter(x => x !== null && x !== undefined).join("\n").trim(),
+        synlighet: publik ? "public" : "private", lank,
+        soundcloud: (artist === "De Evigt Unga å Vackra" ? data.lankar.soundcloud : data.artister.find(a => ren(a.namn) === artist)?.soundcloud) || "",
+        till_soundcloud: "ja", till_facebook: "nej", till_instagram: "nej", till_youtube: "nej"
+      };
+      status("Skickar låten till Make (SoundCloud)…");
+      try {
+        await fetch(url, { method: "POST", mode: "no-cors", body: new URLSearchParams(falt) });
+        l.soundcloud = { id, skickad: falt.datum, synlighet: falt.synlighet };
+        rita(); andrat(); await $("spara").onclick();
+        if (!osparat) status(`☁️ ”${titel}” är skickad till SoundCloud (${publik ? "publik" : "privat"}). Knappen visar länken när Make har skickat kvitto.`, "ok");
+      } catch (e) { status("Kunde inte skicka till Make: " + e.message, "fel"); }
     }
     // ===== 📅 Släppkampanj: hela marknadsföringen i kalendern med ett klick =====
     function kampanjForslag() {   // fredag minst 2 veckor fram (fredag = global släppdag)
@@ -3449,7 +3488,7 @@ ${poster.slice(0, 20).map(p => `<item>
       const lista = await gh(`/contents/status?ref=${GREN}`).catch(() => []);
       const namn = new Set((Array.isArray(lista) ? lista : []).filter(f => f.name.endsWith(".json")).map(f => f.name.slice(0, -5)));
       // läs innehållet bara för nya kvitton på inlägg som finns (för länkar och vilka kanaler)
-      for (const p of data.inlagg) {
+      for (const p of [...data.inlagg, ...data.latar.map(l => l.soundcloud).filter(Boolean)]) {
         if (!namn.has(p.id) || kvitton[p.id]) continue;
         try { const f = await gh(`/contents/status/${encodeURIComponent(p.id)}.json?ref=${GREN}`); kvitton[p.id] = JSON.parse(franBase64(f.content)); } catch {}
       }

@@ -25,7 +25,7 @@ jobs:
             const id = String(p.id || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 120);
             if (!id) { console.log("Inget id i kvittot"); process.exit(0); }
             const kanaler = {}, lankar = {};
-            for (const k of ["facebook", "instagram", "youtube", "tiktok"]) {
+            for (const k of ["facebook", "instagram", "youtube", "tiktok", "soundcloud"]) {
               if (p[k] !== undefined) kanaler[k] = String(p[k]).toLowerCase();
               if (p[k + "_url"]) lankar[k] = String(p[k + "_url"]);
             }
