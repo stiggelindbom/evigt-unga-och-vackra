@@ -305,7 +305,32 @@
       "slappt": false,
       "titel": "DJ Stigge - Villse bland miljoner ",
       "info": "Du fick nåt att vakna i mig",
-      "typ": "(Dec mix 1)",
+      "typ": "December mix 2",
+      "spotify": "",
+      "fil": "dj-stigge-villse-bland-miljoner-1gdr.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "DJ Stigge",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House"
+      },
+      "datum": "2026-12-16T09:12:48.370Z",
+      "omslag": "omslag-dj-stigge.jpg",
+      "niva": {
+        "lufs": -10.8,
+        "topp": 0
+      }
+    },
+    {
+      "slappt": false,
+      "titel": "DJ Stigge - Villse bland miljoner ",
+      "info": "Du fick nåt att vakna i mig",
+      "typ": "December mix 1",
       "spotify": "",
       "fil": "dj-stigge-villse-bland-miljoner-vgxc.mp3",
       "ladda": true,
