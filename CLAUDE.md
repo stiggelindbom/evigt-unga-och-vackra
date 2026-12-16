@@ -23,5 +23,6 @@ Bandsidan för De Evigt Unga å Vackra och DJ Stigge (Stig Lindbom). GitHub Page
 ## Bra att veta
 - Planerade inlägg skickas av `.github/workflows/planerade-inlagg.yml` (GitHub kör schemat ojämnt – väckarklocka via cron-job.org rekommenderas).
 - Make tar emot inlägg via webhook och skickar kvitto tillbaka (`status/<id>.json`, grön prick i backoffice).
+- MCP för inläggen (`mcp/`, körs på nbm-1 som https://mcp.devigtunga.se, installeras med `verktyg/installera-mcp.sh`). Fungerar också som väckarklocka för planerade inlägg.
 - AI-studion i backoffice använder fal.ai (nyckel i valvet). Research om modeller och priser: OneDrive-filen `AI-research – fal, Make, Suno (sammanfattning).md`.
 - Wifi-/Bluetooth-högtalare fördröjer ljudet – synka video med hörlurar.
