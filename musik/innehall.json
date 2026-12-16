@@ -307,7 +307,7 @@
       "info": "Du fick nåt att vakna i mig",
       "typ": "(Dec mix 1)",
       "spotify": "",
-      "fil": "",
+      "fil": "dj-stigge-villse-bland-miljoner-t0o9.mp3",
       "ladda": true,
       "kredit": {
         "artist": "De Evigt Unga å Vackra",
@@ -320,7 +320,11 @@
         "genre": "Reggae swing"
       },
       "datum": "2026-12-16T09:08:05.072Z",
-      "omslag": "omslag-dj-stigge.jpg"
+      "omslag": "omslag-dj-stigge.jpg",
+      "niva": {
+        "lufs": -11.1,
+        "topp": 0
+      }
     },
     {
       "slappt": false,
