@@ -6,6 +6,23 @@
 <description>Inlägg från De Evigt Unga å Vackra (för Facebook, Instagram och YouTube via Make)</description>
 <language>sv</language>
 <item>
+  <title>Natten är vår ✨</title>
+  <description>Natten är vår ✨
+Ny singel från DJ Stigge – ute 25 december!
+
+Smygtitta på videon på devigtunga.se
+Boka DJ Stigge: djstigge.se
+
+#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra</description>
+  <link>https://devigtunga.se</link>
+  <guid isPermaLink="false">2026-12-17-natten-ar-var-ko13</guid>
+  <pubDate>Thu, 17 Dec 2026 18:00:00 GMT</pubDate>
+  <category>DJ Stigge</category>
+  <category domain="format">staende</category>
+  <enclosure url="https://devigtunga.se/inlagg/2026-12-17-natten-ar-var-ko13.mp4" type="video/mp4" length="24411725"/>
+  <media:content url="https://devigtunga.se/inlagg/2026-12-17-natten-ar-var-ko13.mp4" medium="video" type="video/mp4"/>
+</item>
+<item>
   <title>Bollen är röd! 🔴 De Evigt Unga å Vackra</title>
   <description>Bollen är röd! 🔴 De Evigt Unga å Vackra
 
@@ -46,23 +63,6 @@ Lyssna gratis på devigtunga.se – länk i bion 🎧
   <category domain="format">staende</category>
   <enclosure url="https://devigtunga.se/inlagg/2026-10-25-ah-vilken-harlig-dag-de-evigt-unga-a-vac-g0yn.mp4" type="video/mp4" length="17216854"/>
   <media:content url="https://devigtunga.se/inlagg/2026-10-25-ah-vilken-harlig-dag-de-evigt-unga-a-vac-g0yn.mp4" medium="video" type="video/mp4"/>
-</item>
-<item>
-  <title>Natten är vår ✨</title>
-  <description>Natten är vår ✨
-Ny singel från DJ Stigge – ute 25 december!
-
-Smygtitta på videon på devigtunga.se
-Boka DJ Stigge: djstigge.se
-
-#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra</description>
-  <link>https://devigtunga.se</link>
-  <guid isPermaLink="false">2026-12-17-natten-ar-var-ko13</guid>
-  <pubDate>Thu, 17 Dec 2026 18:00:00 GMT</pubDate>
-  <category>DJ Stigge</category>
-  <category domain="format">staende</category>
-  <enclosure url="https://devigtunga.se/inlagg/2026-12-17-natten-ar-var-ko13.mp4" type="video/mp4" length="24411725"/>
-  <media:content url="https://devigtunga.se/inlagg/2026-12-17-natten-ar-var-ko13.mp4" medium="video" type="video/mp4"/>
 </item>
 </channel>
 </rss>
