@@ -845,6 +845,25 @@
       "media": "inlagg/2026-10-25-ah-vilken-harlig-dag-de-evigt-unga-a-vac-g0yn.mp4",
       "mime": "video/mp4",
       "storlek": 17216854
+    },
+    {
+      "id": "2026-12-17-natten-ar-var-ko13",
+      "datum": "2026-12-17T18:00:00.000Z",
+      "text": "Natten är vår ✨\nNy singel från DJ Stigge – ute 25 december!\n\nSmygtitta på videon på devigtunga.se\nBoka DJ Stigge: stigges.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-17-natten-ar-var-ko13.mp4",
+      "mime": "video/mp4",
+      "storlek": 24411725,
+      "format": "staende",
+      "planerad": "2026-12-17T18:00:00.000Z",
+      "vantar": true
     }
   ],
   "artister": [
