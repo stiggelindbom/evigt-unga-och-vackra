@@ -44,6 +44,9 @@
       --svart: #050509; --yta: #0e0e18; --yta2: #151526; --kant: #26264a;
       --cyan: #ff7ad9; --magenta: #ff1f8f; --lila: #9b3cff;
       --text: #eef0ff; --dampad: #9aa0c8;
+      /* namnen som den gemensamma radiodelen använder */
+      --guld: #ff4fb0; --guld-ljus: #ff9be0; --guld-mork: #6a3fd0; --kol: #0e0e18; --spotify: #1ed760; --fb: #1877f2;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -112,56 +115,240 @@
     .kort h3 { font-size: 1.7rem; margin: 10px 0 6px; }
     .kort p { margin: 0; color: var(--dampad); font-size: .95rem; }
 
-    /* Musik */
-    .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .spar { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 14px; background: var(--yta); border: 1px solid var(--kant); border-radius: 14px; padding: 10px 14px 10px 10px; transition: border-color .15s, background .15s; }
-    .spar:hover { border-color: var(--lila); background: var(--yta2); }
-    .spar b, .spar small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .spar small { display: block; }
-    .spar.aktiv { border-color: var(--cyan); box-shadow: 0 0 20px rgba(255,122,217,.18); }
-    .spar.markerad { border-color: var(--magenta); box-shadow: 0 0 24px rgba(255,31,143,.3); }
-    .spar .bild { position: relative; width: 52px; height: 52px; border-radius: 10px; overflow: hidden; background: var(--yta2); }
-    .spar .bild img { width: 100%; height: 100%; object-fit: cover; }
-    .spar .bild button, .spar .bild a { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.35); border: 0; color: #fff; cursor: pointer; }
-    .spar .bild svg { width: 24px; height: 24px; fill: currentColor; }
-    .spar b { display: block; }
-    .spar small { color: var(--dampad); }
-    .spar .hoger { display: flex; gap: 8px; justify-content: flex-end; }
+    /* Radion, låtlistan, dialogerna och minispelaren: samma uppbyggnad som på devigtunga.se, i DJ Stigges färger */
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    [hidden] { display: none !important; }
+    :where(.studio, .listor, dialog, .minispelare, .vanner) :where(p, h3, h4, ol, ul) { margin: 0; padding: 0; }
+    /* Radio */
+    .radio {
+      display: grid; grid-template-columns: 340px 1fr; gap: 32px; align-items: start;
+    }
+    .studio {
+      position: sticky; top: 80px;
+      background: linear-gradient(160deg, #1c1230, #0a0a14);
+      border: 1px solid var(--kant); border-radius: 14px; padding: 22px; text-align: center;
+    }
+    .studio .omslag { position: relative; border-radius: 10px; overflow: hidden; }
+    .studio .omslag img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+    img.som-logga { object-fit: contain !important; padding: 14%; background: radial-gradient(circle at 50% 45%, #26264a, #0b0a08 75%); }   /* vännens logga visas hel, inte beskuren */
+    #miniBild.som-logga { padding: 4px; }
+    .live {
+      position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 6px;
+      background: rgba(0,0,0,.75); padding: 4px 10px; border-radius: 999px;
+      font-family: "Bebas Neue", sans-serif; font-size: .75rem; letter-spacing: .15em; color: var(--guld);
+    }
+    .live i { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; }
+    .spelar .live i { animation: blink 1.2s infinite; }
+    @keyframes blink { 50% { opacity: .2; } }
+    .studio .etikett { margin-top: 16px; font-family: "Bebas Neue", sans-serif; letter-spacing: .2em; font-size: .75rem; color: var(--guld-mork); }
+    .studio h3 { font-family: "Bebas Neue", sans-serif; text-transform: uppercase; font-size: 1.4rem; color: var(--guld-ljus); line-height: 1.25; text-wrap: balance; }
+    .studio .reglage { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; }
+    .rund { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--kant); }
+    .rund:hover { border-color: var(--guld); color: var(--guld); }
+    .rund.stor { width: 64px; height: 64px; border: 0; background: linear-gradient(135deg, var(--guld-ljus), var(--guld), var(--guld-mork)); color: var(--svart); box-shadow: 0 0 25px rgba(255,31,143,.4); }
+    .rund.pa { color: var(--guld); border-color: var(--guld); }
+    .rund svg { width: 20px; height: 20px; fill: currentColor; }
+    .rund.stor svg { width: 28px; height: 28px; }
+    .tidslinje { margin-top: 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-size: .8rem; color: var(--dampad); font-variant-numeric: tabular-nums; }
+    input[type=range] { width: 100%; accent-color: var(--guld); }
+    .spektrum { display: block; width: 100%; height: 40px; margin-top: 12px; }
+    @keyframes hoppa { 50% { height: 24px; } }
+
+    .listor { display: grid; gap: 32px; min-width: 0; }
+    .listrubrik { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--kant); padding-bottom: 8px; }
+    .listrubrik h3 { font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--guld); font-size: 1.1rem; }
+    .listrubrik small { color: var(--dampad); }
+    .lista { list-style: none; display: grid; gap: 10px; }
+    .spotify-lank { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--spotify); color: var(--spotify); text-decoration: none; white-space: nowrap; }
+    .spotify-lank:hover { background: var(--spotify); color: #000; }
+    .spar .sp { color: var(--spotify); border-color: rgba(30,215,96,.5); }
+    .spar .sp:hover { color: #000; background: var(--spotify); border-color: var(--spotify); }
+    .spar.slappt.aktiv { border-color: var(--spotify); background: #10241a; }
+    .sp-spelare { grid-column: 1 / -1; width: 100%; height: 152px; border: 0; border-radius: 12px; }
+    .spar {
+      display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center;
+      padding: 12px 14px; border-radius: 10px; background: var(--yta); border: 1px solid var(--kant);
+      transition: border-color .2s, background .2s;
+    }
+    .spar:hover { border-color: var(--guld-mork); }
+    .spar.aktiv { border-color: var(--guld); background: #22143a; }
+    .spar.saknas { opacity: .5; }
+    .spar .spela { width: 44px; height: 44px; }
+    .spar .namn { min-width: 0; }
+    .spar .namn.med-bild { display: flex; align-items: center; gap: 12px; }
+    .spar .namn.med-bild > div { min-width: 0; }
+    .tumme { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px var(--kant); }
+    .spar .namn b { display: block; font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .03em; color: var(--guld-ljus); font-weight: 500; }
+    .spar .namn small { color: var(--dampad); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .spar .hoger { display: flex; gap: 8px; align-items: center; }
+    .tagg { font-size: .72rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--guld-mork); color: var(--guld); white-space: nowrap; }
+    .ladda { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--guld); color: var(--guld); text-decoration: none; }
+    .ladda:hover { background: var(--guld); color: var(--svart); }
+    .ladda svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .sp-ram { margin-top: 14px; border-radius: 12px; overflow: hidden; }
+    .sp-ram iframe { display: block; border-radius: 12px; }
+    .sp-ram.blinka { animation: spBlink 1s ease-in-out 3; box-shadow: 0 0 0 2px var(--spotify); }
+    @keyframes spBlink { 50% { box-shadow: 0 0 0 4px var(--spotify), 0 0 24px rgba(30,215,96,.6); } }
+    .sp-tips { margin-top: 8px; font-size: .85rem; color: var(--spotify); }
+    .studio.via-spotify .live { color: var(--spotify); }
+    .kod-falt { width: 100%; padding: 12px 14px; border-radius: 999px; border: 1px solid var(--guld-mork); background: #0f0e0b; color: var(--text); font: inherit; text-align: center; letter-spacing: .15em; }
+    .kod-falt:focus { outline: none; border-color: var(--guld); }
+    .kod-fel { color: #f87171; margin: 8px 0 0; }
+    .dela-knapp svg { width: 14px; height: 14px; fill: currentColor; display: block; margin: auto; }
+    .spar.delad { border-color: var(--guld); box-shadow: 0 0 0 2px var(--guld), 0 0 30px rgba(255,31,143,.3); }
+    /* mobil: inget får bli bredare än skärmen */
+    .radio { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+    .studio, .listor, .spar .namn, .spar .hoger { min-width: 0; }
+    .studio .reglage { flex-wrap: wrap; }
+    .ladda { white-space: nowrap; }
+    @media (max-width: 860px) { .radio { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) {
+      .studio { padding: 16px; }
+      .studio .reglage { gap: 8px; }
+      .studio .rund { width: 40px; height: 40px; }
+      .studio .rund.stor { width: 56px; height: 56px; }
+      .spar { padding: 10px; gap: 10px; }
+      .spar .hoger { flex-wrap: wrap; gap: 6px; }
+      .spar .hoger .spotify-lank, .spar .hoger .ladda { padding: 5px 10px; font-size: .75rem; }
+      .mobil-dold, .spar.slappt .tagg { display: none; }
+      .listrubrik { flex-wrap: wrap; }
+      .minispelare { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; }
+      .minispelare img { width: 44px; height: 44px; }
+    }
+    .stationer { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px; }
+    .station { font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--kant); color: var(--dampad); }
+    .station.pa { border-color: var(--guld); color: var(--svart); background: var(--guld); }
+    .studio.via-station .tidslinje, .studio.via-station #mixKnapp, .studio.via-station #blanda, .studio.via-station #delaNu { visibility: hidden; }
+    .studio.via-station .live { color: #ff5a5a; }
+    .spelar-val { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 6px; }
+    .volym { margin-right: auto; flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; color: var(--dampad); }
+    .volym[hidden] { display: none; }
+    .volym button { display: grid; place-items: center; width: 26px; height: 26px; color: inherit; }
+    .volym button:hover { color: var(--guld); }
+    .volym svg { width: 18px; height: 18px; fill: currentColor; }
+    .volym input { width: 100%; min-width: 40px; max-width: 90px; }
+    .mix-knapp { white-space: nowrap; }
+    .studio.via-spotify .volym { opacity: .35; pointer-events: none; }   /* Spotify-rutan styr sin egen volym */
+    .mix-knapp { font-size: .72rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--kant); color: var(--dampad); font-family: "Bebas Neue", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+    .mix-knapp.pa { border-color: var(--guld); color: var(--guld); }
+    .kredit-lank { margin-top: 4px; font-size: .78rem; color: var(--dampad); text-decoration: underline; text-underline-offset: 3px; }
+    .kredit-lank:hover { color: var(--guld); }
+    .info-knapp { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--kant); color: var(--dampad); font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: .85rem; flex-shrink: 0; }
+    .info-knapp:hover { border-color: var(--guld); color: var(--guld); }
+    .kryss-stang { position: absolute; top: 14px; right: 16px; color: var(--dampad); font-size: 1.1rem; }
+    .kryss-stang:hover { color: var(--text); }
+    .kredit-rad.med-knapp { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .kredit-rad.med-knapp > div { display: grid; }
+    .folj { padding: 5px 16px; border-radius: 999px; border: 1px solid var(--dampad); color: var(--text); text-decoration: none; font-size: .85rem; font-weight: 600; }
+    .folj:hover { border-color: var(--text); transform: scale(1.04); }
+    .kredit-ruta { position: relative; max-height: 85vh; overflow-y: auto; width: min(440px, 92vw); padding: 24px; border-radius: 16px; background: linear-gradient(160deg, #1c1230, #0a0a14); border: 1px solid var(--guld-mork); display: grid; gap: 4px; }
+    .kredit-ruta h3 { font-family: "Bebas Neue", sans-serif; font-weight: 400; color: var(--guld); font-size: 2rem; }
+    .kredit-ruta .kredit-titel { color: var(--dampad); font-size: .9rem; margin-bottom: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--kant); }
+    .kredit-ruta h4 { font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--guld-mork); margin-top: 14px; font-weight: 500; }
+    .kredit-rad { padding: 6px 0; border-bottom: 1px solid #26264a; display: grid; }
+    .kredit-rad b { font-weight: 600; }
+    .kredit-rad small { color: var(--dampad); }
+    .kredit-fot { margin-top: 12px; font-size: .8rem; color: var(--dampad); }
+    .kredit-ruta .stang { margin-top: 14px; color: var(--dampad); text-decoration: underline; justify-self: center; }
+
+    /* Fast spelare längst ner */
+    .minispelare {
+      position: fixed; inset: auto 0 0 0; z-index: 30;
+      display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center;
+      padding: 10px 16px; background: rgba(8,8,16,.96); border-top: 1px solid var(--guld-mork);
+      backdrop-filter: blur(8px);
+    }
+    .minispelare img { width: 52px; height: 52px; border-radius: 6px; object-fit: cover; }
+    .minispelare .info { min-width: 0; }
+    .minispelare .info small { font-family: "Bebas Neue", sans-serif; letter-spacing: .15em; font-size: .7rem; color: var(--guld-mork); }
+    .minispelare .info b { display: block; font-family: "Bebas Neue", sans-serif; text-transform: uppercase; color: var(--guld-ljus); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .minispelare .reglage { display: flex; gap: 8px; }
+    .minispelare .rund.stor { width: 48px; height: 48px; }
+    .minispelare .framsteg { position: absolute; top: -1px; left: 0; height: 2px; background: var(--guld); width: 0; }
+
+    .vanner { margin-top: 28px; display: grid; gap: 10px; justify-items: center; }
+    .vanner-rubrik { font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--guld-mork); }
+    .vanner-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .van { display: grid; place-items: center; height: 54px; min-width: 54px; padding: 6px 14px; border-radius: 12px;
+           background: rgba(0,0,0,.55); border: 1px solid var(--kant); text-decoration: none; color: var(--text);
+           transition: transform .2s, border-color .2s; backdrop-filter: blur(4px); }
+    .van:hover { transform: translateY(-2px); border-color: var(--guld); }
+    .van img { max-height: 40px; max-width: 120px; object-fit: contain; display: block; }
+    .van span { font-family: "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+    .knapp.spotify { background: var(--spotify); color: #000; box-shadow: 0 0 20px rgba(30,215,96,.35); }
+    .knapp.fb { background: var(--fb); color: #fff; box-shadow: 0 0 20px rgba(24,119,242,.35); }
+    .knapp.ig { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); color: #fff; box-shadow: 0 0 20px rgba(221,42,123,.35); }
+    .socialt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+    .fb-ram iframe { width: 100%; height: 640px; border: 0; border-radius: 12px; background: #fff; display: block; }
+    .kol { display: grid; gap: 24px; min-width: 0; }
+    .sc-ram iframe { width: 100%; height: 300px; border: 0; border-radius: 12px; display: block; }
+    .knapp.sc { background: #ff5500; color: #fff; box-shadow: 0 0 20px rgba(255,85,0,.35); }
+    .ig-kort { display: grid; gap: 14px; place-items: center; text-align: center; padding: 32px 20px; border-radius: 12px; border: 1px solid var(--kant); background: var(--yta); min-height: 300px; }
+    .ig-kort img { width: 120px; border-radius: 50%; box-shadow: 0 0 0 3px #dd2a7b; }
+    .fb-kort img { box-shadow: 0 0 0 3px var(--fb); }
+    .yt-kort img { box-shadow: 0 0 0 3px #ff0033; }
+    .knapp.yt { background: #ff0033; color: #fff; box-shadow: 0 0 20px rgba(255,0,51,.35); }
+    #fbFlode { display: grid; gap: 24px; }
+    .slappt-listor { max-width: 760px; margin: 0 auto 28px; text-align: left; }
+    .spotify-ram { max-width: 760px; margin: 0 auto 28px; border-radius: 14px; overflow: hidden; }
+    .spotify-ram iframe { width: 100%; height: 452px; border: 0; display: block; }
+    .tomt { max-width: 560px; margin: 0 auto 28px; padding: 28px; border: 1px dashed var(--kant); border-radius: 14px; color: var(--dampad); }
+    .dela-pil { margin-left: 12px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--guld); color: var(--guld); flex: none; }
+    .dela-pil:hover { background: var(--guld); color: var(--svart); }
+    .dela-pil svg { width: 16px; height: 16px; fill: currentColor; }
+    .qr-ruta { position: relative; display: grid; justify-items: center; gap: 12px; background: #120c20; border: 1px solid var(--kant); border-radius: 16px; padding: 28px 24px 22px; text-align: center; width: min(340px, 92vw); }
+    .qr-ruta h3 { font-family: "Bebas Neue", sans-serif; font-weight: 400; color: var(--guld); font-size: 2rem; }
+    .qr-ruta img { width: min(240px, 70vw); aspect-ratio: 1; border-radius: 12px; box-shadow: 0 0 30px rgba(255,31,143,.3); image-rendering: pixelated; }
+    .qr-ruta small { color: var(--dampad); }
+    .qr-ruta .knappar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    /* Dialoger */
+    dialog { border: 0; background: transparent; max-width: 95vw; max-height: 95vh; margin: auto; color: var(--text); }
+    dialog::backdrop { background: rgba(0,0,0,.88); }
+    #visare img { max-height: 90vh; border-radius: 8px; }
+    .grind {
+      width: min(440px, 92vw); padding: 28px 24px; border-radius: 16px; text-align: center;
+      background: linear-gradient(160deg, #1c1230, #0a0a14); border: 1px solid var(--guld-mork);
+    }
+    .grind h3 { font-family: "Bebas Neue", sans-serif; font-weight: 400; color: var(--guld); font-size: 2.4rem; line-height: 1.1; }
+    .grind p { color: var(--dampad); margin: 10px 0 20px; }
+    .grind .steg { display: grid; gap: 10px; }
+    .grind .knapp { justify-content: center; width: 100%; }
+    .grind .knapp.klar::after { content: " ✓"; }
+    .grind .knapp[aria-disabled=true] { opacity: .4; pointer-events: none; }
+    .grind .stang { margin-top: 14px; color: var(--dampad); font-size: .9rem; text-decoration: underline; }
+    @media (max-width: 860px) {
+      .radio { grid-template-columns: 1fr; }
+      .studio { position: static; max-width: 420px; margin: 0 auto; width: 100%; }
+    }
+    @media (max-width: 760px) {
+      .spar { grid-template-columns: 44px 1fr; }
+      .spar .hoger { grid-column: 2; }
+    }
+    /* DJ-anpassningar */
+    body { padding-bottom: 84px; }
+    .studio { top: 84px; border-radius: 22px; background: linear-gradient(135deg, rgba(155,60,255,.2), rgba(255,31,143,.12)), var(--yta); box-shadow: 0 20px 70px rgba(155,60,255,.2); }
+    .studio h3 { font-size: 1.9rem; letter-spacing: .04em; }
+    .studio .omslag { border-radius: 16px; }
+    .rund.stor, .minispelare .rund.stor { background: linear-gradient(135deg, var(--magenta), var(--lila)); color: #fff; box-shadow: 0 0 26px rgba(255,31,143,.45); }
+    .spar { border-radius: 14px; }
+    .spar .namn b { font-family: Inter, sans-serif; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 1rem; color: var(--text); }
+    .listrubrik h3 { font-size: 1.6rem; letter-spacing: .06em; }
+    .station { font: 800 .7rem Inter, sans-serif; letter-spacing: .12em; }
+    .station.pa { color: #fff; background: linear-gradient(135deg, var(--magenta), var(--lila)); }
+    .mix-knapp, .tagg, .live, .studio .etikett, .minispelare .info small { font-family: Inter, sans-serif; font-weight: 800; }
+    .grind h3, .qr-ruta h3, .kredit-ruta h3 { font-size: 2.2rem; letter-spacing: .04em; }
+    .grind .knapp, .knapp.spotify, .knapp.fb, .knapp.ig, .knapp.sc, .knapp.yt { box-shadow: none; }
+    .knapp.sc { background: #ff5500; color: #fff; } .knapp.yt { background: #ff0033; color: #fff; }
+    .kod-falt { color: var(--text); }
+    .dela-pil { flex: none; }
+    .hero .vanner { margin-top: 30px; }
+    .socialt-grid:empty, .socialt-grid:not(:has(.ig-kort, iframe)) { display: none; }
+    .foljrad { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--kant); color: var(--text); background: transparent; text-decoration: none; font: 600 .8rem Inter, sans-serif; cursor: pointer; white-space: nowrap; }
     .pill:hover { border-color: var(--cyan); }
-    .pill.ladda { border-color: var(--magenta); color: #fff; }
     .tomt { color: var(--dampad); }
-    .musik-grid { display: grid; grid-template-columns: 370px 1fr; gap: 34px; align-items: start; }
-    .radio { position: sticky; top: 84px; display: grid; gap: 18px; background: linear-gradient(135deg, rgba(155,60,255,.18), rgba(255,31,143,.12)), var(--yta); border: 1px solid var(--kant); border-radius: 22px; padding: 22px; box-shadow: 0 20px 70px rgba(155,60,255,.2); }
-    .radio-bild { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #000 radial-gradient(60% 60% at 50% 40%, rgba(255,31,143,.35), transparent 70%); display: grid; place-items: center; }
-    .radio-bild img { width: 100%; height: 100%; object-fit: cover; }
-    .radio-bild img.logga { object-fit: contain; padding: 14px; }
-    .onair { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.6); font: 800 .7rem Inter, sans-serif; letter-spacing: .12em; }
-    .onair i { width: 8px; height: 8px; border-radius: 50%; background: #555; }
-    .radio.spelar .onair i { background: var(--magenta); box-shadow: 0 0 10px var(--magenta); animation: blink 1.2s infinite; }
-    @keyframes blink { 50% { opacity: .3; } }
-    .radio-info { display: grid; gap: 10px; min-width: 0; }
-    .radio-info small { color: var(--magenta); font-weight: 800; letter-spacing: .18em; }
-    .radio-info b { font: 400 clamp(1.6rem, 4vw, 2.4rem)/1.05 "Bebas Neue", sans-serif; letter-spacing: .04em; overflow-wrap: anywhere; }
-    .radio-tid { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-size: .8rem; color: var(--dampad); font-variant-numeric: tabular-nums; }
-    .radio-knappar { display: flex; align-items: center; justify-content: center; gap: 14px; }
-    .rund { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--kant); background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; }
-    .rund svg { width: 20px; height: 20px; fill: currentColor; }
-    .rund.stor { width: 60px; height: 60px; border: 0; background: linear-gradient(135deg, var(--magenta), var(--lila)); box-shadow: 0 0 26px rgba(255,31,143,.45); }
-    .rund.stor svg { width: 28px; height: 28px; }
-    .rund[aria-pressed="true"] { border-color: var(--magenta); color: var(--magenta); }
-    input[type=range] { accent-color: var(--magenta); padding: 0; border: 0; background: none; }
-    #volym { width: 84px; margin-left: auto; }
-    .stationer { display: flex; flex-wrap: wrap; gap: 6px; }
-    .station { font: 800 .7rem Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--kant); background: transparent; color: var(--dampad); cursor: pointer; }
-    .station.pa { border-color: var(--magenta); background: linear-gradient(135deg, var(--magenta), var(--lila)); color: #fff; }
-    .radio-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .radio-extra .pill.pa { border-color: var(--magenta); color: #fff; background: rgba(255,31,143,.18); }
-    .radio.via-station .radio-tid, .radio.via-station #blanda, .radio.via-station #forra, .radio.via-station #mixKnapp { visibility: hidden; }
-    .lista-rubrik { font-size: 1.9rem; margin: 0 0 14px; }
-    .lista .grupp { font-family: "Bebas Neue", sans-serif; font-size: 1.5rem; letter-spacing: .06em; color: var(--cyan); margin: 18px 0 2px; }
-    .lista .grupp:first-child { margin-top: 0; }
-    .folj { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    @media (max-width: 480px) { .spar .tagg { display: none; } }
 
     /* Senaste nytt */
     .inlagg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 18px; }
@@ -172,8 +359,6 @@
     .inlagg div { padding: 18px 20px; display: grid; gap: 10px; align-content: center; }
     .inlagg p { margin: 0; white-space: pre-line; font-size: .95rem; }
     .inlagg small { color: var(--magenta); font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; order: -1; }
-    .spotify-folj { margin-top: 22px; border-radius: 14px; overflow: hidden; }
-    .spotify-folj iframe { width: 100%; height: 152px; border: 0; display: block; }
 
     /* Om */
     .om { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
@@ -223,20 +408,10 @@
     footer a { color: var(--text); text-decoration: none; }
     .bandet { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 999px; border: 1px solid #5c4a1c; color: #f5c518 !important; font-weight: 600; }
 
-    @media (max-width: 940px) {
-      .musik-grid { grid-template-columns: 1fr; }
-      .radio { position: static; }
-      .radio-bild { width: min(240px, 70%); margin: 0 auto; }
-    }
     @media (max-width: 760px) {
       nav ul { display: none; }
       .om { grid-template-columns: 1fr; }
       form { grid-template-columns: 1fr; padding: 18px; }
-      .radio { padding: 16px; }
-      #volym { display: none; }
-      .spar { gap: 12px; padding-right: 10px; }
-      .spar .ladda span { display: none; }
-      .spar .ladda { padding: 6px 11px; }
       section { padding: 56px 0; }
       .inlagg { grid-template-columns: 1fr; }
       .inlagg video, .inlagg img { max-height: 420px; object-fit: contain; }
@@ -258,6 +433,7 @@
         <li><a href="#fragor">Frågor</a></li>
       </ul>
       <a class="knapp liten" href="#boka">Boka DJ</a>
+      <button class="dela-pil" type="button" id="qrOppna" aria-label="Dela sidan (QR-kod)" title="Dela sidan"><svg viewBox="0 0 24 24"><path d="M14 4v4C7 9 4 14 3 20c2.5-3.5 6-5.1 11-5.1V19l7-7.5L14 4z"/></svg></button>
     </div>
   </nav>
 
@@ -268,7 +444,11 @@
       <div id="slapp"></div>
       <div class="knappar" id="heroKnappar">
         <a class="knapp" id="heroBoka" href="#boka">Kolla om ditt datum är ledigt</a>
-        <a class="knapp kontur" href="#musik">Lyssna på musiken</a>
+        <button class="knapp kontur" id="heroSpela" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:currentColor"><path id="heroIkon" d="M8 5v14l11-7z"/></svg><span id="heroText">Starta radion</span></button>
+      </div>
+      <div class="vanner" id="vanner" hidden>
+        <span class="vanner-rubrik">DJ Stigge med vänner</span>
+        <div class="vanner-rad" id="vannerRad"></div>
       </div>
     </div>
   </header>
@@ -283,40 +463,68 @@
     </div>
   </section>
 
-  <section id="musik">
+  <section id="radio">
+    <span id="musik"></span>
     <div class="wrap">
       <h2>DJ Stigge <span>Radio</span></h2>
-      <p class="ingress">Egna låtar och remixer på rull. Tryck play och låt radion gå – DJ-kollegor laddar ner demos fritt.</p>
-      <div class="musik-grid">
-      <div class="radio" id="radio">
-        <div class="radio-bild"><img id="radioBild" src="../assets/dj/warhol-logo.jpg" alt="DJ Stigge Radio" width="800" height="800" loading="lazy"><span class="onair"><i></i>ON AIR</span></div>
-        <div class="radio-info">
+      <p class="ingress">Egna låtar och remixer på rull. Tryck play och låt radion gå – följ DJ Stigge och ladda ner demos.</p>
+      <div class="radio">
+        <div class="studio" id="studio">
           <div class="stationer" id="stationer" hidden></div>
-          <small id="radioEtikett">DJ STIGGE RADIO</small>
-          <b id="radioTitel">Tryck play</b>
-          <div class="radio-tid"><span id="tidNu">0:00</span><input type="range" id="sok" min="0" max="100" step="0.1" value="0" aria-label="Spola"><span id="tidTot">0:00</span></div>
-          <div class="radio-knappar">
-            <button class="rund" id="blanda" type="button" aria-label="Blanda" aria-pressed="false" title="Blanda"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4ZM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5Zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2-3.2-3.1Z"/></svg></button>
-            <button class="rund" id="forra" type="button" aria-label="Föregående"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-            <button class="rund stor" id="spelaRadio" type="button" aria-label="Spela"><svg viewBox="0 0 24 24"><path id="radioIkon" d="M8 5v14l11-7z"/></svg></button>
-            <button class="rund" id="nasta" type="button" aria-label="Nästa"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+          <div class="omslag">
+            <img src="../assets/dj/warhol-logo.jpg" alt="DJ Stigge Radio" id="studioBild">
+            <div class="live"><i></i>ON AIR</div>
           </div>
-          <div class="radio-extra"><button class="pill" id="vanMixKnapp" type="button" aria-pressed="false" title="Blanda in vännens radio mellan våra låtar" hidden></button><button class="pill" id="mixKnapp" type="button" aria-pressed="true" title="Mixa ihop låtarna i stället för paus">⇄ Mix på</button><input type="range" id="volym" min="0" max="1" step="0.01" value="1" aria-label="Volym" title="Volym"></div>
+          <div class="etikett" id="nuEtikett">NU SPELAS</div>
+          <h3 id="nuTitel">Tryck play</h3>
+          <button class="kredit-lank" id="nuKredit" type="button" hidden>Upphovspersoner</button>
+          <canvas class="spektrum" id="spektrum" aria-hidden="true"></canvas>
+          <div class="spelar-val"><div class="volym" id="volymRad" title="Volym"><button type="button" id="volymIkon" aria-label="Ljud av/på"><svg viewBox="0 0 24 24"><path id="volymBild" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><input type="range" id="volym" min="0" max="1" step="0.01" value="1" aria-label="Volym"></div><button class="mix-knapp" id="vanMixKnapp" type="button" aria-pressed="false" hidden></button><button class="mix-knapp" id="mixKnapp" type="button" aria-pressed="true" title="Mixa ihop låtarna i stället för paus">⇄ Mix på</button></div>
+          <div class="tidslinje">
+            <span id="tidNu">0:00</span>
+            <input type="range" id="sok" min="0" max="100" value="0" step="0.1" aria-label="Spola">
+            <span id="tidTot">0:00</span>
+          </div>
+          <div class="reglage">
+            <button class="rund" id="blanda" type="button" aria-label="Blanda" title="Blanda"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4ZM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5Zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2-3.2-3.1Z"/></svg></button>
+            <button class="rund" id="forra" type="button" aria-label="Föregående"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+            <button class="rund stor" id="spela" type="button" aria-label="Spela"><svg viewBox="0 0 24 24"><path id="spelaIkon" d="M8 5v14l11-7z"/></svg></button>
+            <button class="rund" id="nasta" type="button" aria-label="Nästa"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+            <button class="rund" id="delaNu" type="button" aria-label="Dela låten" title="Dela"><svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.4.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-2.9-2.8-2.9z"/></svg></button>
+            <button class="rund" id="ladda" type="button" aria-label="Ladda ner låten" title="Ladda ner"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></button>
+          </div>
+          <div class="sp-ram" id="spRam" hidden><div id="spMal"></div></div>
+          <p class="sp-tips" id="spTips" hidden>Tryck på <b>▶︎</b> i Spotify-rutan för att starta låten</p>
+        </div>
+        <div class="listor">
+          <div class="listor" id="lista"></div>
+          <div class="listor" id="slapptLista"></div>
         </div>
       </div>
-      <div>
-      <h3 class="lista-rubrik">Musik &amp; släpp</h3>
-      <ol class="lista" id="lista"><li class="tomt">Laddar musiken…</li></ol>
-      <div class="folj" id="folj"></div>
-      </div>
-      </div>
+      <div class="foljrad" id="foljRad"></div>
     </div>
   </section>
 
   <section id="nytt" class="ton" hidden>
     <div class="wrap">
       <h2>Senaste <span>nytt</span></h2>
-      <div class="inlagg-grid" id="inlagg"></div>
+      <div class="inlagg-grid" id="inlagg" hidden></div>
+    </div>
+  </section>
+
+  <section id="socialt">
+    <div class="wrap">
+      <h2>Följ <span>DJ Stigge</span></h2>
+      <p class="ingress">Nya låtar, klipp och spelningar – häng med där du brukar hänga.</p>
+      <div id="spotify"><div id="spotifyRam"></div></div>
+      <div class="socialt-grid">
+        <div class="fb-ram" id="fbFlode"></div>
+        <div class="kol">
+          <div class="ig-ram" id="igFlode"></div>
+          <div class="sc-ram" id="scFlode"></div>
+        </div>
+      </div>
+      <div class="knappar" id="kanalKnappar"></div>
     </div>
   </section>
 
@@ -385,9 +593,96 @@
       <div class="fot-logga"><img src="../assets/dj/logo-liten.webp" alt="DJ Stigge" width="600" height="394" loading="lazy"><p>DJ till klubb, företagsfest, bröllop och privatfest – i hela Sverige.</p></div>
       <div class="fot-lankar"><a href="#tjanster">Tjänster</a><a href="#musik">Musik</a><a href="#om">Om</a><a href="#fragor">Frågor</a><a href="#boka">Boka</a></div>
       <a class="bandet" href="https://devigtunga.se/">★ De Evigt Unga å Vackra →</a>
-      <div class="fot-rad">© <span id="ar"></span> DJ Stigge <span id="fotLankar"></span></div>
+      <div class="fot-rad">© <span id="ar"></span> DJ Stigge <span class="sociala" id="sociala"></span></div>
     </div>
   </footer>
+
+  <!-- Fast spelare längst ner -->
+  <div class="minispelare" id="mini">
+    <div class="framsteg" id="miniFramsteg"></div>
+    <img src="../assets/dj/warhol-logo.jpg" alt="" id="miniBild">
+    <div class="info"><small>DJ STIGGE RADIO</small><b id="miniTitel">Tryck play för att starta</b></div>
+    <div class="reglage">
+      <button class="rund stor" id="miniSpela" type="button" aria-label="Spela"><svg viewBox="0 0 24 24"><path id="miniIkon" d="M8 5v14l11-7z"/></svg></button>
+      <button class="rund" id="miniNasta" type="button" aria-label="Nästa"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Gilla-grind före nedladdning -->
+  <dialog id="folj">
+    <div class="grind">
+      <h3>Gillar du det du hör?</h3>
+      <p>Följ DJ Stigge så missar du inga nya låtar. Då kan du dessutom ladda ner demos!</p>
+      <div class="steg" id="foljSteg"></div>
+      <button class="stang" id="foljStang" type="button">Fortsätt lyssna</button>
+    </div>
+  </dialog>
+
+  <dialog id="kodRuta">
+    <div class="grind">
+      <h3>Smakprov</h3>
+      <p>Det här är ett smakprov. Har du fått en kod kan du ladda ner hela låten.</p>
+      <form id="kodForm" class="steg">
+        <input id="kodInput" type="password" autocomplete="off" placeholder="Skriv koden" aria-label="Kod" class="kod-falt">
+        <button class="knapp" type="submit">⬇ Ladda ner</button>
+      </form>
+      <p class="kod-fel" id="kodFel" hidden>Fel kod – försök igen.</p>
+      <button class="stang" id="kodStang" type="button">Stäng</button>
+    </div>
+  </dialog>
+
+  <dialog id="grind">
+    <div class="grind">
+      <h3>Följ DJ Stigge först!</h3>
+      <p>Följ och gilla – sen är låten din. Tack för stödet!</p>
+      <div class="steg" id="grindSteg"></div>
+      <button class="stang" id="grindStang" type="button">Inte nu</button>
+    </div>
+  </dialog>
+
+  <dialog id="visare"><img alt=""></dialog>
+
+  <dialog id="qrRuta">
+    <div class="qr-ruta">
+      <button class="kryss-stang" id="qrKryss" type="button" aria-label="Stäng">✕</button>
+      <h3>Dela sidan</h3>
+      <img src="../assets/dj/qr-djstigge.svg" alt="QR-kod till djstigge.se" width="240" height="240">
+      <small>Skanna med mobilkameran – djstigge.se</small>
+      <div class="knappar">
+        <button class="mix-knapp pa" type="button" id="delaSidan">↗ Dela länken</button>
+        <a class="mix-knapp" href="../assets/dj/qr-djstigge.png" download="DJ Stigge - QR-kod.png">⬇ QR-kod för tryck</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="delaRuta">
+    <div class="grind">
+      <h3>Dela</h3>
+      <p id="delaTitel"></p>
+      <div class="steg">
+        <button class="knapp" type="button" id="delaKopiera">🔗 Kopiera länk</button>
+        <a class="knapp fb" id="delaFb" target="_blank" rel="noopener">Facebook</a>
+        <a class="knapp spotify" id="delaWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="knapp kontur" id="delaX" target="_blank" rel="noopener">X</a>
+        <a class="knapp kontur" id="delaMejl">Mejl</a>
+      </div>
+      <input class="kod-falt" id="delaLank" readonly aria-label="Länk" style="margin-top:12px;letter-spacing:0;font-size:.85rem">
+      <button class="stang" id="delaStang" type="button">Stäng</button>
+    </div>
+  </dialog>
+
+  <dialog id="kreditRuta">
+    <div class="kredit-ruta">
+      <button class="kryss-stang" id="kreditKryss" type="button" aria-label="Stäng">✕</button>
+      <h3>Upphovspersoner</h3>
+      <div id="kreditInnehall"></div>
+      <button class="stang" id="kreditStang" type="button">Stäng</button>
+    </div>
+  </dialog>
+
+  <audio id="ljud" preload="none"></audio>
+  <audio id="ljud2" preload="none"></audio>
+  <audio id="stationLjud" preload="none"></audio>
 
   <script>
   (() => {
@@ -423,7 +718,6 @@
       ]
     };
 
-    fetch(BAS + "musik/innehall.json", { cache: "no-store" }).then(r => r.json()).then(start).catch(() => start({}));
 
     function start(D) {
       const S = Object.assign({}, STD, D.dj || {});
@@ -467,27 +761,9 @@
       // Sociala länkar (från Kontona i backoffice)
       const soc = [["spotify", "Spotify"], ["soundcloud", "SoundCloud"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"], ["facebook", "Facebook"]]
         .filter(([k]) => artist[k]).map(([k, n]) => `<a class="pill" href="${esc(artist[k])}" target="_blank" rel="noopener">${n}</a>`);
-      $("folj").innerHTML = soc.join("");
-      $("fotLankar").innerHTML = soc.length ? " · " + soc.map(s => s.replace('class="pill" ', "")).join(" · ") : "";
-
-      // Senaste nytt: DJ Stigges och Torpa Boys inlägg från backoffice (planerade syns först när det är dags)
-      const poster = (D.inlagg || []).filter(p => p.typ !== "paminnelse" && /stigge|torpa/i.test(p.artist || "") && (!p.planerad || new Date(p.planerad) <= new Date())).slice(0, 6);
-      if (poster.length) {
-        const media = p => !p.media ? "" : p.typ === "video" ? `<video src="${esc(/^https?:/.test(p.media) ? p.media : BAS + p.media)}#t=0.1" controls playsinline preload="metadata"></video>` : `<img src="${esc(/^https?:/.test(p.media) ? p.media : BAS + p.media)}" alt="" loading="lazy">`;
-        $("inlagg").innerHTML = poster.map(p => `<article class="inlagg">${media(p)}<div><p>${esc(p.text)}</p><small>${new Date(p.datum || p.planerad).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" })}</small></div></article>`).join("");
-        $("nytt").hidden = false;
-        $("inlagg").addEventListener("play", e => { document.querySelectorAll("#inlagg video").forEach(v => { if (v !== e.target) v.pause(); }); spelare.pause(); }, true);
-      }
-      // Följ DJ Stigge på Spotify (när länken finns under Artister i backoffice)
-      const sp = String(artist.spotify || "").match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?artist\/([A-Za-z0-9]+)/);
-      if (sp) $("folj").insertAdjacentHTML("afterend", `<div class="spotify-folj"><iframe src="https://open.spotify.com/embed/artist/${sp[1]}?theme=0" loading="lazy" allow="encrypted-media" title="DJ Stigge på Spotify"></iframe></div>`);
+      $("foljRad").innerHTML = soc.join("");
 
       visaSlapp(S);
-      visaMusik(D.latar || []);
-      initStationer(D.vanner);
-
-      const statKod = String((D.lankar || {}).statistik || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "");
-      if (statKod) { const sc = document.createElement("script"); sc.async = true; sc.dataset.goatcounter = `https://${statKod}.goatcounter.com/count`; sc.src = "https://gc.zgo.at/count.js"; document.body.appendChild(sc); }
     }
 
     // --- Videon överst (Låtar → 🎧 DJ Stigge-sidan i backoffice) ---
@@ -507,260 +783,32 @@
       if ($("slappKnapp")) { $("heroKnappar").prepend($("slappKnapp")); $("heroBoka").classList.add("kontur"); }
       const ram = $("slapp").querySelector(".video"), knapp = ram.querySelector(".ljud");
       knapp.addEventListener("click", () => {
-        spelare.pause();
+        document.querySelectorAll("audio").forEach(a => { try { a.pause(); } catch {} });   // pausa radion
         if (yt) ram.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&playsinline=1&rel=0" title="${esc(S.titel || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
         else { const v = ram.querySelector("video"); v.muted = false; v.currentTime = 0; v.controls = true; v.play().catch(() => {}); knapp.remove(); }
         try { window.goatcounter && window.goatcounter.count({ path: "DJ Stigge video: " + (S.titel || "nytt släpp"), title: "Video", event: true }); } catch {}
       });
       // Knapp till en låt i listan (#lat-…): scrolla dit och markera den
       const m = String(S.lank || "").match(/#(lat-[\w-]+)$/);
-      if (m) $("slappKnapp")?.addEventListener("click", ev => { ev.preventDefault(); markera(m[1]); });
+      if (m) $("slappKnapp")?.addEventListener("click", ev => { ev.preventDefault(); window.SIDA.visaLat(m[1]); });
     }
 
-    // --- Musiken: alla låtar med DJ Stigge i titeln eller som artist ---
-    const slugga = t => String(t).toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // --- Radion, låtlistan, nedladdning, delning, inlägg m.m. sköts av den gemensamma motorn (assets/sida.js) ---
     const utanArtist = t => String(t || "").trim().replace(/^dj\s*stigges?\s*[-–—:]?\s*/i, "");
-    const arSmakprov = l => !l.slappt && typeof l.klipp === "number";
-    // Artist: Torpa Boys (och andra) visas med namn, annars DJ Stigge
-    const artistAv = l => { const a = String((l.kredit && l.kredit.artist) || "").trim(); return /torpa/i.test(a + l.titel) ? "Torpa Boys" : "DJ Stigge"; };
-    const grupp = l => l.slappt ? 2 : typeof l.klipp === "number" ? 1 : 0;
-    const GRUPPNAMN = ["Demos – ladda ner fritt", "Kommande", "Släppta låtar"];
-    // Två spelare så att låtarna kan mixas ihop (den ena tonas ut medan den andra tonas in)
-    const spelarna = [new Audio(), new Audio()]; spelarna.forEach(a => a.preload = "auto");
-    let spelare = spelarna[0];
-    const annan = () => spelarna[0] === spelare ? spelarna[1] : spelarna[0];
-    let nu = null, latar = [], blanda = false, spelade = [], vol = 1;
-    const MIX = 5;   // sekunder
-    let mixPa = true, mixar = false;
-    try { mixPa = localStorage.getItem("dj-mix") !== "av"; } catch {}
-    const fil = l => BAS + "musik/" + encodeURI(l.fil);
-    const omslag = l => !l || !l.omslag ? "" : /^https?:/.test(l.omslag) ? l.omslag : BAS + "musik/" + encodeURI(l.omslag);
-    const mmss = t => !isFinite(t) || t < 0 ? "0:00" : Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
-    const borjan = l => arSmakprov(l) ? l.klipp : 0;
-    const slut = l => arSmakprov(l) ? l.klipp + (l.klippLangd || 30) : spelare.duration;
-    // Radion spelar låtar som har en egen fil här (släppta utan fil finns bara på Spotify)
-    const radioLatar = () => latar.filter(l => l.fil);
-    function tona(el, mal, sek, klar) {
-      clearInterval(el._t); const fran = el.volume, n = Math.max(1, Math.round(sek * 10)); let k = 0;
-      el._t = setInterval(() => {
-        k++; el.volume = Math.min(1, Math.max(0, fran + (mal - fran) * k / n));
-        if (k >= n) { clearInterval(el._t); el._t = null; if (klar) klar(); }
-      }, 100);
-    }
-    function spela(l, mjukt) {
-      if (!l) return;
-      if (station) { valjStation(null); mjukt = false; }
-      else if (nu === l && !mjukt) { spelare.paused ? spelare.play().catch(() => {}) : spelare.pause(); return; }
-      if (nu && nu !== l) spelade.push(nu);
-      const gammal = spelare, ton = !!mjukt && !gammal.paused;
-      if (ton) { spelare = annan(); mixar = true; tona(gammal, 0, MIX, () => { gammal.pause(); mixar = false; }); }
-      else for (const a of spelarna) { clearInterval(a._t); a.pause(); }
-      nu = l; clearInterval(spelare._t); spelare.volume = ton ? 0 : vol;
-      spelare.src = fil(l);
-      const s = spelare, borja = () => { s.currentTime = borjan(l); s.removeEventListener("loadedmetadata", borja); };
-      s.addEventListener("loadedmetadata", borja);
-      s.play().catch(() => {}); if (ton) tona(s, vol, MIX);
-      ritaMusik(); ritaRadio();
-      try { window.goatcounter && window.goatcounter.count({ path: "DJ-radio: " + l.titel, title: "Radio", event: true }); } catch {}
-    }
-    function nasta(mjukt) {
-      const k = radioLatar(); if (!k.length) return;
-      mjukt = mjukt === true;
-      if (blanda) { const val = k.filter(l => l !== nu); return spela(val[Math.floor(Math.random() * val.length)] || k[0], mjukt); }
-      const n = k[(k.indexOf(nu) + 1) % k.length];
-      if (n === nu) { spelare.currentTime = borjan(n); return spelare.play().catch(() => {}); }
-      spela(n, mjukt);
-    }
-    function forra() {
-      if (station) return;
-      if (nu && spelare.currentTime - borjan(nu) > 3) { spelare.currentTime = borjan(nu); return; }
-      const k = radioLatar(); if (!k.length) return;
-      const f = spelade.pop(); if (f) { nu = null; return spela(f); }
-      spela(k[(k.indexOf(nu) - 1 + k.length) % k.length]);
-    }
-    // En av våra låtar är slut: med "+ HitNet" går radion över till HitNet en stund, annars nästa låt
-    function latSlut(mjukt) {
-      if (vanMixPa && vanStation) return startaPass();
-      nasta(mjukt);
-    }
-    for (const a of spelarna) {
-      a.addEventListener("timeupdate", () => {
-        if (a !== spelare || !nu || station) return;
-        const s = borjan(nu), langd = (slut(nu) || 0) - s, kvar = slut(nu) - a.currentTime;
-        if (mixPa && !mixar && !pass && langd > MIX * 3 && kvar > 0 && kvar <= MIX) return latSlut(true);
-        if (arSmakprov(nu) && a.currentTime >= slut(nu)) return latSlut(false);   // smakprovet är slut
-        $("tidNu").textContent = mmss(a.currentTime - s); $("tidTot").textContent = mmss(langd);
-        if (langd > 0 && !$("sok").matches(":active")) $("sok").value = (a.currentTime - s) / langd * 100;
-      });
-      a.addEventListener("ended", () => { if (a === spelare && !station && !pass) latSlut(false); });
-      ["play", "pause"].forEach(h => a.addEventListener(h, () => { if (a === spelare) { ritaMusik(); ritaRadio(); } }));
-    }
-    $("sok").addEventListener("input", () => { if (nu) spelare.currentTime = borjan(nu) + ($("sok").value / 100) * ((slut(nu) || 0) - borjan(nu)); });
-    $("volym").addEventListener("input", () => {
-      vol = +$("volym").value;
-      if (!mixar && !spelare._t) spelare.volume = vol;
-      if (!stationLjud._t) stationLjud.volume = vol;
-    });
-    $("spelaRadio").addEventListener("click", () => {
-      if (station) { if (stationLjud.paused) stationLjud.play().catch(() => {}); else stationLjud.pause(); return; }
-      nu ? spela(nu) : (blanda ? nasta() : spela(radioLatar()[0]));
-    });
-    $("nasta").addEventListener("click", () => pass ? passSlut() : nasta());
-    $("forra").addEventListener("click", forra);
-    $("blanda").addEventListener("click", () => { blanda = !blanda; $("blanda").setAttribute("aria-pressed", blanda); });
-    function visaMixKnapp() { const b = $("mixKnapp"); b.classList.toggle("pa", mixPa); b.setAttribute("aria-pressed", mixPa); b.textContent = mixPa ? "⇄ Mix på" : "⇄ Mix av"; }
-    $("mixKnapp").addEventListener("click", () => { mixPa = !mixPa; try { localStorage.setItem("dj-mix", mixPa ? "pa" : "av"); } catch {} visaMixKnapp(); });
-    visaMixKnapp();
-
-    // --- Radiostationer från vännerna (HitNet m.fl.): live-ström i en egen spelare ---
-    const stationLjud = new Audio(); stationLjud.preload = "none";
-    const PASS_LATAR = 3, PASS_MAX = 15 * 60 * 1000;   // vän-mixen: tre låtar från HitNet (högst en kvart), sedan en av våra
-    let stationer = [], station = null, vanStation = null, vanMixPa = false, pass = null, stationTitel = null, infoTimer = null;
-    function initStationer(vanner) {
-      stationer = (vanner || []).filter(v => v.namn && /^https:\/\//.test(v.stream || ""));
-      vanStation = stationer.find(v => /hitnet/i.test(v.namn)) || stationer[0] || null;
-      ritaStationer(); visaVanMix();
-    }
-    function ritaStationer() {
-      if (!stationer.length) return;
-      $("stationer").hidden = false;
-      const knapp = (namn, aktiv, i) => `<button type="button" class="station${aktiv ? " pa" : ""}" data-station="${i}">${aktiv ? "● " : ""}${esc(namn)}</button>`;
-      $("stationer").innerHTML = knapp("DJ Stigge Radio", !station, -1) + stationer.map((v, i) => knapp(v.namn, station === v, i)).join("");
-    }
-    $("stationer").addEventListener("click", e => {
-      const b = e.target.closest("[data-station]"); if (!b) return;
-      const i = +b.dataset.station, v = i < 0 ? null : stationer[i];
-      if (v === station) return;
-      if (!v) { valjStation(null); return nu ? spelare.play().catch(() => {}) : spela(radioLatar()[0]); }
-      valjStation(v);
-      try { window.goatcounter && window.goatcounter.count({ path: "DJ-station: " + v.namn, title: "Station", event: true }); } catch {}
-    });
-    function valjStation(v, viaPass) {
-      if (!viaPass) avslutaPass();
-      station = v; stationTitel = null; clearInterval(infoTimer);
-      if (v) {
-        if (!viaPass) for (const a of spelarna) { clearInterval(a._t); a.pause(); }
-        clearInterval(stationLjud._t);
-        stationLjud.src = v.stream; stationLjud.volume = viaPass ? 0 : vol;
-        stationLjud.play().then(() => { if (viaPass) tona(stationLjud, vol, 3); }).catch(() => passFel());
-        lasInfo(); infoTimer = setInterval(lasInfo, 10000);
-      } else { clearInterval(stationLjud._t); stationLjud.pause(); stationLjud.removeAttribute("src"); stationLjud.load(); }
-      ritaStationer(); visaVanMix(); ritaMusik(); ritaRadio();
-    }
-    function startaPass() {
-      const gammal = spelare;
-      tona(gammal, 0, 3, () => { gammal.pause(); gammal.volume = vol; });
-      valjStation(vanStation, true);
-      pass = { latar: 0, titel: null, tid: setTimeout(passSlut, PASS_MAX) };
-    }
-    function passSlut() {
-      if (!pass) return;
-      clearTimeout(pass.tid); pass = null;
-      tona(stationLjud, 0, 3, () => { valjStation(null); nasta(); });
-    }
-    function avslutaPass() { if (pass) { clearTimeout(pass.tid); pass = null; } }
-    function passFel() {
-      if (!pass) { if (station) $("radioEtikett").textContent = "STATIONEN SVARAR INTE – FÖRSÖK IGEN"; return; }
-      avslutaPass(); valjStation(null); nasta();
-      $("radioEtikett").textContent = "HITNET SVARADE INTE – FORTSÄTTER MED DJ STIGGE";
-    }
-    stationLjud.addEventListener("error", () => { if (stationLjud.getAttribute("src")) passFel(); });
-    ["play", "pause", "playing"].forEach(h => stationLjud.addEventListener(h, () => ritaRadio()));
-    // Icecast visar vad som spelas: visa låten och räkna HitNet-låtarna i vän-mixen
-    async function lasInfo() {
-      const st = station; if (!st) return;
-      try {
-        const r = await fetch(new URL("/status-json.xsl", st.stream), { cache: "no-store" });
-        const k = [].concat((await r.json()).icestats.source || [])[0] || {};
-        const t = k.title ? (k.artist ? k.artist + " – " + k.title : k.title) : null;
-        if (station !== st || !t) return;
-        if (pass) { if (pass.titel && t !== pass.titel && ++pass.latar >= PASS_LATAR) return passSlut(); pass.titel = t; }
-        if (t !== stationTitel) { stationTitel = t; ritaRadio(); }
-      } catch { /* ingen låtinfo: tiden avgör */ }
-    }
-    function visaVanMix() {
-      const b = $("vanMixKnapp"); if (!vanStation) return;
-      b.hidden = false; b.classList.toggle("pa", vanMixPa); b.setAttribute("aria-pressed", vanMixPa);
-      b.textContent = (vanMixPa ? "✓ " : "+ ") + (station === vanStation && !pass ? "DJ Stigge" : vanStation.namn);
-    }
-    $("vanMixKnapp").addEventListener("click", () => {
-      vanMixPa = !vanMixPa;
-      if (station === vanStation) {
-        if (vanMixPa) pass = { latar: 0, titel: stationTitel, tid: setTimeout(passSlut, PASS_MAX) };
-        else if (pass) { avslutaPass(); }
-      } else if (!vanMixPa && pass) passSlut();
-      visaVanMix();
-      try { vanMixPa && window.goatcounter && window.goatcounter.count({ path: "DJ vän-mix på", title: "Vän-mix", event: true }); } catch {}
-    });
-
-    function ritaRadio() {
-      const spelar = station ? !stationLjud.paused : nu && !spelare.paused;
-      $("radio").classList.toggle("spelar", !!spelar);
-      $("radio").classList.toggle("via-station", !!station);
-      $("radioIkon").setAttribute("d", spelar ? PAUS : PLAY);
-      $("spelaRadio").setAttribute("aria-label", spelar ? "Pausa" : "Spela");
-      const b = $("radioBild");
-      if (station) {
-        $("radioTitel").textContent = stationTitel || station.namn;
-        $("radioEtikett").textContent = (spelar ? "LIVE · " : "PAUSAD · ") + station.namn.toUpperCase() + (pass ? " · SEDAN DJ STIGGE" : "");
-        b.src = station.logga ? (/^https?:/.test(station.logga) ? station.logga : BAS + "musik/" + encodeURI(station.logga)) : "../assets/dj/warhol-logo.jpg";
-        b.classList.toggle("logga", !!station.logga);
-        if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: stationTitel || station.namn, artist: station.namn }); } catch {}
-        return;
-      }
-      b.classList.remove("logga");
-      $("radioTitel").textContent = nu ? utanArtist(nu.titel) : "Tryck play";
-      $("radioEtikett").textContent = nu ? (spelar ? "NU SPELAS" : "PAUSAD") + (artistAv(nu) !== "DJ Stigge" ? " · " + artistAv(nu).toUpperCase() : "") + (arSmakprov(nu) ? " · SMAKPROV" : "") : "DJ STIGGE RADIO";
-      const o = omslag(nu);
-      b.src = o || "../assets/dj/warhol-logo.jpg";
-      if ("mediaSession" in navigator && nu) try { navigator.mediaSession.metadata = new MediaMetadata({ title: utanArtist(nu.titel), artist: artistAv(nu), artwork: o ? [{ src: new URL(o, location.href).href }] : [] }); } catch {}
-    }
-    if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => pass ? passSlut() : nasta()); navigator.mediaSession.setActionHandler("previoustrack", forra); }
-
-    function visaMusik(alla) {
-      latar = alla.filter(l => !l.saknas && !l.dold && (/stigge|torpa/i.test(l.titel) || /stigge|torpa/i.test((l.kredit || {}).artist || "")));
-      // Samma grupper och ordning som i backoffice: Demos, Kommande, Släppta (inom gruppen: ordningen i backoffice)
-      latar = [0, 1, 2].flatMap(g => latar.filter(l => grupp(l) === g));
-      ritaMusik();
-      if (location.hash.startsWith("#lat-")) setTimeout(() => markera(location.hash.slice(1)), 300);
-    }
-    function ritaMusik() {
-      if (!latar.length) { $("lista").innerHTML = `<li class="tomt">Ny musik kommer snart.</li>`; return; }
-      $("lista").innerHTML = latar.map((l, i) => {
-        const rubrik = i === 0 || grupp(latar[i - 1]) !== grupp(l) ? `<li class="grupp">${GRUPPNAMN[grupp(l)]}</li>` : "";
-        const spelas = nu === l && !station && !spelare.paused;
-        const knapp = l.fil
-          ? `<button type="button" data-spela="${i}" aria-label="Spela ${esc(utanArtist(l.titel))}"><svg viewBox="0 0 24 24"><path d="${spelas ? PAUS : PLAY}"/></svg></button>`
-          : l.spotify ? `<a href="${esc(l.spotify)}" target="_blank" rel="noopener" aria-label="Lyssna på Spotify"><svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg></a>` : "";
-        const under = [...new Set([artistAv(l) !== "DJ Stigge" ? artistAv(l) : "", arSmakprov(l) ? `${l.klippLangd || 30} s smakprov` : "", l.slappt ? "Släppt" : "Demo", l.typ].filter(Boolean))].join(" · ");
-        return rubrik + `<li class="spar${nu === l ? " aktiv" : ""}" id="lat-${slugga(l.titel)}">
-          <div class="bild"><img src="${omslag(l) || BAS + "assets/dj/logo-liten.webp"}" alt="" loading="lazy">${knapp}</div>
-          <div><b>${esc(utanArtist(l.titel))}</b><small>${esc(under)}</small></div>
-          <div class="hoger">
-            ${l.spotify ? `<a class="pill" href="${esc(l.spotify)}" target="_blank" rel="noopener">Spotify</a>` : ""}
-            ${l.soundcloud && l.soundcloud.url ? `<a class="pill" href="${esc(l.soundcloud.url)}" target="_blank" rel="noopener">SoundCloud</a>` : ""}
-            ${l.ladda && l.fil && !arSmakprov(l) ? `<button class="pill ladda" type="button" data-ladda="${i}" aria-label="Ladda ner ${esc(utanArtist(l.titel))}">⬇<span> Ladda ner</span></button>` : ""}
-          </div></li>`;
-      }).join("");
-    }
-    $("lista").addEventListener("click", e => {
-      const s = e.target.closest("[data-spela]"), d = e.target.closest("[data-ladda]");
-      if (s) {
-        spela(latar[+s.dataset.spela]);
-      }
-      if (d) {
-        const l = latar[+d.dataset.ladda], a = document.createElement("a");
-        a.href = fil(l); a.download = `${artistAv(l)} - ${utanArtist(l.titel)}.mp3`;
-        document.body.appendChild(a); a.click(); a.remove();
-        try { window.goatcounter && window.goatcounter.count({ path: "Nedladdad: " + l.titel, title: "Nedladdad", event: true }); } catch {}
-      }
-    });
-    function markera(id) {
-      const el = document.getElementById(id); if (!el) return;
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      el.classList.add("markerad"); setTimeout(() => el.classList.remove("markerad"), 4000);
-    }
+    window.SIDA = {
+      bas: BAS, dj: true, namn: "DJ Stigge", kortNamn: "DJ Stigge", radio: "DJ Stigge Radio", ls: "dj-",
+      omslag: "../assets/dj/warhol-logo.jpg", farg: ["#9b3cff", "#ff1f8f", "#ff9be0"],
+      delaText: "DJ Stigge – svängigt, lite galet & uppåt!",
+      rubriker: [["Demos", "Följ DJ Stigge och ladda ner"], ["Kommande", "Smakprov på framtida släpp"], ["Släppta låtar"]],
+      titel: utanArtist,
+      artist: l => /torpa/i.test(String((l.kredit && l.kredit.artist) || "") + l.titel) ? "Torpa Boys" : "DJ Stigge",
+      // följ-länkarna kommer från Artister → DJ Stigge i backoffice (inte bandets)
+      lankar: D => { const a = (D.artister || []).find(x => /stigge/i.test(x.namn)) || {}, G = D.lankar || {};
+        return { statistik: G.statistik, kodHash: G.kodHash, server: G.server, mejl: (D.dj || {}).epost || "", spotify: a.spotify || "", facebook: a.facebook || "", instagram: a.instagram || "", soundcloud: a.soundcloud || "", youtube: a.youtube || "" }; },
+      fore: start
+    };
   })();
   </script>
+  <script src="../assets/sida.js?v=1"></script>
 </body>
 </html>
