@@ -328,6 +328,7 @@
         <label>Rubrik<input type="text" id="forstaTitel" placeholder="t.ex. Villse bland miljoner"></label>
         <label>Text under (valfri)<input type="text" id="forstaText" placeholder="t.ex. Ute nu på Spotify!"></label>
         <label>Knappen leder till<input type="url" id="forstaLank" placeholder="Spotify-länken eller låten på hemsidan"></label>
+        <label>Knappens text<input type="text" id="forstaKnapp" placeholder="🎧 Lyssna nu"></label>
       </div>
       <div class="inlagg-rad">
         <button class="knapp liten" type="button" id="forstaLaddaUpp">📂 Ladda upp video</button>
@@ -1520,7 +1521,7 @@
       $("forstaAktiv").checked = !!F.aktiv;
       const latar = data.latar.filter(l => l.titel && !l.dold);
       $("forstaLat").innerHTML = `<option value="">– Välj låt –</option>` + latar.map(l => `<option value="${esc(l.titel)}"${F.lat === l.titel ? " selected" : ""}>${esc(ren(l.titel))}</option>`).join("");
-      $("forstaTitel").value = F.titel || ""; $("forstaText").value = F.text || ""; $("forstaLank").value = F.lank || "";
+      $("forstaTitel").value = F.titel || ""; $("forstaText").value = F.text || ""; $("forstaLank").value = F.lank || ""; $("forstaKnapp").value = F.knapp || "";
       $("forstaYoutube").value = ytId(F.video) ? F.video : "";
       $("forstaFranInlagg").innerHTML = `<option value="">…eller välj video från inläggen</option>` + data.inlagg.filter(p => p.typ === "video" && p.media)
         .map(p => `<option value="${esc(p.media)}"${F.video === p.media ? " selected" : ""}>${esc(String(p.text).split("\n")[0].slice(0, 50))} (${p.format || "video"})</option>`).join("");
@@ -1535,11 +1536,13 @@
     $("forstaTitel").addEventListener("input", () => forstaAndra("titel", $("forstaTitel").value.trim()));
     $("forstaText").addEventListener("input", () => forstaAndra("text", $("forstaText").value.trim()));
     $("forstaLank").addEventListener("input", () => forstaAndra("lank", $("forstaLank").value.trim()));
+    $("forstaKnapp").addEventListener("input", () => forstaAndra("knapp", $("forstaKnapp").value.trim()));
     $("forstaLat").addEventListener("change", () => {
       const l = data.latar.find(x => x.titel === $("forstaLat").value); data.forstasida.lat = l ? l.titel : "";
       if (l) {   // fyll i rubrik och länk från låten
         data.forstasida.titel = utanArtist(l.titel); data.forstasida.lank = l.spotify || SIDA + "#lat-" + slugga(l.titel);
         data.forstasida.artist = artistFor(l);
+        if (!data.forstasida.knapp) data.forstasida.knapp = l.spotify ? "🎧 Lyssna nu" : l.ladda ? "⬇ Ladda ner låten" : "🎧 Lyssna nu";
       }
       ritaForsta(); andrat();
     });

@@ -722,9 +722,14 @@
         ? `<img src="https://i.ytimg.com/vi/${yt}/maxresdefault.jpg" alt="" loading="eager"><button class="slapp-ljud" type="button">▶ Spela videon</button>`
         : `<video src="${e(F.video)}" muted autoplay loop playsinline preload="auto"></video><button class="slapp-ljud" type="button">🔊 Spela med ljud</button>`}</div>
       ${F.text ? `<p class="slapp-text">${e(F.text)}</p>` : ""}
-      <div class="knappar">${F.lank ? `<a class="knapp" href="${e(F.lank)}"${/^https?:/.test(F.lank) && !/devigtunga\.se/.test(F.lank) ? ' target="_blank" rel="noopener"' : ""}>🎧 Lyssna nu</a>` : ""}<a class="knapp kontur" href="#radio">Starta radion</a></div>
+      <div class="knappar">${F.lank ? `<a class="knapp" href="${e(F.lank)}"${/^https?:/.test(F.lank) && !/devigtunga\.se/.test(F.lank) ? ' target="_blank" rel="noopener"' : ""}>${e(F.knapp || "🎧 Lyssna nu")}</a>` : ""}<a class="knapp kontur" href="#radio">Starta radion</a></div>
     </div>`;
     document.querySelector("header.hero").before(sek);
+    // knappen till en låt här på sidan (#lat-…): ladda om med låten vald, så att den visas och kan laddas ner
+    const latLank = (String(F.lank || "").match(/#(lat-[\w-]+)$/) || [])[1];
+    if (latLank && (/^#/.test(F.lank) || /devigtunga\.se/.test(F.lank))) sek.querySelector(".knappar a.knapp:not(.kontur)")?.addEventListener("click", ev => {
+      ev.preventDefault(); location.hash = latLank; location.reload();
+    });
     const knapp = sek.querySelector(".slapp-ljud"), ram = sek.querySelector(".slapp-video");
     knapp.addEventListener("click", () => {
       document.querySelectorAll("audio").forEach(a => { try { a.pause(); } catch {} });   // pausa radion
