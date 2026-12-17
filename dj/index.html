@@ -111,6 +111,12 @@
     .rund[aria-pressed="true"] { border-color: var(--magenta); color: var(--magenta); }
     input[type=range] { accent-color: var(--magenta); padding: 0; border: 0; background: none; }
     #volym { width: 110px; margin-left: auto; }
+    .stationer { display: flex; flex-wrap: wrap; gap: 6px; }
+    .station { font: 800 .7rem Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--kant); background: transparent; color: var(--dampad); cursor: pointer; }
+    .station.pa { border-color: var(--magenta); background: linear-gradient(135deg, var(--magenta), var(--lila)); color: #fff; }
+    .radio-extra { display: flex; flex-wrap: wrap; gap: 8px; }
+    .radio-extra .pill.pa { border-color: var(--magenta); color: #fff; background: rgba(255,31,143,.18); }
+    .radio.via-station .radio-tid, .radio.via-station #blanda, .radio.via-station #forra, .radio.via-station #mixKnapp { visibility: hidden; }
     .lista-rubrik { font-size: 1.9rem; margin: 0 0 14px; }
     .lista .grupp { font-family: "Bebas Neue", sans-serif; font-size: 1.5rem; letter-spacing: .06em; color: var(--cyan); margin: 18px 0 2px; }
     .lista .grupp:first-child { margin-top: 0; }
@@ -229,6 +235,7 @@
       <div class="radio" id="radio">
         <div class="radio-bild"><img id="radioBild" src="../assets/dj/warhol-logo.jpg" alt=""><span class="onair"><i></i>ON AIR</span></div>
         <div class="radio-info">
+          <div class="stationer" id="stationer" hidden></div>
           <small id="radioEtikett">DJ STIGGE RADIO</small>
           <b id="radioTitel">Tryck play</b>
           <div class="radio-tid"><span id="tidNu">0:00</span><input type="range" id="sok" min="0" max="100" step="0.1" value="0" aria-label="Spola"><span id="tidTot">0:00</span></div>
@@ -239,6 +246,7 @@
             <button class="rund" id="nasta" type="button" aria-label="Nästa"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
             <input type="range" id="volym" min="0" max="1" step="0.01" value="1" aria-label="Volym" title="Volym">
           </div>
+          <div class="radio-extra"><button class="pill" id="vanMixKnapp" type="button" aria-pressed="false" title="Blanda in vännens radio mellan våra låtar" hidden></button><button class="pill" id="mixKnapp" type="button" aria-pressed="true" title="Mixa ihop låtarna i stället för paus">⇄ Mix på</button></div>
         </div>
       </div>
       <h3 class="lista-rubrik">Musik &amp; släpp</h3>
@@ -418,6 +426,7 @@
 
       visaSlapp(S);
       visaMusik(D.latar || []);
+      initStationer(D.vanner);
 
       const statKod = String((D.lankar || {}).statistik || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "");
       if (statKod) { const sc = document.createElement("script"); sc.async = true; sc.dataset.goatcounter = `https://${statKod}.goatcounter.com/count`; sc.src = "https://gc.zgo.at/count.js"; document.body.appendChild(sc); }
@@ -455,8 +464,14 @@
     const artistAv = l => { const a = String((l.kredit && l.kredit.artist) || "").trim(); return /torpa/i.test(a + l.titel) ? "Torpa Boys" : "DJ Stigge"; };
     const grupp = l => l.slappt ? 2 : typeof l.klipp === "number" ? 1 : 0;
     const GRUPPNAMN = ["Demos – ladda ner fritt", "Kommande", "Släppta låtar"];
-    const spelare = new Audio(); spelare.preload = "auto";
-    let nu = null, latar = [], blanda = false, spelade = [];
+    // Två spelare så att låtarna kan mixas ihop (den ena tonas ut medan den andra tonas in)
+    const spelarna = [new Audio(), new Audio()]; spelarna.forEach(a => a.preload = "auto");
+    let spelare = spelarna[0];
+    const annan = () => spelarna[0] === spelare ? spelarna[1] : spelarna[0];
+    let nu = null, latar = [], blanda = false, spelade = [], vol = 1;
+    const MIX = 5;   // sekunder
+    let mixPa = true, mixar = false;
+    try { mixPa = localStorage.getItem("dj-mix") !== "av"; } catch {}
     const fil = l => BAS + "musik/" + encodeURI(l.fil);
     const omslag = l => !l || !l.omslag ? "" : /^https?:/.test(l.omslag) ? l.omslag : BAS + "musik/" + encodeURI(l.omslag);
     const mmss = t => !isFinite(t) || t < 0 ? "0:00" : Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
@@ -464,54 +479,182 @@
     const slut = l => arSmakprov(l) ? l.klipp + (l.klippLangd || 30) : spelare.duration;
     // Radion spelar låtar som har en egen fil här (släppta utan fil finns bara på Spotify)
     const radioLatar = () => latar.filter(l => l.fil);
-    function spela(l) {
+    function tona(el, mal, sek, klar) {
+      clearInterval(el._t); const fran = el.volume, n = Math.max(1, Math.round(sek * 10)); let k = 0;
+      el._t = setInterval(() => {
+        k++; el.volume = Math.min(1, Math.max(0, fran + (mal - fran) * k / n));
+        if (k >= n) { clearInterval(el._t); el._t = null; if (klar) klar(); }
+      }, 100);
+    }
+    function spela(l, mjukt) {
       if (!l) return;
-      if (nu === l) { spelare.paused ? spelare.play().catch(() => {}) : spelare.pause(); return; }
-      if (nu) spelade.push(nu);
-      nu = l; spelare.src = fil(l);
-      const borja = () => { spelare.currentTime = borjan(l); spelare.removeEventListener("loadedmetadata", borja); };
-      spelare.addEventListener("loadedmetadata", borja);
-      spelare.play().catch(() => {}); ritaMusik(); ritaRadio();
+      if (station) { valjStation(null); mjukt = false; }
+      else if (nu === l && !mjukt) { spelare.paused ? spelare.play().catch(() => {}) : spelare.pause(); return; }
+      if (nu && nu !== l) spelade.push(nu);
+      const gammal = spelare, ton = !!mjukt && !gammal.paused;
+      if (ton) { spelare = annan(); mixar = true; tona(gammal, 0, MIX, () => { gammal.pause(); mixar = false; }); }
+      else for (const a of spelarna) { clearInterval(a._t); a.pause(); }
+      nu = l; clearInterval(spelare._t); spelare.volume = ton ? 0 : vol;
+      spelare.src = fil(l);
+      const s = spelare, borja = () => { s.currentTime = borjan(l); s.removeEventListener("loadedmetadata", borja); };
+      s.addEventListener("loadedmetadata", borja);
+      s.play().catch(() => {}); if (ton) tona(s, vol, MIX);
+      ritaMusik(); ritaRadio();
       try { window.goatcounter && window.goatcounter.count({ path: "DJ-radio: " + l.titel, title: "Radio", event: true }); } catch {}
     }
-    function nasta() {
+    function nasta(mjukt) {
       const k = radioLatar(); if (!k.length) return;
-      if (blanda) { const val = k.filter(l => l !== nu); return spela(val[Math.floor(Math.random() * val.length)] || k[0]); }
-      spela(k[(k.indexOf(nu) + 1) % k.length]);
+      mjukt = mjukt === true;
+      if (blanda) { const val = k.filter(l => l !== nu); return spela(val[Math.floor(Math.random() * val.length)] || k[0], mjukt); }
+      const n = k[(k.indexOf(nu) + 1) % k.length];
+      if (n === nu) { spelare.currentTime = borjan(n); return spelare.play().catch(() => {}); }
+      spela(n, mjukt);
     }
     function forra() {
+      if (station) return;
       if (nu && spelare.currentTime - borjan(nu) > 3) { spelare.currentTime = borjan(nu); return; }
       const k = radioLatar(); if (!k.length) return;
       const f = spelade.pop(); if (f) { nu = null; return spela(f); }
       spela(k[(k.indexOf(nu) - 1 + k.length) % k.length]);
     }
-    spelare.addEventListener("timeupdate", () => {
-      if (!nu) return;
-      if (arSmakprov(nu) && spelare.currentTime >= slut(nu)) return nasta();   // smakprovet är slut: nästa låt
-      const s = borjan(nu), langd = (slut(nu) || 0) - s;
-      $("tidNu").textContent = mmss(spelare.currentTime - s); $("tidTot").textContent = mmss(langd);
-      if (langd > 0 && !$("sok").matches(":active")) $("sok").value = (spelare.currentTime - s) / langd * 100;
-    });
-    spelare.addEventListener("ended", nasta);
-    ["play", "pause"].forEach(h => spelare.addEventListener(h, () => { ritaMusik(); ritaRadio(); }));
+    // En av våra låtar är slut: med "+ HitNet" går radion över till HitNet en stund, annars nästa låt
+    function latSlut(mjukt) {
+      if (vanMixPa && vanStation) return startaPass();
+      nasta(mjukt);
+    }
+    for (const a of spelarna) {
+      a.addEventListener("timeupdate", () => {
+        if (a !== spelare || !nu || station) return;
+        const s = borjan(nu), langd = (slut(nu) || 0) - s, kvar = slut(nu) - a.currentTime;
+        if (mixPa && !mixar && !pass && langd > MIX * 3 && kvar > 0 && kvar <= MIX) return latSlut(true);
+        if (arSmakprov(nu) && a.currentTime >= slut(nu)) return latSlut(false);   // smakprovet är slut
+        $("tidNu").textContent = mmss(a.currentTime - s); $("tidTot").textContent = mmss(langd);
+        if (langd > 0 && !$("sok").matches(":active")) $("sok").value = (a.currentTime - s) / langd * 100;
+      });
+      a.addEventListener("ended", () => { if (a === spelare && !station && !pass) latSlut(false); });
+      ["play", "pause"].forEach(h => a.addEventListener(h, () => { if (a === spelare) { ritaMusik(); ritaRadio(); } }));
+    }
     $("sok").addEventListener("input", () => { if (nu) spelare.currentTime = borjan(nu) + ($("sok").value / 100) * ((slut(nu) || 0) - borjan(nu)); });
-    $("volym").addEventListener("input", () => { spelare.volume = +$("volym").value; });
-    $("spelaRadio").addEventListener("click", () => nu ? spela(nu) : (blanda ? nasta() : spela(radioLatar()[0])));
-    $("nasta").addEventListener("click", nasta);
+    $("volym").addEventListener("input", () => {
+      vol = +$("volym").value;
+      if (!mixar && !spelare._t) spelare.volume = vol;
+      if (!stationLjud._t) stationLjud.volume = vol;
+    });
+    $("spelaRadio").addEventListener("click", () => {
+      if (station) { if (stationLjud.paused) stationLjud.play().catch(() => {}); else stationLjud.pause(); return; }
+      nu ? spela(nu) : (blanda ? nasta() : spela(radioLatar()[0]));
+    });
+    $("nasta").addEventListener("click", () => pass ? passSlut() : nasta());
     $("forra").addEventListener("click", forra);
     $("blanda").addEventListener("click", () => { blanda = !blanda; $("blanda").setAttribute("aria-pressed", blanda); });
+    function visaMixKnapp() { const b = $("mixKnapp"); b.classList.toggle("pa", mixPa); b.setAttribute("aria-pressed", mixPa); b.textContent = mixPa ? "⇄ Mix på" : "⇄ Mix av"; }
+    $("mixKnapp").addEventListener("click", () => { mixPa = !mixPa; try { localStorage.setItem("dj-mix", mixPa ? "pa" : "av"); } catch {} visaMixKnapp(); });
+    visaMixKnapp();
+
+    // --- Radiostationer från vännerna (HitNet m.fl.): live-ström i en egen spelare ---
+    const stationLjud = new Audio(); stationLjud.preload = "none";
+    const PASS_LATAR = 3, PASS_MAX = 15 * 60 * 1000;   // vän-mixen: tre låtar från HitNet (högst en kvart), sedan en av våra
+    let stationer = [], station = null, vanStation = null, vanMixPa = false, pass = null, stationTitel = null, infoTimer = null;
+    function initStationer(vanner) {
+      stationer = (vanner || []).filter(v => v.namn && /^https:\/\//.test(v.stream || ""));
+      vanStation = stationer.find(v => /hitnet/i.test(v.namn)) || stationer[0] || null;
+      ritaStationer(); visaVanMix();
+    }
+    function ritaStationer() {
+      if (!stationer.length) return;
+      $("stationer").hidden = false;
+      const knapp = (namn, aktiv, i) => `<button type="button" class="station${aktiv ? " pa" : ""}" data-station="${i}">${aktiv ? "● " : ""}${esc(namn)}</button>`;
+      $("stationer").innerHTML = knapp("DJ Stigge Radio", !station, -1) + stationer.map((v, i) => knapp(v.namn, station === v, i)).join("");
+    }
+    $("stationer").addEventListener("click", e => {
+      const b = e.target.closest("[data-station]"); if (!b) return;
+      const i = +b.dataset.station, v = i < 0 ? null : stationer[i];
+      if (v === station) return;
+      if (!v) { valjStation(null); return nu ? spelare.play().catch(() => {}) : spela(radioLatar()[0]); }
+      valjStation(v);
+      try { window.goatcounter && window.goatcounter.count({ path: "DJ-station: " + v.namn, title: "Station", event: true }); } catch {}
+    });
+    function valjStation(v, viaPass) {
+      if (!viaPass) avslutaPass();
+      station = v; stationTitel = null; clearInterval(infoTimer);
+      if (v) {
+        if (!viaPass) for (const a of spelarna) { clearInterval(a._t); a.pause(); }
+        clearInterval(stationLjud._t);
+        stationLjud.src = v.stream; stationLjud.volume = viaPass ? 0 : vol;
+        stationLjud.play().then(() => { if (viaPass) tona(stationLjud, vol, 3); }).catch(() => passFel());
+        lasInfo(); infoTimer = setInterval(lasInfo, 10000);
+      } else { clearInterval(stationLjud._t); stationLjud.pause(); stationLjud.removeAttribute("src"); stationLjud.load(); }
+      ritaStationer(); visaVanMix(); ritaMusik(); ritaRadio();
+    }
+    function startaPass() {
+      const gammal = spelare;
+      tona(gammal, 0, 3, () => { gammal.pause(); gammal.volume = vol; });
+      valjStation(vanStation, true);
+      pass = { latar: 0, titel: null, tid: setTimeout(passSlut, PASS_MAX) };
+    }
+    function passSlut() {
+      if (!pass) return;
+      clearTimeout(pass.tid); pass = null;
+      tona(stationLjud, 0, 3, () => { valjStation(null); nasta(); });
+    }
+    function avslutaPass() { if (pass) { clearTimeout(pass.tid); pass = null; } }
+    function passFel() {
+      if (!pass) { if (station) $("radioEtikett").textContent = "STATIONEN SVARAR INTE – FÖRSÖK IGEN"; return; }
+      avslutaPass(); valjStation(null); nasta();
+      $("radioEtikett").textContent = "HITNET SVARADE INTE – FORTSÄTTER MED DJ STIGGE";
+    }
+    stationLjud.addEventListener("error", () => { if (stationLjud.getAttribute("src")) passFel(); });
+    ["play", "pause", "playing"].forEach(h => stationLjud.addEventListener(h, () => ritaRadio()));
+    // Icecast visar vad som spelas: visa låten och räkna HitNet-låtarna i vän-mixen
+    async function lasInfo() {
+      const st = station; if (!st) return;
+      try {
+        const r = await fetch(new URL("/status-json.xsl", st.stream), { cache: "no-store" });
+        const k = [].concat((await r.json()).icestats.source || [])[0] || {};
+        const t = k.title ? (k.artist ? k.artist + " – " + k.title : k.title) : null;
+        if (station !== st || !t) return;
+        if (pass) { if (pass.titel && t !== pass.titel && ++pass.latar >= PASS_LATAR) return passSlut(); pass.titel = t; }
+        if (t !== stationTitel) { stationTitel = t; ritaRadio(); }
+      } catch { /* ingen låtinfo: tiden avgör */ }
+    }
+    function visaVanMix() {
+      const b = $("vanMixKnapp"); if (!vanStation) return;
+      b.hidden = false; b.classList.toggle("pa", vanMixPa); b.setAttribute("aria-pressed", vanMixPa);
+      b.textContent = (vanMixPa ? "✓ " : "+ ") + (station === vanStation && !pass ? "DJ Stigge" : vanStation.namn);
+    }
+    $("vanMixKnapp").addEventListener("click", () => {
+      vanMixPa = !vanMixPa;
+      if (station === vanStation) {
+        if (vanMixPa) pass = { latar: 0, titel: stationTitel, tid: setTimeout(passSlut, PASS_MAX) };
+        else if (pass) { avslutaPass(); }
+      } else if (!vanMixPa && pass) passSlut();
+      visaVanMix();
+      try { vanMixPa && window.goatcounter && window.goatcounter.count({ path: "DJ vän-mix på", title: "Vän-mix", event: true }); } catch {}
+    });
+
     function ritaRadio() {
-      const spelar = nu && !spelare.paused;
+      const spelar = station ? !stationLjud.paused : nu && !spelare.paused;
       $("radio").classList.toggle("spelar", !!spelar);
+      $("radio").classList.toggle("via-station", !!station);
       $("radioIkon").setAttribute("d", spelar ? PAUS : PLAY);
       $("spelaRadio").setAttribute("aria-label", spelar ? "Pausa" : "Spela");
+      const b = $("radioBild");
+      if (station) {
+        $("radioTitel").textContent = stationTitel || station.namn;
+        $("radioEtikett").textContent = (spelar ? "LIVE · " : "PAUSAD · ") + station.namn.toUpperCase() + (pass ? " · SEDAN DJ STIGGE" : "");
+        b.src = station.logga ? (/^https?:/.test(station.logga) ? station.logga : BAS + "musik/" + encodeURI(station.logga)) : "../assets/dj/warhol-logo.jpg";
+        b.classList.toggle("logga", !!station.logga);
+        if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: stationTitel || station.namn, artist: station.namn }); } catch {}
+        return;
+      }
+      b.classList.remove("logga");
       $("radioTitel").textContent = nu ? utanArtist(nu.titel) : "Tryck play";
       $("radioEtikett").textContent = nu ? (spelar ? "NU SPELAS" : "PAUSAD") + (artistAv(nu) !== "DJ Stigge" ? " · " + artistAv(nu).toUpperCase() : "") + (arSmakprov(nu) ? " · SMAKPROV" : "") : "DJ STIGGE RADIO";
-      const b = $("radioBild"), o = omslag(nu);
+      const o = omslag(nu);
       b.src = o || "../assets/dj/warhol-logo.jpg";
-      if ("mediaSession" in navigator && nu) navigator.mediaSession.metadata = new MediaMetadata({ title: utanArtist(nu.titel), artist: artistAv(nu), artwork: o ? [{ src: new URL(o, location.href).href }] : [] });
+      if ("mediaSession" in navigator && nu) try { navigator.mediaSession.metadata = new MediaMetadata({ title: utanArtist(nu.titel), artist: artistAv(nu), artwork: o ? [{ src: new URL(o, location.href).href }] : [] }); } catch {}
     }
-    if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", nasta); navigator.mediaSession.setActionHandler("previoustrack", forra); }
+    if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => pass ? passSlut() : nasta()); navigator.mediaSession.setActionHandler("previoustrack", forra); }
 
     function visaMusik(alla) {
       latar = alla.filter(l => !l.saknas && !l.dold && (/stigge|torpa/i.test(l.titel) || /stigge|torpa/i.test((l.kredit || {}).artist || "")));
@@ -524,7 +667,7 @@
       if (!latar.length) { $("lista").innerHTML = `<li class="tomt">Ny musik kommer snart.</li>`; return; }
       $("lista").innerHTML = latar.map((l, i) => {
         const rubrik = i === 0 || grupp(latar[i - 1]) !== grupp(l) ? `<li class="grupp">${GRUPPNAMN[grupp(l)]}</li>` : "";
-        const spelas = nu === l && !spelare.paused;
+        const spelas = nu === l && !station && !spelare.paused;
         const knapp = l.fil
           ? `<button type="button" data-spela="${i}" aria-label="Spela ${esc(utanArtist(l.titel))}"><svg viewBox="0 0 24 24"><path d="${spelas ? PAUS : PLAY}"/></svg></button>`
           : l.spotify ? `<a href="${esc(l.spotify)}" target="_blank" rel="noopener" aria-label="Lyssna på Spotify"><svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg></a>` : "";
