@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /status/
+Disallow: /mcp/
+Disallow: /server/
+Disallow: /verktyg/
+
+Sitemap: https://djstigge.se/sitemap-dj.xml
+Sitemap: https://devigtunga.se/sitemap.xml
