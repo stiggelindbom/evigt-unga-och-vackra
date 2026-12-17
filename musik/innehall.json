@@ -303,6 +303,32 @@
     },
     {
       "slappt": false,
+      "titel": "DJ Stigges - Natten är vår",
+      "info": "Ja, natten är vår",
+      "typ": "Radio ",
+      "spotify": "",
+      "fil": "dj-stigges-natten-ar-var-stigges-vip-kfeg.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "DJ Stigge",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House",
+        "isrc": "SE62M2652372"
+      },
+      "datum": "2026-12-15T20:25:18.790Z",
+      "omslag": "omslag-dj-stigges-natten-ar-var-stigges-vip.jpg",
+      "niva": {
+        "lufs": -10.9,
+        "topp": 0
+      }
+    },
+    {
+      "slappt": false,
       "titel": "DJ Stigge - Villse bland miljoner",
       "info": "Du fick nåt att vakna i mig",
       "typ": "December mix 2",
@@ -348,32 +374,6 @@
       "omslag": "omslag-dj-stigge-villse-bland-miljoner.jpg",
       "niva": {
         "lufs": -11.1,
-        "topp": 0
-      }
-    },
-    {
-      "slappt": false,
-      "titel": "DJ Stigges - Natten är vår",
-      "info": "Ja, natten är vår",
-      "typ": "Radio ",
-      "spotify": "",
-      "fil": "dj-stigges-natten-ar-var-stigges-vip-kfeg.mp3",
-      "ladda": true,
-      "kredit": {
-        "artist": "DJ Stigge",
-        "kompositor": "Stig Lindbom",
-        "textforfattare": "Stig Lindbom",
-        "producent": "Stig Lindbom",
-        "mixning": "Stig Lindbom",
-        "mastering": "Stig Lindbom",
-        "ar": "2026",
-        "genre": "House",
-        "isrc": "SE62M2652372"
-      },
-      "datum": "2026-12-15T20:25:18.790Z",
-      "omslag": "omslag-dj-stigges-natten-ar-var-stigges-vip.jpg",
-      "niva": {
-        "lufs": -10.9,
         "topp": 0
       }
     },
@@ -810,6 +810,178 @@
   ],
   "inlagg": [
     {
+      "id": "2026-12-25-nu-ar-den-ute-natten-ar-var-finns-pa-spo-ty1e",
+      "datum": "2026-12-25T08:00:00.000Z",
+      "text": "Nu är den ute! Natten är vår finns på Spotify, Apple Music och alla andra ställen. Spela den högt.\n\nHela videon och bokningar: djstigge.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram",
+        "youtube"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-25-nu-ar-den-ute-natten-ar-var-finns-pa-spo-ty1e.mp4",
+      "mime": "video/mp4",
+      "storlek": 24402859,
+      "format": "staende",
+      "planerad": "2026-12-25T08:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-24-god-jul-pa-er-tpdu",
+      "datum": "2026-12-24T18:00:00.000Z",
+      "text": "God jul på er!\n\nVid midnatt släpps Natten är vår. Ta en glögg till och håll er vakna.\n\n#DJStigge #NattenÄrVår",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-24-god-jul-pa-er-tpdu.mp4",
+      "mime": "video/mp4",
+      "storlek": 20559778,
+      "format": "staende",
+      "planerad": "2026-12-24T18:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-23-plugga-texten-sa-ni-kan-den-till-juldage-thx9",
+      "datum": "2026-12-23T18:00:00.000Z",
+      "text": "Plugga texten så ni kan den till juldagen.\n\nNatten är vår är ute på fredag. Hela textvideon finns på djstigge.se\n\n#DJStigge #NattenÄrVår",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-23-plugga-texten-sa-ni-kan-den-till-juldage-thx9.mp4",
+      "mime": "video/mp4",
+      "storlek": 12865373,
+      "format": "liggande",
+      "planerad": "2026-12-23T18:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-22-bryggan-gron-laser-mer-behover-jag-inte--t9r1",
+      "datum": "2026-12-22T18:00:00.000Z",
+      "text": "Bryggan. Grön laser. Mer behöver jag inte säga.\n\nTre dagar kvar till Natten är vår.\ndjstigge.se\n\n#DJStigge #NattenÄrVår",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-22-bryggan-gron-laser-mer-behover-jag-inte--t9r1.mp4",
+      "mime": "video/mp4",
+      "storlek": 26146771,
+      "format": "staende",
+      "planerad": "2026-12-22T18:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-21-dom-som-gar-sist-det-ar-vi-kanner-ni-ige-t2q2",
+      "datum": "2026-12-21T18:00:00.000Z",
+      "text": "Dom som går sist – det är vi. Känner ni igen er?\n\nNatten är vår kommer på juldagen. Mer musik och video på djstigge.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-21-dom-som-gar-sist-det-ar-vi-kanner-ni-ige-t2q2.mp4",
+      "mime": "video/mp4",
+      "storlek": 13397060,
+      "format": "kvadrat",
+      "planerad": "2026-12-21T18:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-20-sondag-och-fem-dagar-kvar-den-har-refran-stw0",
+      "datum": "2026-12-20T18:00:00.000Z",
+      "text": "Söndag och fem dagar kvar. Den här refrängen fastnar, jag varnar er.\n\nSka ni ha fest i vinter? Boka DJ Stigge på djstigge.se\n\n#DJStigge #NattenÄrVår",
+      "artist": "DJ Stigge",
+      "lank": "https://stigges.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-20-sondag-och-fem-dagar-kvar-den-har-refran-stw0.mp4",
+      "mime": "video/mp4",
+      "storlek": 21975692,
+      "format": "staende",
+      "planerad": "2026-12-20T18:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-19-det-borjar-lugnt-sen-hander-det-grejer-sl3l",
+      "datum": "2026-12-19T18:00:00.000Z",
+      "text": "Det börjar lugnt. Sen händer det grejer.\n\nNatten är vår, 25 december. Hela videon ligger redan på djstigge.se för den som inte kan vänta.\n\n#DJStigge #NattenÄrVår",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-19-det-borjar-lugnt-sen-hander-det-grejer-sl3l.mp4",
+      "mime": "video/mp4",
+      "storlek": 20527481,
+      "format": "staende",
+      "planerad": "2026-12-19T18:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-18-sa-har-ser-den-ut-natten-ar-var-slapps-p-sgri",
+      "datum": "2026-12-18T18:00:00.000Z",
+      "text": "Så här ser den ut. Natten är vår – släpps på juldagen.\n\nSmygtitt på videon finns på djstigge.se\n\n#DJStigge #NattenÄrVår",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "bild",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-18-sa-har-ser-den-ut-natten-ar-var-slapps-p-sgri.jpg",
+      "mime": "image/jpeg",
+      "storlek": 617873,
+      "format": "bild",
+      "planerad": "2026-12-18T18:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-17-natten-ar-var-ko13",
+      "datum": "2026-12-17T18:00:00.000Z",
+      "text": "Natten är vår ✨\nNy singel från DJ Stigge – ute 25 december!\n\nSmygtitta på videon på devigtunga.se\nBoka DJ Stigge: djstigge.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-17-natten-ar-var-ko13.mp4",
+      "mime": "video/mp4",
+      "storlek": 24411725,
+      "format": "staende",
+      "planerad": "2026-12-17T18:00:00.000Z",
+      "skickad": "2026-12-17T18:01:30.881Z"
+    },
+    {
       "id": "2026-10-28-bollen-ar-rod-de-evigt-unga-a-vackra-47zw",
       "datum": "2026-10-28T14:00:00.000Z",
       "text": "Bollen är röd! 🔴 De Evigt Unga å Vackra\n\nGrått, blött och blåsigt ute… Hösten har verkligen bestämt sig. 🌧️\nSå vi bjuder på ett leende mitt i veckan.\n\nIngvar har precis fått veta att den runda gula bollen är röd.\nHan tog det… bra. 😄\n\nIngen vet varför. Ingen behöver veta varför. Den bara rullar.\n\n🎧 Lyssna gratis på devigtunga.se – länk i bion\n\n#DeEvigtUngaÅVackra #BollenÄrRöd #Onsdagsleende #NyMusik",
@@ -845,178 +1017,6 @@
       "media": "inlagg/2026-10-25-ah-vilken-harlig-dag-de-evigt-unga-a-vac-g0yn.mp4",
       "mime": "video/mp4",
       "storlek": 17216854
-    },
-    {
-      "id": "2026-12-17-natten-ar-var-ko13",
-      "datum": "2026-12-17T18:00:00.000Z",
-      "text": "Natten är vår ✨\nNy singel från DJ Stigge – ute 25 december!\n\nSmygtitta på videon på devigtunga.se\nBoka DJ Stigge: djstigge.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
-      "artist": "DJ Stigge",
-      "lank": "https://devigtunga.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-17-natten-ar-var-ko13.mp4",
-      "mime": "video/mp4",
-      "storlek": 24411725,
-      "format": "staende",
-      "planerad": "2026-12-17T18:00:00.000Z",
-      "skickad": "2026-12-17T18:01:30.881Z"
-    },
-    {
-      "id": "2026-12-18-sa-har-ser-den-ut-natten-ar-var-slapps-p-sgri",
-      "datum": "2026-12-18T18:00:00.000Z",
-      "text": "Så här ser den ut. Natten är vår – släpps på juldagen.\n\nSmygtitt på videon finns på djstigge.se\n\n#DJStigge #NattenÄrVår",
-      "artist": "DJ Stigge",
-      "lank": "https://devigtunga.se",
-      "typ": "bild",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-18-sa-har-ser-den-ut-natten-ar-var-slapps-p-sgri.jpg",
-      "mime": "image/jpeg",
-      "storlek": 617873,
-      "format": "bild",
-      "planerad": "2026-12-18T18:00:00.000Z",
-      "vantar": true
-    },
-    {
-      "id": "2026-12-19-det-borjar-lugnt-sen-hander-det-grejer-sl3l",
-      "datum": "2026-12-19T18:00:00.000Z",
-      "text": "Det börjar lugnt. Sen händer det grejer.\n\nNatten är vår, 25 december. Hela videon ligger redan på djstigge.se för den som inte kan vänta.\n\n#DJStigge #NattenÄrVår",
-      "artist": "DJ Stigge",
-      "lank": "https://devigtunga.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-19-det-borjar-lugnt-sen-hander-det-grejer-sl3l.mp4",
-      "mime": "video/mp4",
-      "storlek": 20527481,
-      "format": "staende",
-      "planerad": "2026-12-19T18:00:00.000Z",
-      "vantar": true
-    },
-    {
-      "id": "2026-12-20-sondag-och-fem-dagar-kvar-den-har-refran-stw0",
-      "datum": "2026-12-20T18:00:00.000Z",
-      "text": "Söndag och fem dagar kvar. Den här refrängen fastnar, jag varnar er.\n\nSka ni ha fest i vinter? Boka DJ Stigge på djstigge.se\n\n#DJStigge #NattenÄrVår",
-      "artist": "DJ Stigge",
-      "lank": "https://stigges.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-20-sondag-och-fem-dagar-kvar-den-har-refran-stw0.mp4",
-      "mime": "video/mp4",
-      "storlek": 21975692,
-      "format": "staende",
-      "planerad": "2026-12-20T18:00:00.000Z",
-      "vantar": true
-    },
-    {
-      "id": "2026-12-21-dom-som-gar-sist-det-ar-vi-kanner-ni-ige-t2q2",
-      "datum": "2026-12-21T18:00:00.000Z",
-      "text": "Dom som går sist – det är vi. Känner ni igen er?\n\nNatten är vår kommer på juldagen. Mer musik och video på djstigge.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
-      "artist": "DJ Stigge",
-      "lank": "https://devigtunga.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-21-dom-som-gar-sist-det-ar-vi-kanner-ni-ige-t2q2.mp4",
-      "mime": "video/mp4",
-      "storlek": 13397060,
-      "format": "kvadrat",
-      "planerad": "2026-12-21T18:00:00.000Z",
-      "vantar": true
-    },
-    {
-      "id": "2026-12-22-bryggan-gron-laser-mer-behover-jag-inte--t9r1",
-      "datum": "2026-12-22T18:00:00.000Z",
-      "text": "Bryggan. Grön laser. Mer behöver jag inte säga.\n\nTre dagar kvar till Natten är vår.\ndjstigge.se\n\n#DJStigge #NattenÄrVår",
-      "artist": "DJ Stigge",
-      "lank": "https://devigtunga.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-22-bryggan-gron-laser-mer-behover-jag-inte--t9r1.mp4",
-      "mime": "video/mp4",
-      "storlek": 26146771,
-      "format": "staende",
-      "planerad": "2026-12-22T18:00:00.000Z",
-      "vantar": true
-    },
-    {
-      "id": "2026-12-23-plugga-texten-sa-ni-kan-den-till-juldage-thx9",
-      "datum": "2026-12-23T18:00:00.000Z",
-      "text": "Plugga texten så ni kan den till juldagen.\n\nNatten är vår är ute på fredag. Hela textvideon finns på djstigge.se\n\n#DJStigge #NattenÄrVår",
-      "artist": "DJ Stigge",
-      "lank": "https://devigtunga.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-23-plugga-texten-sa-ni-kan-den-till-juldage-thx9.mp4",
-      "mime": "video/mp4",
-      "storlek": 12865373,
-      "format": "liggande",
-      "planerad": "2026-12-23T18:00:00.000Z",
-      "vantar": true
-    },
-    {
-      "id": "2026-12-24-god-jul-pa-er-tpdu",
-      "datum": "2026-12-24T18:00:00.000Z",
-      "text": "God jul på er!\n\nVid midnatt släpps Natten är vår. Ta en glögg till och håll er vakna.\n\n#DJStigge #NattenÄrVår",
-      "artist": "DJ Stigge",
-      "lank": "https://devigtunga.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-24-god-jul-pa-er-tpdu.mp4",
-      "mime": "video/mp4",
-      "storlek": 20559778,
-      "format": "staende",
-      "planerad": "2026-12-24T18:00:00.000Z",
-      "vantar": true
-    },
-    {
-      "id": "2026-12-25-nu-ar-den-ute-natten-ar-var-finns-pa-spo-ty1e",
-      "datum": "2026-12-25T08:00:00.000Z",
-      "text": "Nu är den ute! Natten är vår finns på Spotify, Apple Music och alla andra ställen. Spela den högt.\n\nHela videon och bokningar: djstigge.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
-      "artist": "DJ Stigge",
-      "lank": "https://devigtunga.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram",
-        "youtube"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-25-nu-ar-den-ute-natten-ar-var-finns-pa-spo-ty1e.mp4",
-      "mime": "video/mp4",
-      "storlek": 24402859,
-      "format": "staende",
-      "planerad": "2026-12-25T08:00:00.000Z",
-      "vantar": true
     }
   ],
   "artister": [
