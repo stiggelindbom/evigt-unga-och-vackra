@@ -1506,7 +1506,7 @@
 
     // Artisten för en låt: står det "DJ Stigge –" först i titeln är det DJ Stigge, annars det som står under Upphovspersoner
     const artistFor = l => /^dj\s*stigge\b/i.test(ren(l.titel)) ? "DJ Stigge" : ren(l.kredit && l.kredit.artist) || "De Evigt Unga å Vackra";
-    const utanArtist = t => ren(t).replace(/^dj\s*stigge\s*[-–—:]?\s*/i, "");
+    const utanArtist = t => ren(t).replace(/^dj\s*stigges?\s*[-–—:]?\s*/i, "");
     // Hashtaggar efter artist: DJ Stigge är club/dans/house, bandet är fest
     function hashtaggar(artist) {
       if (/stigge/i.test(artist)) return "#DJStigge #clubmusic #dance #house #housemusic #dancefloor";
