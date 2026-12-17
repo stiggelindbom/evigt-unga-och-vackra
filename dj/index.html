@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DJ Stigge – DJ till klubb, fest &amp; event</title>
+  <meta name="description" content="DJ Stigge – DJ till klubb, företagsfest, bröllop och privatfest. Lyssna på musiken och kolla om ditt datum är ledigt.">
+  <meta property="og:title" content="DJ Stigge">
+  <meta property="og:description" content="DJ till klubb, fest och event. Kolla om ditt datum är ledigt.">
+  <meta property="og:image" content="../assets/omslag.jpg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --svart: #050509; --yta: #0e0e18; --yta2: #151526; --kant: #26264a;
+      --cyan: #22e4ff; --magenta: #ff2bd6; --lila: #8b5cff;
+      --text: #eef0ff; --dampad: #9aa0c8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--svart); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-x: hidden; }
+    a { color: var(--cyan); }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+    h1, h2, h3 { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; letter-spacing: .04em; line-height: 1; margin: 0; }
+    h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: .4em; }
+    h2 span { background: linear-gradient(90deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    section { padding: 72px 0; }
+    .ingress { color: var(--dampad); max-width: 640px; margin: 0 0 32px; }
+
+    /* Meny */
+    nav { position: sticky; top: 0; z-index: 20; background: rgba(5,5,9,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--kant); }
+    nav .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+    nav .brand { font-family: "Bebas Neue", sans-serif; font-size: 1.7rem; letter-spacing: .08em; color: var(--text); text-decoration: none; margin-right: auto; text-shadow: 0 0 12px rgba(34,228,255,.6); }
+    nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+    nav ul a { color: var(--dampad); text-decoration: none; font-weight: 600; font-size: .92rem; }
+    nav ul a:hover { color: var(--text); }
+    .knapp { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; border: 0; cursor: pointer; font: 800 .95rem Inter, sans-serif; text-decoration: none; color: #050509; background: linear-gradient(90deg, var(--cyan), var(--magenta)); box-shadow: 0 0 24px rgba(255,43,214,.35); transition: transform .15s, box-shadow .15s; }
+    .knapp:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(34,228,255,.5); }
+    .knapp.kontur { background: transparent; color: var(--text); border: 1px solid var(--kant); box-shadow: none; }
+    .knapp.kontur:hover { border-color: var(--cyan); }
+    .knapp.liten { padding: 8px 16px; font-size: .85rem; }
+    .knappar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    /* Hero */
+    .hero { position: relative; padding: 56px 0 72px; text-align: center; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; background: radial-gradient(40% 50% at 25% 30%, rgba(139,92,255,.35), transparent 70%), radial-gradient(40% 50% at 75% 20%, rgba(255,43,214,.25), transparent 70%), radial-gradient(50% 50% at 50% 80%, rgba(34,228,255,.18), transparent 70%); pointer-events: none; animation: puls 8s ease-in-out infinite alternate; }
+    @keyframes puls { to { transform: scale(1.08) translateY(-3%); } }
+    .hero > * { position: relative; }
+    .artist { font-size: clamp(4.5rem, 19vw, 12rem); letter-spacing: .06em; color: #fff; text-shadow: 0 0 10px rgba(34,228,255,.9), 0 0 40px rgba(34,228,255,.5), 0 0 90px rgba(255,43,214,.45); }
+    .slogan { font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--dampad); font-size: clamp(.7rem, 2.4vw, .95rem); margin: 6px 0 30px; }
+    .video { position: relative; width: min(900px, 100%); margin: 0 auto 26px; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; background: #000; border: 1px solid var(--kant); box-shadow: 0 0 0 1px rgba(34,228,255,.15), 0 20px 80px rgba(139,92,255,.35); }
+    .video video, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+    .video .ljud { position: absolute; right: 14px; bottom: 14px; z-index: 2; }
+    .nytt { margin: 0 0 6px; color: var(--magenta); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; }
+    .nytt-titel { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 8px; }
+    .nytt-text { color: var(--dampad); margin: 0 auto 22px; max-width: 560px; }
+
+    /* Tjänster */
+    .kort-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .kort { background: linear-gradient(180deg, var(--yta2), var(--yta)); border: 1px solid var(--kant); border-radius: 16px; padding: 24px; transition: border-color .2s, transform .2s; }
+    .kort:hover { border-color: var(--lila); transform: translateY(-3px); }
+    .kort .ikon { font-size: 1.9rem; }
+    .kort h3 { font-size: 1.7rem; margin: 10px 0 6px; }
+    .kort p { margin: 0; color: var(--dampad); font-size: .95rem; }
+
+    /* Musik */
+    .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .spar { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; background: var(--yta); border: 1px solid var(--kant); border-radius: 14px; padding: 10px 14px 10px 10px; }
+    .spar.aktiv { border-color: var(--cyan); box-shadow: 0 0 20px rgba(34,228,255,.18); }
+    .spar.markerad { border-color: var(--magenta); box-shadow: 0 0 24px rgba(255,43,214,.3); }
+    .spar .bild { position: relative; width: 52px; height: 52px; border-radius: 10px; overflow: hidden; background: var(--yta2); }
+    .spar .bild img { width: 100%; height: 100%; object-fit: cover; }
+    .spar .bild button, .spar .bild a { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.35); border: 0; color: #fff; cursor: pointer; }
+    .spar .bild svg { width: 24px; height: 24px; fill: currentColor; }
+    .spar b { display: block; }
+    .spar small { color: var(--dampad); }
+    .spar .hoger { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--kant); color: var(--text); background: transparent; text-decoration: none; font: 600 .8rem Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+    .pill:hover { border-color: var(--cyan); }
+    .pill.ladda { border-color: var(--magenta); color: #fff; }
+    .tomt { color: var(--dampad); }
+    .folj { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    /* Om */
+    .om { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
+    .om img { border-radius: 18px; border: 1px solid var(--kant); aspect-ratio: 1; object-fit: cover; width: 100%; }
+    .om p { color: var(--dampad); white-space: pre-line; }
+
+    /* Omdömen */
+    .citat { background: var(--yta); border: 1px solid var(--kant); border-radius: 16px; padding: 24px; margin: 0; }
+    .citat p { margin: 0 0 12px; font-size: 1.05rem; }
+    .citat cite { color: var(--magenta); font-style: normal; font-weight: 600; }
+
+    /* FAQ */
+    details { background: var(--yta); border: 1px solid var(--kant); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::after { content: "+"; color: var(--cyan); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--dampad); margin: 10px 0 0; white-space: pre-line; }
+
+    /* Boka */
+    .boka { background: radial-gradient(60% 80% at 50% 0%, rgba(139,92,255,.22), transparent 70%); }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--yta); border: 1px solid var(--kant); border-radius: 18px; padding: 26px; }
+    label { display: grid; gap: 6px; font-weight: 600; font-size: .88rem; }
+    label.hel { grid-column: 1 / -1; }
+    input, select, textarea { font: inherit; color: var(--text); background: var(--svart); border: 1px solid var(--kant); border-radius: 10px; padding: 11px 12px; width: 100%; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-fot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between; }
+    .form-fot small { color: var(--dampad); }
+    .kontakt-rad { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 22px; color: var(--dampad); }
+    .kontakt-rad a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .tack { display: none; grid-column: 1 / -1; padding: 14px; border-radius: 10px; background: rgba(34,228,255,.1); border: 1px solid var(--cyan); }
+
+    footer { border-top: 1px solid var(--kant); padding: 36px 0 90px; color: var(--dampad); font-size: .9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+    footer a { color: var(--text); text-decoration: none; }
+    .bandet { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 999px; border: 1px solid #5c4a1c; color: #f5c518 !important; font-weight: 600; }
+
+    .mobilboka { display: none; }
+    @media (max-width: 760px) {
+      nav ul { display: none; }
+      .om { grid-template-columns: 1fr; }
+      form { grid-template-columns: 1fr; padding: 18px; }
+      .spar { grid-template-columns: 52px 1fr; }
+      .spar .hoger { grid-column: 1 / -1; justify-content: flex-start; }
+      section { padding: 56px 0; }
+      .mobilboka { display: flex; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 30; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#">DJ Stigge</a>
+      <ul>
+        <li><a href="#tjanster">Tjänster</a></li>
+        <li><a href="#musik">Musik</a></li>
+        <li><a href="#om">Om</a></li>
+        <li><a href="#fragor">Frågor</a></li>
+      </ul>
+      <a class="knapp liten" href="#boka">Boka DJ</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1 class="artist">DJ Stigge</h1>
+      <p class="slogan" id="slogan">Klubb · Fest · Event</p>
+      <div id="slapp"></div>
+      <div class="knappar">
+        <a class="knapp" href="#boka">Kolla om ditt datum är ledigt</a>
+        <a class="knapp kontur" href="#musik">Lyssna på musiken</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="tjanster">
+    <div class="wrap">
+      <h2>Rätt musik för <span>rätt kväll</span></h2>
+      <p class="ingress">Från klubbgolv till bröllopsfest – musiken anpassas efter publiken och stämningen.</p>
+      <div class="kort-rad" id="tjansterRad"></div>
+    </div>
+  </section>
+
+  <section id="musik">
+    <div class="wrap">
+      <h2>Musik <span>&amp; släpp</span></h2>
+      <p class="ingress">Egna låtar och remixer. Spela direkt här – DJ-kollegor laddar ner fritt.</p>
+      <ol class="lista" id="lista"><li class="tomt">Laddar musiken…</li></ol>
+      <div class="folj" id="folj"></div>
+    </div>
+  </section>
+
+  <section id="om">
+    <div class="wrap om">
+      <img src="../assets/omslag.jpg" alt="DJ Stigge" id="omBild">
+      <div>
+        <h2>Om <span>DJ Stigge</span></h2>
+        <p id="omText"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="omdomen" hidden>
+    <div class="wrap">
+      <h2>Det säger <span>publiken</span></h2>
+      <div class="kort-rad" id="omdomenRad"></div>
+    </div>
+  </section>
+
+  <section id="fragor">
+    <div class="wrap">
+      <h2>Frågor <span>&amp; svar</span></h2>
+      <div id="faqLista"></div>
+    </div>
+  </section>
+
+  <section id="boka" class="boka">
+    <div class="wrap">
+      <h2>Är ert datum <span>ledigt?</span></h2>
+      <p class="ingress">Berätta lite om festen så hör jag av mig med ett förslag.</p>
+      <div class="kontakt-rad" id="kontaktRad"></div>
+      <form id="bokaForm" novalidate>
+        <label>Namn *<input name="namn" required autocomplete="name"></label>
+        <label>E-post *<input name="epost" type="email" required autocomplete="email"></label>
+        <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+        <label>Typ av event
+          <select name="typ">
+            <option>Klubb / krog</option><option>Företagsfest / event</option><option>Bröllop</option><option>Privatfest / födelsedag</option><option>Annat</option>
+          </select>
+        </label>
+        <label>Datum<input name="datum" type="date"></label>
+        <label>Plats / lokal<input name="plats" placeholder="t.ex. Göteborg"></label>
+        <label>Antal gäster (ungefär)<input name="gaster" inputmode="numeric"></label>
+        <label>Tid<input name="tid" placeholder="t.ex. 19:00–01:00"></label>
+        <label class="hel">Berätta om festen *<textarea name="meddelande" required placeholder="Stil på musiken, önskelåtar, behövs ljud och ljus?"></textarea></label>
+        <div class="form-fot">
+          <small>Uppgifterna skickas som ett mejl från dig – inget sparas på sidan.</small>
+          <button class="knapp" type="submit">Skicka förfrågan</button>
+        </div>
+        <div class="tack" id="tack">Ditt mejlprogram öppnas med förfrågan ifylld – tryck <b>Skicka</b> där. Öppnades inget? Mejla direkt till <a id="tackMejl"></a>.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div>© <span id="ar"></span> DJ Stigge · <span id="fotLankar"></span></div>
+      <a class="bandet" href="https://devigtunga.se/">★ De Evigt Unga å Vackra →</a>
+    </div>
+  </footer>
+
+  <div class="mobilboka"><a class="knapp" href="#boka">Boka DJ Stigge</a></div>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const BAS = "../";   // sidan ligger i /dj/ (och visas som stigges.se) – musiken ligger i /musik/
+    const PLAY = "M8 5v14l11-7z", PAUS = "M6 5h4v14H6zM14 5h4v14h-4z";
+    $("ar").textContent = new Date().getFullYear();
+
+    // Standardtexter – ändras i backoffice under Låtar → 🎧 DJ Stigge-sidan
+    const STD = {
+      slogan: "Klubb · Fest · Event",
+      om: "DJ Stigge spelar allt från house och klubbmusik till de stora festklassikerna – och läser av dansgolvet hela kvällen.\n\nBakom spakarna står Stig Lindbom, som också skriver och producerar egen musik och står bakom festbandet De Evigt Unga å Vackra.",
+      tjanster: [
+        { ikon: "🪩", rubrik: "Klubb & krog", text: "House, dance och klubbhits som håller golvet fullt till stängning." },
+        { ikon: "🏢", rubrik: "Företag & event", text: "Mingel, middag och fest – musiken växer med kvällen." },
+        { ikon: "💍", rubrik: "Bröllop", text: "Från första dansen till sista låten, med era önskemål i fokus." },
+        { ikon: "🎉", rubrik: "Privatfest", text: "Födelsedag, jubileum eller bara fest – alla generationer på golvet." }
+      ],
+      faq: [
+        { fraga: "Hur långt i förväg ska jag boka?", svar: "Ju tidigare desto bättre – särskilt fredagar och lördagar under sommaren och december. Skicka en förfrågan så kollar jag datumet direkt." },
+        { fraga: "Har du med ljud och ljus?", svar: "Det går att lösa. Skriv i förfrågan hur stor lokalen är och hur många gäster ni blir." },
+        { fraga: "Kan vi önska låtar?", svar: "Absolut. Skicka gärna en lista med favoriter – och låtar ni absolut inte vill höra." },
+        { fraga: "Vilka områden spelar du i?", svar: "Hela Sverige – resa och eventuell övernattning tas med i offerten." }
+      ],
+      omdomen: []
+    };
+
+    fetch(BAS + "musik/innehall.json", { cache: "no-store" }).then(r => r.json()).then(start).catch(() => start({}));
+
+    function start(D) {
+      const S = Object.assign({}, STD, D.dj || {});
+      const artist = (D.artister || []).find(a => /stigge/i.test(a.namn)) || {};
+      $("slogan").textContent = S.slogan || STD.slogan;
+      $("omText").textContent = S.om || STD.om;
+      if (S.bild) $("omBild").dataset.egen = "1", $("omBild").src = /^https?:/.test(S.bild) ? S.bild : BAS + "musik/" + encodeURI(S.bild);
+
+      const tj = (S.tjanster && S.tjanster.length ? S.tjanster : STD.tjanster);
+      $("tjansterRad").innerHTML = tj.map(t => `<div class="kort"><div class="ikon">${esc(t.ikon || "🎧")}</div><h3>${esc(t.rubrik)}</h3><p>${esc(t.text)}</p></div>`).join("");
+      const fq = (S.faq && S.faq.length ? S.faq : STD.faq);
+      $("faqLista").innerHTML = fq.map(f => `<details><summary>${esc(f.fraga)}</summary><p>${esc(f.svar)}</p></details>`).join("");
+      if (S.omdomen && S.omdomen.length) {
+        $("omdomen").hidden = false;
+        $("omdomenRad").innerHTML = S.omdomen.map(o => `<blockquote class="citat"><p>”${esc(o.text)}”</p>${o.vem ? `<cite>– ${esc(o.vem)}</cite>` : ""}</blockquote>`).join("");
+      }
+
+      // Kontakt
+      const mejl = S.epost || (D.lankar || {}).mejl || "";
+      const tel = S.telefon || "";
+      $("kontaktRad").innerHTML = [tel ? `📞 <a href="tel:${esc(tel.replace(/[^\d+]/g, ""))}">${esc(tel)}</a>` : "", mejl ? `✉️ <a href="mailto:${esc(mejl)}">${esc(mejl)}</a>` : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("");
+      $("tackMejl").textContent = mejl; $("tackMejl").href = "mailto:" + mejl;
+      $("bokaForm").addEventListener("submit", ev => {
+        ev.preventDefault();
+        const f = ev.target;
+        if (!f.reportValidity()) return;
+        const v = Object.fromEntries(new FormData(f));
+        const rader = [
+          ["Namn", v.namn], ["E-post", v.epost], ["Telefon", v.telefon], ["Typ av event", v.typ],
+          ["Datum", v.datum], ["Tid", v.tid], ["Plats", v.plats], ["Antal gäster", v.gaster]
+        ].filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`);
+        const amne = `Bokningsförfrågan DJ Stigge – ${v.typ}${v.datum ? " " + v.datum : ""}`;
+        const text = rader.join("\n") + "\n\n" + v.meddelande;
+        location.href = `mailto:${mejl}?subject=${encodeURIComponent(amne)}&body=${encodeURIComponent(text)}`;
+        $("tack").style.display = "block";
+        try { window.goatcounter && window.goatcounter.count({ path: "DJ Stigge: bokningsförfrågan", title: "Bokning", event: true }); } catch {}
+      });
+
+      // Sociala länkar (från Kontona i backoffice)
+      const soc = [["spotify", "Spotify"], ["soundcloud", "SoundCloud"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"], ["facebook", "Facebook"]]
+        .filter(([k]) => artist[k]).map(([k, n]) => `<a class="pill" href="${esc(artist[k])}" target="_blank" rel="noopener">${n}</a>`);
+      $("folj").innerHTML = soc.join("");
+      $("fotLankar").innerHTML = soc.length ? soc.map(s => s.replace('class="pill" ', "")).join(" · ") : "";
+
+      visaSlapp(S);
+      visaMusik(D.latar || []);
+
+      const statKod = String((D.lankar || {}).statistik || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "");
+      if (statKod) { const sc = document.createElement("script"); sc.async = true; sc.dataset.goatcounter = `https://${statKod}.goatcounter.com/count`; sc.src = "https://gc.zgo.at/count.js"; document.body.appendChild(sc); }
+    }
+
+    // --- Videon överst (Låtar → 🎧 DJ Stigge-sidan i backoffice) ---
+    function visaSlapp(S) {
+      if (!S.video || S.aktiv === false) return;
+      const yt = (String(S.video).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/) || [])[1];
+      const src = /^https?:/.test(S.video) ? S.video : BAS + S.video;
+      $("slapp").innerHTML = `${S.titel ? `<p class="nytt">★ Nytt släpp ★</p><h2 class="nytt-titel">${esc(S.titel)}</h2>` : ""}
+        <div class="video">${yt
+          ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&playsinline=1&controls=0&rel=0&modestbranding=1" title="${esc(S.titel || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+          : `<video src="${esc(src)}" muted autoplay loop playsinline preload="auto"></video>`}
+          <button class="knapp liten ljud" type="button">🔊 Spela med ljud</button></div>
+        ${S.text ? `<p class="nytt-text">${esc(S.text)}</p>` : ""}
+        ${S.lank ? `<div class="knappar" style="margin-bottom:18px"><a class="knapp" id="slappKnapp" href="${esc(S.lank)}"${/^https?:/.test(S.lank) && !/stigges\.se|devigtunga\.se/.test(S.lank) ? ' target="_blank" rel="noopener"' : ""}>${esc(S.knapp || "🎧 Lyssna nu")}</a></div>` : ""}`;
+      const ram = $("slapp").querySelector(".video"), knapp = ram.querySelector(".ljud");
+      knapp.addEventListener("click", () => {
+        spelare.pause();
+        if (yt) ram.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&playsinline=1&rel=0" title="${esc(S.titel || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        else { const v = ram.querySelector("video"); v.muted = false; v.currentTime = 0; v.controls = true; v.play().catch(() => {}); knapp.remove(); }
+        try { window.goatcounter && window.goatcounter.count({ path: "DJ Stigge video: " + (S.titel || "nytt släpp"), title: "Video", event: true }); } catch {}
+      });
+      // Knapp till en låt i listan (#lat-…): scrolla dit och markera den
+      const m = String(S.lank || "").match(/#(lat-[\w-]+)$/);
+      if (m) $("slappKnapp")?.addEventListener("click", ev => { ev.preventDefault(); markera(m[1]); });
+    }
+
+    // --- Musiken: alla låtar med DJ Stigge i titeln eller som artist ---
+    const slugga = t => String(t).toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const utanArtist = t => String(t || "").trim().replace(/^dj\s*stigges?\s*[-–—:]?\s*/i, "");
+    const arSmakprov = l => !l.slappt && typeof l.klipp === "number";
+    const spelare = new Audio(); let nu = null, latar = [];
+    spelare.addEventListener("timeupdate", () => {
+      if (nu && arSmakprov(nu) && spelare.currentTime >= nu.klipp + (nu.klippLangd || 30)) { spelare.pause(); spelare.currentTime = nu.klipp; }
+    });
+    ["play", "pause", "ended"].forEach(h => spelare.addEventListener(h, ritaMusik));
+
+    function visaMusik(alla) {
+      latar = alla.filter(l => !l.saknas && (/stigge/i.test(l.titel) || /stigge/i.test((l.kredit || {}).artist || "")));
+      // Om-bilden: egen bild från backoffice, annars omslaget till senaste DJ Stigge-låten
+      const medOmslag = latar.find(l => l.omslag);
+      if (!$("omBild").dataset.egen && medOmslag) $("omBild").src = /^https?:/.test(medOmslag.omslag) ? medOmslag.omslag : BAS + "musik/" + encodeURI(medOmslag.omslag);
+      ritaMusik();
+      if (location.hash.startsWith("#lat-")) setTimeout(() => markera(location.hash.slice(1)), 300);
+    }
+    function ritaMusik() {
+      if (!latar.length) { $("lista").innerHTML = `<li class="tomt">Ny musik kommer snart.</li>`; return; }
+      const omslag = l => !l.omslag ? BAS + "assets/omslag.jpg" : /^https?:/.test(l.omslag) ? l.omslag : BAS + "musik/" + encodeURI(l.omslag);
+      $("lista").innerHTML = latar.map((l, i) => {
+        const spelas = nu === l && !spelare.paused;
+        const knapp = l.fil
+          ? `<button type="button" data-spela="${i}" aria-label="Spela ${esc(utanArtist(l.titel))}"><svg viewBox="0 0 24 24"><path d="${spelas ? PAUS : PLAY}"/></svg></button>`
+          : l.spotify ? `<a href="${esc(l.spotify)}" target="_blank" rel="noopener" aria-label="Lyssna på Spotify"><svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg></a>` : "";
+        const under = [...new Set([arSmakprov(l) ? `${l.klippLangd || 30} s smakprov` : "", l.slappt ? "Släppt" : "Demo", l.typ].filter(Boolean))].join(" · ");
+        return `<li class="spar${nu === l ? " aktiv" : ""}" id="lat-${slugga(l.titel)}">
+          <div class="bild"><img src="${omslag(l)}" alt="" loading="lazy">${knapp}</div>
+          <div><b>${esc(utanArtist(l.titel))}</b><small>${esc(under)}</small></div>
+          <div class="hoger">
+            ${l.spotify ? `<a class="pill" href="${esc(l.spotify)}" target="_blank" rel="noopener">Spotify</a>` : ""}
+            ${l.soundcloud && l.soundcloud.url ? `<a class="pill" href="${esc(l.soundcloud.url)}" target="_blank" rel="noopener">SoundCloud</a>` : ""}
+            ${l.ladda && l.fil && !arSmakprov(l) ? `<button class="pill ladda" type="button" data-ladda="${i}">⬇ Ladda ner</button>` : ""}
+          </div></li>`;
+      }).join("");
+    }
+    $("lista").addEventListener("click", e => {
+      const s = e.target.closest("[data-spela]"), d = e.target.closest("[data-ladda]");
+      if (s) {
+        const l = latar[+s.dataset.spela];
+        if (nu === l) { spelare.paused ? spelare.play() : spelare.pause(); return; }
+        nu = l; spelare.src = BAS + "musik/" + encodeURI(l.fil);
+        if (arSmakprov(l)) spelare.currentTime = l.klipp;
+        spelare.play().catch(() => {}); ritaMusik();
+      }
+      if (d) {
+        const l = latar[+d.dataset.ladda], a = document.createElement("a");
+        a.href = BAS + "musik/" + encodeURI(l.fil); a.download = `DJ Stigge - ${utanArtist(l.titel)}.mp3`;
+        document.body.appendChild(a); a.click(); a.remove();
+        try { window.goatcounter && window.goatcounter.count({ path: "Nedladdad: " + l.titel, title: "Nedladdad", event: true }); } catch {}
+      }
+    });
+    function markera(id) {
+      const el = document.getElementById(id); if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("markerad"); setTimeout(() => el.classList.remove("markerad"), 4000);
+    }
+  })();
+  </script>
+</body>
+</html>
