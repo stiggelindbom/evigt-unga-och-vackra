@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Låter stigges.se (och www.stigges.se) visa DJ Stigge-sidan (dj/ i devigtunga-sajten) i stället för att skicka vidare till Facebook.
+# Lägger DJ Stigge-sidan (dj/ i devigtunga-sajten) på djstigge.se – och låter stigges.se skicka dit i stället för till Facebook.
+# Pekar djstigge.se inte på den här servern än visas sidan direkt på stigges.se. Kör då skriptet igen när DNS är klar.
 # Körs som root på nbm-1 EFTER verktyg/installera-server.sh (som skapar sajten och blocket devigtunga_innehall):
 #   curl -fsSL https://raw.githubusercontent.com/stiggelindbom/evigt-unga-och-vackra/main/verktyg/stigges-till-dj.sh | sudo bash
-# - DNS behöver inte ändras: stigges.se pekar redan på nbm-1. E-posten (MX hos Microsoft 365) rörs inte.
+# - DNS för djstigge.se hos one.com: A och AAAA för @ och www → serverns adresser (samma som devigtunga.se).
+# - stigges.se pekar redan hit. E-posten (MX hos Microsoft 365) rörs inte.
 # - tid.stigges.se (iTime) och andra underdomäner påverkas inte.
 # - Den gamla inställningen sparas i /etc/caddy/sparat-stigges-<tid>/ och kan läggas tillbaka.
 # - Går att köra igen.
@@ -28,24 +30,33 @@ for f in "${TRAFFAR[@]}"; do
   mkdir -p "$SPARA"; mv "$f" "$SPARA/"; echo "Flyttade undan $f till $SPARA/"
 done
 
-cat > "$NY" <<'EOF'
-# stigges.se – DJ Stigge-sidan (dj/ i devigtunga-sajten). Ingen åtkomstlogg (inga IP-adresser sparas).
-stigges.se {
+# Huvudadress: djstigge.se om den pekar på samma server som devigtunga.se, annars stigges.se
+if [ -n "$(getent ahostsv4 djstigge.se | awk '{print $1}' | sort -u)" ] && \
+   [ "$(getent ahostsv4 djstigge.se | awk '{print $1}' | sort -u)" = "$(getent ahostsv4 devigtunga.se | awk '{print $1}' | sort -u)" ]; then
+  HUVUD=djstigge.se; ANDRA="www.djstigge.se, stigges.se, www.stigges.se"
+else
+  HUVUD=stigges.se; ANDRA="www.stigges.se"
+  echo "OBS: djstigge.se pekar inte hit än – sidan läggs på stigges.se så länge. Kör skriptet igen när DNS för djstigge.se är klar."
+fi
+
+cat > "$NY" <<EOF
+# DJ Stigge-sidan (dj/ i devigtunga-sajten) på $HUVUD. Ingen åtkomstlogg (inga IP-adresser sparas).
+$HUVUD {
 	header Strict-Transport-Security "max-age=31536000"
 	@start path /
 	rewrite @start /dj/
 	import devigtunga_innehall
 }
 
-www.stigges.se {
-	redir https://stigges.se{uri} permanent
+$ANDRA {
+	redir https://$HUVUD{uri} permanent
 }
 EOF
 
 if caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1; then
   systemctl reload caddy
-  echo "Klart! stigges.se visar nu DJ Stigge-sidan (det kan ta en minut innan certifikatet är klart)."
-  [ -d "$SPARA" ] && echo "Den gamla inställningen ligger i $SPARA/"
+  echo "Klart! DJ Stigge-sidan ligger nu på https://$HUVUD (det kan ta en minut innan certifikatet är klart). Skickas dit: $ANDRA"
+  if [ -d "$SPARA" ]; then echo "Den gamla inställningen ligger i $SPARA/"; fi
 else
   echo "Caddy godkände inte inställningen – återställer:"
   caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile || true
