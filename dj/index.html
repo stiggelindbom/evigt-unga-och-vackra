@@ -116,6 +116,16 @@
     .lista .grupp:first-child { margin-top: 0; }
     .folj { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
+    /* Senaste nytt */
+    .inlagg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .inlagg { background: var(--yta); border: 1px solid var(--kant); border-radius: 16px; overflow: hidden; display: grid; align-content: start; }
+    .inlagg video, .inlagg img { width: 100%; max-height: 440px; object-fit: contain; background: #000; display: block; }
+    .inlagg div { padding: 12px 14px 14px; display: grid; gap: 6px; }
+    .inlagg p { margin: 0; white-space: pre-line; font-size: .93rem; }
+    .inlagg small { color: var(--dampad); font-size: .78rem; }
+    .spotify-folj { margin-top: 22px; border-radius: 14px; overflow: hidden; }
+    .spotify-folj iframe { width: 100%; height: 152px; border: 0; display: block; }
+
     /* Om */
     .om { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
     .om img { border-radius: 18px; border: 1px solid var(--kant); aspect-ratio: 1; object-fit: cover; width: 100%; height: auto; box-shadow: 0 20px 60px rgba(155,60,255,.3); }
@@ -234,6 +244,13 @@
       <h3 class="lista-rubrik">Musik &amp; släpp</h3>
       <ol class="lista" id="lista"><li class="tomt">Laddar musiken…</li></ol>
       <div class="folj" id="folj"></div>
+    </div>
+  </section>
+
+  <section id="nytt" hidden>
+    <div class="wrap">
+      <h2>Senaste <span>nytt</span></h2>
+      <div class="inlagg-grid" id="inlagg"></div>
     </div>
   </section>
 
@@ -386,6 +403,18 @@
         .filter(([k]) => artist[k]).map(([k, n]) => `<a class="pill" href="${esc(artist[k])}" target="_blank" rel="noopener">${n}</a>`);
       $("folj").innerHTML = soc.join("");
       $("fotLankar").innerHTML = soc.length ? soc.map(s => s.replace('class="pill" ', "")).join(" · ") : "";
+
+      // Senaste nytt: DJ Stigges och Torpa Boys inlägg från backoffice (planerade syns först när det är dags)
+      const poster = (D.inlagg || []).filter(p => p.typ !== "paminnelse" && /stigge|torpa/i.test(p.artist || "") && (!p.planerad || new Date(p.planerad) <= new Date())).slice(0, 6);
+      if (poster.length) {
+        const media = p => !p.media ? "" : p.typ === "video" ? `<video src="${esc(/^https?:/.test(p.media) ? p.media : BAS + p.media)}#t=0.1" controls playsinline preload="metadata"></video>` : `<img src="${esc(/^https?:/.test(p.media) ? p.media : BAS + p.media)}" alt="" loading="lazy">`;
+        $("inlagg").innerHTML = poster.map(p => `<article class="inlagg">${media(p)}<div><p>${esc(p.text)}</p><small>${new Date(p.datum || p.planerad).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" })}</small></div></article>`).join("");
+        $("nytt").hidden = false;
+        $("inlagg").addEventListener("play", e => { document.querySelectorAll("#inlagg video").forEach(v => { if (v !== e.target) v.pause(); }); spelare.pause(); }, true);
+      }
+      // Följ DJ Stigge på Spotify (när länken finns under Artister i backoffice)
+      const sp = String(artist.spotify || "").match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?artist\/([A-Za-z0-9]+)/);
+      if (sp) $("folj").insertAdjacentHTML("afterend", `<div class="spotify-folj"><iframe src="https://open.spotify.com/embed/artist/${sp[1]}?theme=0" loading="lazy" allow="encrypted-media" title="DJ Stigge på Spotify"></iframe></div>`);
 
       visaSlapp(S);
       visaMusik(D.latar || []);

@@ -510,7 +510,7 @@
         <div>
           <p>Vi är <strong>De Evigt Unga å Vackra</strong> – ett gäng glada grabbar som vägrar bli vuxna. Åldern är bara en siffra, och den siffran har vi glömt.</p>
           <p>Vi gör musik för fester, sommarkvällar och depåpartyn: hårda drops, reggaegung och refränger man skriker med i redan andra gången. Det mesta med glimten i ögat – livet är för kort för att ta sig själv på allvar.</p>
-          <p>Producerat av <strong>DJ Stigge</strong>. Tungan ute, solglasögonen på – <strong>när vi går för guld</strong>.</p>
+          <p>Producerat av <a href="dj/" class="till-dj"><strong>DJ Stigge</strong></a>. Tungan ute, solglasögonen på – <strong>när vi går för guld</strong>.</p>
           <figure class="strocitat vanster">
         <blockquote>“I am an optimist. It does not seem to be much use being anything else.”</blockquote>
         <figcaption>Winston Churchill<i>Jag är optimist. Det verkar inte vara mycket idé att vara något annat.</i></figcaption>
@@ -778,7 +778,7 @@
     const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     // --- Egna inlägg från backoffice (video/bild + text) ---
     (() => {
-      const poster = (DATA.inlagg || []).filter(p => p.typ !== "paminnelse" && (!p.planerad || new Date(p.planerad) <= new Date())).slice(0, 6); if (!poster.length) return;   // planerade syns först när det är dags
+      const poster = (DATA.inlagg || []).filter(p => p.typ !== "paminnelse" && !/stigge|torpa/i.test(p.artist || "") && (!p.planerad || new Date(p.planerad) <= new Date())).slice(0, 6); if (!poster.length) return;   // planerade syns först när det är dags
       const media = p => !p.media ? "" : p.typ === "video"
         ? `<video src="${esc(p.media)}#t=0.1" controls playsinline preload="metadata"></video>`
         : `<img src="${esc(p.media)}" alt="" loading="lazy">`;
