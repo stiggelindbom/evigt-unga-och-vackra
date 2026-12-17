@@ -931,7 +931,7 @@
       : "";
 
     // --- Vänner & projekt (under logon) ---
-    const vanner = (DATA.vanner || []).filter(v => v.namn);
+    const vanner = (C.vanner ? C.vanner(DATA.vanner || []) : (DATA.vanner || [])).filter(v => v.namn);
     if (vanner.length) {
       const logga = v => !v.logga ? "" : /^https?:/.test(v.logga) ? v.logga : C.bas + "musik/" + encodeURI(v.logga);
       $("vannerRad").innerHTML = vanner.map(v => {

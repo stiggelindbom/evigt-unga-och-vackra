@@ -807,10 +807,12 @@
       // följ-länkarna kommer från Artister → DJ Stigge i backoffice (inte bandets)
       lankar: D => { const a = (D.artister || []).find(x => /stigge/i.test(x.namn)) || {}, G = D.lankar || {};
         return { statistik: G.statistik, kodHash: G.kodHash, server: G.server, mejl: (D.dj || {}).epost || "", spotify: a.spotify || "", facebook: a.facebook || "", instagram: a.instagram || "", soundcloud: a.soundcloud || "", youtube: a.youtube || "" }; },
+      // vännerna under knapparna: bandet först, och DJ Stigge själv visas inte på sin egen sida
+      vanner: v => [{ namn: "De Evigt Unga å Vackra", lank: "https://devigtunga.se/", logga: new URL(BAS + "assets/logo.png", location.href).href }, ...v.filter(x => !/stigge/i.test(x.namn))],
       fore: start
     };
   })();
   </script>
-  <script src="../assets/sida.js?v=2"></script>
+  <script src="../assets/sida.js?v=3"></script>
 </body>
 </html>
