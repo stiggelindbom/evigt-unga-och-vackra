@@ -978,7 +978,7 @@
     visare.addEventListener("click", () => visare.close());
 
     // --- Dela: telefonens delningsmeny, annars en ruta med länkar ---
-    const latLank = l => location.origin + location.pathname + (l ? "#lat-" + l._slug : "");
+    const latLank = l => (C.lankBas || location.origin + location.pathname) + (l ? "#lat-" + l._slug : "");
     const navEl = document.querySelector("nav");
     const kollaNav = () => navEl.classList.toggle("skrollad", scrollY > 40);
     addEventListener("scroll", kollaNav, { passive: true }); kollaNav();

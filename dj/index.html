@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if (/(^|\.)devigtunga\.se$/.test(location.hostname)) location.replace("https://djstigge.se/" + location.search + location.hash);</script>
   <title>DJ Stigge – DJ till klubb, fest, bröllop &amp; event | Boka DJ</title>
   <meta name="description" content="Boka DJ Stigge – DJ till klubb, företagsfest, bröllop och privatfest i hela Sverige. Gamla dängor i nya remixer. Lyssna på musiken och kolla om ditt datum är ledigt.">
   <meta name="author" content="Stig Lindbom – DJ Stigge">
@@ -798,6 +799,7 @@
     window.SIDA = {
       bas: BAS, dj: true, namn: "DJ Stigge", kortNamn: "DJ Stigge", radio: "DJ Stigge Radio", ls: "dj-",
       omslag: "../assets/dj/warhol-logo.jpg", farg: ["#9b3cff", "#ff1f8f", "#ff9be0"],
+      lankBas: /djstigge\.se$/.test(location.hostname) ? "" : "https://djstigge.se/",   // delade länkar går alltid till djstigge.se
       delaText: "DJ Stigge – svängigt, lite galet & uppåt!",
       rubriker: [["Demos", "Följ DJ Stigge och ladda ner"], ["Kommande", "Smakprov på framtida släpp"], ["Släppta låtar"]],
       titel: utanArtist,
@@ -809,6 +811,6 @@
     };
   })();
   </script>
-  <script src="../assets/sida.js?v=1"></script>
+  <script src="../assets/sida.js?v=2"></script>
 </body>
 </html>
