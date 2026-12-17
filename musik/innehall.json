@@ -862,10 +862,11 @@
   "jinglar": [],
   "radio": {},
   "aiLogg": [],
-  "forstasida": {
+  "forstasida": {},
+  "dj": {
     "lat": "DJ Stigges - Natten är vår",
     "titel": "Natten är vår",
-    "lank": "https://devigtunga.se/#lat-dj-stigges-natten-ar-var",
+    "lank": "#lat-dj-stigges-natten-ar-var",
     "artist": "DJ Stigge",
     "knapp": "⬇ Ladda ner låten",
     "video": "https://youtu.be/f0aK-K2PaPg",
