@@ -719,7 +719,7 @@
       <p class="slapp-etikett">★ Nytt släpp${F.artist ? " · " + e(F.artist) : ""} ★</p>
       ${F.titel ? `<h1 class="slapp-titel">${e(F.titel)}</h1>` : ""}
       <div class="slapp-video">${yt
-        ? `<img src="https://i.ytimg.com/vi/${yt}/maxresdefault.jpg" alt="" loading="eager"><button class="slapp-ljud" type="button">▶ Spela videon</button>`
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&playsinline=1&controls=0&rel=0&modestbranding=1" title="${e(F.titel || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><button class="slapp-ljud" type="button">🔊 Spela med ljud</button>`
         : `<video src="${e(F.video)}" muted autoplay loop playsinline preload="auto"></video><button class="slapp-ljud" type="button">🔊 Spela med ljud</button>`}</div>
       ${F.text ? `<p class="slapp-text">${e(F.text)}</p>` : ""}
       <div class="knappar">${F.lank ? `<a class="knapp" href="${e(F.lank)}"${/^https?:/.test(F.lank) && !/devigtunga\.se/.test(F.lank) ? ' target="_blank" rel="noopener"' : ""}>${e(F.knapp || "🎧 Lyssna nu")}</a>` : ""}<a class="knapp kontur" href="#radio">Starta radion</a></div>
@@ -733,7 +733,7 @@
     const knapp = sek.querySelector(".slapp-ljud"), ram = sek.querySelector(".slapp-video");
     knapp.addEventListener("click", () => {
       document.querySelectorAll("audio").forEach(a => { try { a.pause(); } catch {} });   // pausa radion
-      if (yt) { ram.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0" title="${e(F.titel || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; }
+      if (yt) { ram.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&playsinline=1&rel=0" title="${e(F.titel || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; }
       else { const v = ram.querySelector("video"); v.muted = false; v.currentTime = 0; v.controls = true; v.play().catch(() => {}); knapp.hidden = true; }
       try { window.goatcounter && window.goatcounter.count({ path: "Video: " + (F.titel || "nytt släpp"), title: "Video", event: true }); } catch {}
     });
