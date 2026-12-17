@@ -771,7 +771,9 @@
     }, true);
     // "Radio Edit" som Spotify lägger till i titeln visas inte
     const rensaTitel = t => String(t || "").replace(/\s*[-–—]\s*radio edit\s*$/i, "").replace(/\s*[([]\s*radio edit\s*[)\]]\s*$/i, "").trim();
-    const latar = (DATA.latar || []).filter(l => !l.dold).map(l => ({ ...l, titel: rensaTitel(l.titel), saknas: !l.fil }));
+    // DJ Stigge och Torpa Boys har egen sida (djstigge.se) – deras låtar visas inte här
+    const arDjLat = l => /stigge|torpa/i.test(l.titel || "") || /stigge|torpa/i.test((l.kredit && l.kredit.artist) || "");
+    const latar = (DATA.latar || []).filter(l => !l.dold && !arDjLat(l)).map(l => ({ ...l, titel: rensaTitel(l.titel), saknas: !l.fil }));
     const $ = id => document.getElementById(id);
     const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     // --- Egna inlägg från backoffice (video/bild + text) ---
