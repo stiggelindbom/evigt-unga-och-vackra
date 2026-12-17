@@ -319,6 +319,25 @@
       <p class="hjalp">Släppta låtar spelas via Spotify på hemsidan så att lyssningarna räknas. Demos spelas i radion och kan laddas ner. Ordningen här är ordningen på hemsidan.</p>
     </div>
 
+    <div class="kort" style="display:grid;gap:12px" id="forstaKort">
+      <div class="listhuvud"><h3>🏠 Förstasidan – nytt släpp</h3>
+        <label class="kryss"><input type="checkbox" id="forstaAktiv"> Visa överst på hemsidan</label></div>
+      <p class="hjalp" style="margin:0">Det första besökarna ser på devigtunga.se: videon till senaste släppet, med knapp för att lyssna. Videon spelas tyst i loop tills man trycker på 🔊.</p>
+      <div class="rutnat">
+        <label>Låt<select id="forstaLat"><option value="">– Välj låt –</option></select></label>
+        <label>Rubrik<input type="text" id="forstaTitel" placeholder="t.ex. Villse bland miljoner"></label>
+        <label>Text under (valfri)<input type="text" id="forstaText" placeholder="t.ex. Ute nu på Spotify!"></label>
+        <label>Knappen leder till<input type="url" id="forstaLank" placeholder="Spotify-länken eller låten på hemsidan"></label>
+      </div>
+      <div class="inlagg-rad">
+        <button class="knapp liten" type="button" id="forstaLaddaUpp">📂 Ladda upp video</button>
+        <select id="forstaFranInlagg" style="width:auto"><option value="">…eller välj video från inläggen</option></select>
+        <input type="url" id="forstaYoutube" placeholder="…eller klistra in en YouTube-länk" style="flex:1;min-width:220px">
+      </div>
+      <input type="file" id="forstaFil" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" hidden>
+      <div id="forstaForhand"></div>
+    </div>
+
     <div class="kort">
       <div class="listhuvud">
         <h3>Demos</h3>
@@ -533,6 +552,7 @@
           <button class="knapp kontur liten" type="button" id="aiVideoFormat" title="Behåller videons eget ljud">📐 Bara format (behåll ljudet)</button>
           <button class="knapp kontur liten" type="button" id="aiVideoGorOm" title="Använd det här klippet i 📼 Video-lägena">📼 Gör om den här</button>
           <button class="knapp liten" type="button" id="aiVideoInlagg">📣 Lägg i Nytt inlägg</button>
+          <button class="knapp kontur liten" type="button" id="aiVideoForsta" title="Det första besökarna ser på hemsidan">🏠 Lägg på förstasidan</button>
           <a class="knapp kontur liten" id="aiVideoNer" download target="_blank" rel="noopener">⬇ Ladda ner</a>
         </div>
       </div>
@@ -770,7 +790,7 @@
       const f = await gh(`/contents/${DATAFIL}?ref=${GREN}`);
       sha = f.sha;
       data = JSON.parse(franBase64(f.content));
-      data.lankar ||= {}; data.latar ||= []; data.vanner ||= []; data.inlagg ||= []; data.jinglar ||= []; data.radio ||= {}; data.aiLogg ||= [];
+      data.lankar ||= {}; data.latar ||= []; data.vanner ||= []; data.inlagg ||= []; data.jinglar ||= []; data.radio ||= {}; data.aiLogg ||= []; data.forstasida ||= {};
       data.artister ||= [{ namn: "DJ Stigge", spotify: "", youtube: "", instagram: "", facebook: "", tiktok: "", soundcloud: "", webb: "https://stigges.se" }];
       for (const l of data.latar) if (!l.kredit) { l.kredit = FORVAL(); fyllda.push(l); }
       const mapp = await gh(`/contents/musik?ref=${GREN}`).catch(() => []);
@@ -957,7 +977,7 @@
       ritaArtister();
       ritaJinglar();
       ritaInlagg();
-      ritaKonton();
+      ritaKonton(); ritaForsta();
       if (!statVisad) { statVisad = true; visaStatistik(); visaFilmer(); }
       ritaEngangsDel();
       setTimeout(ritaAllaVagformer);
@@ -1492,6 +1512,70 @@
       if (/evigt unga/i.test(artist)) return "#DeEvigtUngaÅVackra #fest #sommarhit #svenskmusik";
       return "#" + String(artist).replace(/[^\p{L}\p{N}]/gu, "") + " #svenskmusik";
     }
+    // ===== 🏠 Förstasidan: videon till senaste släppet överst på hemsidan (data.forstasida) =====
+    const FORSTA_MAX = 45 * 1048576;
+    const ytId = u => (String(u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/) || [])[1];
+    function ritaForsta() {
+      const F = data.forstasida;
+      $("forstaAktiv").checked = !!F.aktiv;
+      const latar = data.latar.filter(l => l.titel && !l.dold);
+      $("forstaLat").innerHTML = `<option value="">– Välj låt –</option>` + latar.map(l => `<option value="${esc(l.titel)}"${F.lat === l.titel ? " selected" : ""}>${esc(ren(l.titel))}</option>`).join("");
+      $("forstaTitel").value = F.titel || ""; $("forstaText").value = F.text || ""; $("forstaLank").value = F.lank || "";
+      $("forstaYoutube").value = ytId(F.video) ? F.video : "";
+      $("forstaFranInlagg").innerHTML = `<option value="">…eller välj video från inläggen</option>` + data.inlagg.filter(p => p.typ === "video" && p.media)
+        .map(p => `<option value="${esc(p.media)}"${F.video === p.media ? " selected" : ""}>${esc(String(p.text).split("\n")[0].slice(0, 50))} (${p.format || "video"})</option>`).join("");
+      const src = !F.video ? "" : ytId(F.video) ? null : (forhands[F.video] || mediaUrl(F.video));
+      $("forstaForhand").innerHTML = !F.video ? `<p class="hjalp">Ingen video vald än.</p>`
+        : src === null ? `<p class="hjalp">▶️ YouTube-video: ${esc(F.video)}</p>`
+        : `<div class="inlagg-rad"><video src="${esc(src)}" muted loop playsinline controls style="max-height:240px;max-width:100%;border-radius:8px;background:#000"></video>
+           <div><small class="hjalp">${esc(F.video)}</small><br><button class="knapp kontur liten" type="button" id="forstaTaBort">Ta bort videon</button></div></div>`;
+    }
+    const forstaAndra = (falt, varde) => { data.forstasida[falt] = varde; andrat(); };
+    $("forstaAktiv").addEventListener("change", () => { if ($("forstaAktiv").checked && !data.forstasida.video) { $("forstaAktiv").checked = false; return status("Välj en video först.", "fel"); } forstaAndra("aktiv", $("forstaAktiv").checked); });
+    $("forstaTitel").addEventListener("input", () => forstaAndra("titel", $("forstaTitel").value.trim()));
+    $("forstaText").addEventListener("input", () => forstaAndra("text", $("forstaText").value.trim()));
+    $("forstaLank").addEventListener("input", () => forstaAndra("lank", $("forstaLank").value.trim()));
+    $("forstaLat").addEventListener("change", () => {
+      const l = data.latar.find(x => x.titel === $("forstaLat").value); data.forstasida.lat = l ? l.titel : "";
+      if (l) {   // fyll i rubrik och länk från låten
+        data.forstasida.titel = utanArtist(l.titel); data.forstasida.lank = l.spotify || SIDA + "#lat-" + slugga(l.titel);
+        data.forstasida.artist = artistFor(l);
+      }
+      ritaForsta(); andrat();
+    });
+    function sattForstaVideo(video) {
+      const F = data.forstasida, gammal = F.video;
+      if (gammal && gammal !== video && /^musik\/forstasida-/.test(gammal)) attRadera.add(gammal.replace(/^musik\//, ""));   // tas bort när du sparar
+      F.video = video; F.aktiv = true; ritaForsta(); andrat();
+    }
+    $("forstaFranInlagg").addEventListener("change", () => { if ($("forstaFranInlagg").value) sattForstaVideo($("forstaFranInlagg").value); });
+    $("forstaYoutube").addEventListener("change", () => {
+      const v = $("forstaYoutube").value.trim(); if (!v) return;
+      if (!ytId(v)) return status("Det där ser inte ut som en YouTube-länk.", "fel");
+      sattForstaVideo(v);
+    });
+    $("forstaForhand").addEventListener("click", e => { if (e.target.closest("#forstaTaBort")) { sattForstaVideo(""); data.forstasida.aktiv = false; ritaForsta(); } });
+    async function laddaUppForsta(blob, namn) {
+      if (blob.size > FORSTA_MAX) return status(`Videon är ${(blob.size / 1048576).toFixed(0)} MB – max 45 MB. Gör den mindre i ✨ AI-studio (📐 Bara format) först.`, "fel");
+      const ext = /webm/.test(blob.type) ? "webm" : /quicktime|\.mov$/i.test(blob.type + namn) ? "mov" : "mp4";
+      const fil = `forstasida-${slugga(data.forstasida.titel || namn.replace(/\.\w+$/, "") || "video").slice(0, 40)}-${Date.now().toString(36).slice(-4)}.${ext}`;
+      try {
+        status(`Laddar upp videon (${(blob.size / 1048576).toFixed(1)} MB)…`);
+        await gh(`/contents/musik/${encodeURIComponent(fil)}`, { method: "PUT", body: JSON.stringify({ message: `Förstasidans video ${fil} via backoffice`, content: bytesTillBase64(new Uint8Array(await blob.arrayBuffer())), branch: GREN }) });
+        filer.add(fil); forhands["musik/" + fil] = URL.createObjectURL(blob);
+        sattForstaVideo("musik/" + fil);
+        await $("spara").onclick();
+        if (!osparat) status("🏠 Videon ligger på förstasidan. Hemsidan uppdateras inom någon minut.", "ok");
+      } catch (e) { status("Videon kunde inte laddas upp: " + e.message, "fel"); }
+    }
+    $("forstaLaddaUpp").onclick = () => { $("forstaFil").value = ""; $("forstaFil").click(); };
+    $("forstaFil").addEventListener("change", () => { const f = $("forstaFil").files[0]; if (f) laddaUppForsta(f, f.name); });
+    $("aiVideoForsta").onclick = () => {
+      if (!aiVideoBlob) return status("Klippet finns inte här – ladda ner det och använd 📂 Ladda upp video under 🎵 Låtar.", "fel");
+      const l = aiLatObj(); if (l && !data.forstasida.titel) { data.forstasida.titel = utanArtist(l.titel); data.forstasida.lat = l.titel; data.forstasida.lank = l.spotify || SIDA + "#lat-" + slugga(l.titel); data.forstasida.artist = artistFor(l); }
+      visaFlik("latar"); $("forstaKort").scrollIntoView({ behavior: "smooth", block: "start" });
+      laddaUppForsta(aiVideoBlob, $("aiVideoNer").download || "video.mp4");
+    };
     // ===== ☁️ SoundCloud: låten (mp3 från hemsidan) + titel, omslag, genre, taggar och beskrivning till Make =====
     // Make-grenen "SoundCloud" filtrerar på typ = soundcloud (till_facebook/instagram/youtube = nej, så de andra vägarna hoppar över).
     function scKnapp(l) {
