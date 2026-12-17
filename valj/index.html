@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    :root { --guld: #f5c518; --guld-ljus: #ffe27a; --cyan: #22e4ff; --magenta: #ff2bd6; --lila: #8b5cff; }
+    :root { --guld: #f5c518; --guld-ljus: #ffe27a; --cyan: #ff7ad9; --magenta: #ff1f8f; --lila: #9b3cff; }
     * { box-sizing: border-box; }
     html, body { height: 100%; }
     body { margin: 0; background: #050509; color: #fff; font: 16px/1.5 Inter, system-ui, sans-serif; overflow-x: hidden; }
@@ -35,11 +35,13 @@
     .band .knapp { background: var(--guld); color: #0b0b0b; }
 
     /* DJ Stigge: svart och neon */
-    .dj::before { background: radial-gradient(45% 45% at 30% 30%, rgba(139,92,255,.45), transparent 70%), radial-gradient(45% 45% at 75% 25%, rgba(255,43,214,.32), transparent 70%), radial-gradient(55% 50% at 50% 85%, rgba(34,228,255,.22), transparent 70%), #050509; animation: puls 8s ease-in-out infinite alternate; }
+    .dj::before { background: radial-gradient(45% 45% at 30% 30%, rgba(155,60,255,.45), transparent 70%), radial-gradient(45% 45% at 75% 25%, rgba(255,31,143,.35), transparent 70%), url("../assets/dj/publik.jpg") center bottom / cover, #050509; animation: puls 8s ease-in-out infinite alternate; }
+    .dj::after { background: linear-gradient(180deg, rgba(5,5,9,.75), rgba(5,5,9,.35) 55%, rgba(5,5,9,.8)); }
     @keyframes puls { to { transform: scale(1.1); } }
-    .dj h2 { margin: 0; font: 400 clamp(4rem, 11vw, 8.5rem)/.9 "Bebas Neue", Impact, sans-serif; letter-spacing: .06em; text-shadow: 0 0 10px rgba(34,228,255,.9), 0 0 40px rgba(34,228,255,.5), 0 0 90px rgba(255,43,214,.45); }
+    .dj h2 { margin: 0; width: min(440px, 80vw); }
+    .dj h2 img { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 26px rgba(255,31,143,.5)); }
     .dj .slogan { font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #9aa0c8; font-size: clamp(.7rem, 2vw, .9rem); }
-    .dj .knapp { background: linear-gradient(90deg, var(--cyan), var(--magenta)); color: #050509; box-shadow: 0 0 24px rgba(255,43,214,.35); }
+    .dj .knapp { background: linear-gradient(90deg, var(--cyan), var(--magenta)); color: #050509; box-shadow: 0 0 24px rgba(255,31,143,.4); }
 
     .knapp { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 999px; font-weight: 800; font-size: .95rem; transition: transform .15s; }
     .val:hover .knapp, .val:focus-visible .knapp { transform: translateY(-2px); }
@@ -53,6 +55,7 @@
     footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 16px; text-align: center; font-size: .78rem; color: rgba(255,255,255,.55); pointer-events: none; }
 
     @media (max-width: 760px) {
+      .dj h2 { width: min(300px, 72vw); }
       main { flex-direction: column; }
       .val { min-height: 50vh; min-height: 50dvh; padding: 36px 16px 44px; gap: 14px; }
       .band img { width: min(220px, 56vw); }
@@ -71,7 +74,7 @@
       <span class="knapp">Till bandet →</span>
     </a>
     <a class="val dj" href="../dj/" aria-label="DJ Stigge – DJ till klubb, fest och event">
-      <h2>DJ Stigge</h2>
+      <h2><img src="../assets/dj/logo-liten.webp" alt="DJ Stigge – Svängigt, lite galet &amp; uppåt!" width="600" height="393"></h2>
       <span class="slogan">Klubb · Fest · Event</span>
       <span class="nytt" id="nyttDj"></span>
       <span class="knapp">Till DJ Stigge →</span>
