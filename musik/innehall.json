@@ -1034,7 +1034,16 @@
   "jinglar": [],
   "radio": {},
   "aiLogg": [],
-  "forstasida": {},
+  "forstasida": {
+    "lat": "DJ Stigges - Natten är vår",
+    "titel": "Natten är vår",
+    "artist": "DJ Stigge",
+    "knapp": "⬇ Ladda ner låten",
+    "video": "https://youtu.be/f0aK-K2PaPg",
+    "aktiv": true,
+    "text": "Ute 25 december",
+    "lank": "https://djstigge.se/#lat-dj-stigges-natten-ar-var"
+  },
   "dj": {
     "lat": "DJ Stigges - Natten är vår",
     "titel": "Natten är vår",
