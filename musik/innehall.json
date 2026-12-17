@@ -303,7 +303,7 @@
     },
     {
       "slappt": false,
-      "titel": "DJ Stigge - Villse bland miljoner ",
+      "titel": "DJ Stigge - Villse bland miljoner",
       "info": "Du fick nåt att vakna i mig",
       "typ": "December mix 2",
       "spotify": "",
@@ -328,7 +328,7 @@
     },
     {
       "slappt": false,
-      "titel": "DJ Stigge - Villse bland miljoner ",
+      "titel": "DJ Stigge - Villse bland miljoner",
       "info": "Du fick nåt att vakna i mig",
       "typ": "December mix 1",
       "spotify": "",
@@ -353,7 +353,7 @@
     },
     {
       "slappt": false,
-      "titel": "DJ Stigges - Natten är vår ",
+      "titel": "DJ Stigges - Natten är vår",
       "info": "Ja, natten är vår",
       "typ": "Radio ",
       "spotify": "",
@@ -860,5 +860,15 @@
   ],
   "jinglar": [],
   "radio": {},
-  "aiLogg": []
+  "aiLogg": [],
+  "forstasida": {
+    "lat": "DJ Stigges - Natten är vår",
+    "titel": "Ja, natten är vår",
+    "lank": "https://devigtunga.se/#lat-dj-stigges-natten-ar-var",
+    "artist": "DJ Stigge",
+    "knapp": "⬇ Ladda ner låten",
+    "video": "https://youtu.be/f0aK-K2PaPg",
+    "aktiv": true,
+    "text": "Ute 25 december"
+  }
 }
