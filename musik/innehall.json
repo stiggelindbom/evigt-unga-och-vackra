@@ -883,6 +883,25 @@
       "format": "bild",
       "planerad": "2026-12-18T18:00:00.000Z",
       "vantar": true
+    },
+    {
+      "id": "2026-12-19-det-borjar-lugnt-sen-hander-det-grejer-sl3l",
+      "datum": "2026-12-19T18:00:00.000Z",
+      "text": "Det börjar lugnt. Sen händer det grejer.\n\nNatten är vår, 25 december. Hela videon ligger redan på devigtunga.se för den som inte kan vänta.\n\n#DJStigge #NattenÄrVår",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-19-det-borjar-lugnt-sen-hander-det-grejer-sl3l.mp4",
+      "mime": "video/mp4",
+      "storlek": 20527481,
+      "format": "staende",
+      "planerad": "2026-12-19T18:00:00.000Z",
+      "vantar": true
     }
   ],
   "artister": [
