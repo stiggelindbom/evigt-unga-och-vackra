@@ -82,6 +82,8 @@
     .pill:hover { border-color: var(--cyan); }
     .pill.ladda { border-color: var(--magenta); color: #fff; }
     .tomt { color: var(--dampad); }
+    .lista .grupp { font-family: "Bebas Neue", sans-serif; font-size: 1.5rem; letter-spacing: .06em; color: var(--cyan); margin: 18px 0 2px; }
+    .lista .grupp:first-child { margin-top: 0; }
     .folj { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
     /* Om */
@@ -345,6 +347,8 @@
     const slugga = t => String(t).toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const utanArtist = t => String(t || "").trim().replace(/^dj\s*stigges?\s*[-–—:]?\s*/i, "");
     const arSmakprov = l => !l.slappt && typeof l.klipp === "number";
+    const grupp = l => l.slappt ? 2 : typeof l.klipp === "number" ? 1 : 0;
+    const GRUPPNAMN = ["Demos – ladda ner fritt", "Kommande", "Släppta låtar"];
     const spelare = new Audio(); let nu = null, latar = [];
     spelare.addEventListener("timeupdate", () => {
       if (nu && arSmakprov(nu) && spelare.currentTime >= nu.klipp + (nu.klippLangd || 30)) { spelare.pause(); spelare.currentTime = nu.klipp; }
@@ -352,7 +356,9 @@
     ["play", "pause", "ended"].forEach(h => spelare.addEventListener(h, ritaMusik));
 
     function visaMusik(alla) {
-      latar = alla.filter(l => !l.saknas && (/stigge/i.test(l.titel) || /stigge/i.test((l.kredit || {}).artist || "")));
+      latar = alla.filter(l => !l.saknas && !l.dold && (/stigge/i.test(l.titel) || /stigge/i.test((l.kredit || {}).artist || "")));
+      // Samma grupper och ordning som i backoffice: Demos, Kommande, Släppta (inom gruppen: ordningen i backoffice)
+      latar = [0, 1, 2].flatMap(g => latar.filter(l => grupp(l) === g));
       // Om-bilden: egen bild från backoffice, annars omslaget till senaste DJ Stigge-låten
       const medOmslag = latar.find(l => l.omslag);
       if (!$("omBild").dataset.egen && medOmslag) $("omBild").src = /^https?:/.test(medOmslag.omslag) ? medOmslag.omslag : BAS + "musik/" + encodeURI(medOmslag.omslag);
@@ -363,12 +369,13 @@
       if (!latar.length) { $("lista").innerHTML = `<li class="tomt">Ny musik kommer snart.</li>`; return; }
       const omslag = l => !l.omslag ? BAS + "assets/omslag.jpg" : /^https?:/.test(l.omslag) ? l.omslag : BAS + "musik/" + encodeURI(l.omslag);
       $("lista").innerHTML = latar.map((l, i) => {
+        const rubrik = i === 0 || grupp(latar[i - 1]) !== grupp(l) ? `<li class="grupp">${GRUPPNAMN[grupp(l)]}</li>` : "";
         const spelas = nu === l && !spelare.paused;
         const knapp = l.fil
           ? `<button type="button" data-spela="${i}" aria-label="Spela ${esc(utanArtist(l.titel))}"><svg viewBox="0 0 24 24"><path d="${spelas ? PAUS : PLAY}"/></svg></button>`
           : l.spotify ? `<a href="${esc(l.spotify)}" target="_blank" rel="noopener" aria-label="Lyssna på Spotify"><svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg></a>` : "";
         const under = [...new Set([arSmakprov(l) ? `${l.klippLangd || 30} s smakprov` : "", l.slappt ? "Släppt" : "Demo", l.typ].filter(Boolean))].join(" · ");
-        return `<li class="spar${nu === l ? " aktiv" : ""}" id="lat-${slugga(l.titel)}">
+        return rubrik + `<li class="spar${nu === l ? " aktiv" : ""}" id="lat-${slugga(l.titel)}">
           <div class="bild"><img src="${omslag(l)}" alt="" loading="lazy">${knapp}</div>
           <div><b>${esc(utanArtist(l.titel))}</b><small>${esc(under)}</small></div>
           <div class="hoger">
