@@ -242,7 +242,7 @@
   (() => {
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const BAS = "../";   // sidan ligger i /dj/ (och visas som stigges.se) – musiken ligger i /musik/
+    const BAS = "../";   // sidan ligger i /dj/ (och visas som djstigge.se) – musiken ligger i /musik/
     const PLAY = "M8 5v14l11-7z", PAUS = "M6 5h4v14H6zM14 5h4v14h-4z";
     $("ar").textContent = new Date().getFullYear();
 
@@ -328,7 +328,7 @@
           : `<video src="${esc(src)}" muted autoplay loop playsinline preload="auto"></video>`}
           <button class="knapp liten ljud" type="button">🔊 Spela med ljud</button></div>
         ${S.text ? `<p class="nytt-text">${esc(S.text)}</p>` : ""}
-        ${S.lank ? `<div class="knappar" style="margin-bottom:18px"><a class="knapp" id="slappKnapp" href="${esc(S.lank)}"${/^https?:/.test(S.lank) && !/stigges\.se|devigtunga\.se/.test(S.lank) ? ' target="_blank" rel="noopener"' : ""}>${esc(S.knapp || "🎧 Lyssna nu")}</a></div>` : ""}`;
+        ${S.lank ? `<div class="knappar" style="margin-bottom:18px"><a class="knapp" id="slappKnapp" href="${esc(S.lank)}"${/^https?:/.test(S.lank) && !/djstigge\.se|devigtunga\.se/.test(S.lank) ? ' target="_blank" rel="noopener"' : ""}>${esc(S.knapp || "🎧 Lyssna nu")}</a></div>` : ""}`;
       const ram = $("slapp").querySelector(".video"), knapp = ram.querySelector(".ljud");
       knapp.addEventListener("click", () => {
         spelare.pause();

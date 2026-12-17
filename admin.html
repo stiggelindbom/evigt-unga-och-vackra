@@ -321,7 +321,7 @@
 
     <div class="kort" style="display:grid;gap:12px" id="forstaKort">
       <div class="listhuvud"><h3>🏠 Förstasidan – nytt släpp</h3>
-        <select id="forstaMal" style="width:auto"><option value="band">★ devigtunga.se (bandet)</option><option value="dj">🎧 stigges.se (DJ Stigge)</option></select>
+        <select id="forstaMal" style="width:auto"><option value="band">★ devigtunga.se (bandet)</option><option value="dj">🎧 djstigge.se (DJ Stigge)</option></select>
         <label class="kryss"><input type="checkbox" id="forstaAktiv"> Visa överst</label></div>
       <p class="hjalp" style="margin:0" id="forstaHjalp"></p>
       <div class="rutnat">
@@ -342,7 +342,7 @@
 
     <div class="kort" style="display:grid;gap:12px" id="djKort">
       <div class="listhuvud"><h3>🎧 DJ Stigge-sidan</h3><a class="knapp kontur liten" href="dj/" target="_blank" rel="noopener">Öppna sidan ↗</a></div>
-      <p class="hjalp" style="margin:0">Egen sida för DJ Stigge (devigtunga.se/dj – och stigges.se). Låtar med ”DJ Stigge” i titeln visas där automatiskt. Lämna en ruta tom så används standardtexten. Videon överst väljer du i kortet ovanför (välj 🎧 stigges.se).</p>
+      <p class="hjalp" style="margin:0">Egen sida för DJ Stigge (djstigge.se – och devigtunga.se/dj). Låtar med ”DJ Stigge” i titeln visas där automatiskt. Lämna en ruta tom så används standardtexten. Videon överst väljer du i kortet ovanför (välj 🎧 djstigge.se).</p>
       <div class="rutnat">
         <label>Slogan under namnet<input type="text" id="djSlogan" placeholder="Klubb · Fest · Event"></label>
         <label>E-post för bokningar<input type="email" id="djEpost" placeholder="samma som bandets om tom"></label>
@@ -807,7 +807,7 @@
       sha = f.sha;
       data = JSON.parse(franBase64(f.content));
       data.lankar ||= {}; data.latar ||= []; data.vanner ||= []; data.inlagg ||= []; data.jinglar ||= []; data.radio ||= {}; data.aiLogg ||= []; data.forstasida ||= {}; data.dj ||= {};
-      data.artister ||= [{ namn: "DJ Stigge", spotify: "", youtube: "", instagram: "", facebook: "", tiktok: "", soundcloud: "", webb: "https://stigges.se" }];
+      data.artister ||= [{ namn: "DJ Stigge", spotify: "", youtube: "", instagram: "", facebook: "", tiktok: "", soundcloud: "", webb: "https://djstigge.se" }];
       for (const l of data.latar) if (!l.kredit) { l.kredit = FORVAL(); fyllda.push(l); }
       const mapp = await gh(`/contents/musik?ref=${GREN}`).catch(() => []);
       filer = new Set(mapp.filter(x => x.type === "file").map(x => x.name));
@@ -1531,13 +1531,13 @@
     // ===== 🏠 Förstasidan: videon till senaste släppet överst på hemsidan (FS()) =====
     const FORSTA_MAX = 45 * 1048576;
     const ytId = u => (String(u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/) || [])[1];
-    let forstaMal = "band";   // vilken sida kortet redigerar: bandet (devigtunga.se) eller DJ Stigge (stigges.se)
+    let forstaMal = "band";   // vilken sida kortet redigerar: bandet (devigtunga.se) eller DJ Stigge (djstigge.se)
     const FS = () => forstaMal === "dj" ? data.dj : data.forstasida;
     const latLankFor = l => l.spotify || (forstaMal === "dj" ? "#lat-" : SIDA + "#lat-") + slugga(l.titel);
     function ritaForsta() {
       $("forstaMal").value = forstaMal;
       $("forstaHjalp").textContent = forstaMal === "dj"
-        ? "Det första besökarna ser på DJ Stigge-sidan (stigges.se): videon till senaste släppet, med knapp för att lyssna eller ladda ner."
+        ? "Det första besökarna ser på DJ Stigge-sidan (djstigge.se): videon till senaste släppet, med knapp för att lyssna eller ladda ner."
         : "Det första besökarna ser på devigtunga.se: videon till senaste släppet, med knapp för att lyssna. Videon spelas tyst i loop tills man trycker på 🔊.";
       const F = FS();
       $("forstaAktiv").checked = !!F.aktiv;
