@@ -997,6 +997,26 @@
       "format": "staende",
       "planerad": "2026-12-24T18:00:00.000Z",
       "vantar": true
+    },
+    {
+      "id": "2026-12-25-nu-ar-den-ute-natten-ar-var-finns-pa-spo-ty1e",
+      "datum": "2026-12-25T08:00:00.000Z",
+      "text": "Nu är den ute! Natten är vår finns på Spotify, Apple Music och alla andra ställen. Spela den högt.\n\nHela videon: devigtunga.se\nBokningar: stigges.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
+      "artist": "DJ Stigge",
+      "lank": "https://devigtunga.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram",
+        "youtube"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-25-nu-ar-den-ute-natten-ar-var-finns-pa-spo-ty1e.mp4",
+      "mime": "video/mp4",
+      "storlek": 24402859,
+      "format": "staende",
+      "planerad": "2026-12-25T08:00:00.000Z",
+      "vantar": true
     }
   ],
   "artister": [
