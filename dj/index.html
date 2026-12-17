@@ -7,7 +7,7 @@
   <meta name="description" content="DJ Stigge – DJ till klubb, företagsfest, bröllop och privatfest. Lyssna på musiken och kolla om ditt datum är ledigt.">
   <meta property="og:title" content="DJ Stigge">
   <meta property="og:description" content="DJ till klubb, fest och event. Kolla om ditt datum är ledigt.">
-  <meta property="og:image" content="https://devigtunga.se/assets/dj/stigge-dj.jpg">
+  <meta property="og:image" content="https://devigtunga.se/assets/dj/warhol-logo.jpg">
   <link rel="icon" type="image/webp" href="../assets/dj/logo-liten.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,12 @@
     .nytt-titel { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 8px; }
     .nytt-text { color: var(--dampad); margin: 0 auto 22px; max-width: 560px; }
 
+    /* Warhol-bandet */
+    .warhol { --h: 280px; height: var(--h); overflow: hidden; border-block: 1px solid var(--kant); box-shadow: 0 0 40px rgba(255,31,143,.25); }
+    .warhol-inner { height: 100%; width: calc(var(--h) * 1600 / 642 * 3); background: url("../assets/dj/warhol-mosaik.jpg") left center / auto 100% repeat-x; animation: rulla 70s linear infinite; }
+    @media (max-width: 760px) { .warhol { --h: 190px; } }
+    @keyframes rulla { to { transform: translateX(-33.333%); } }
+
     /* Tjänster */
     .kort-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
     .kort { background: linear-gradient(180deg, var(--yta2), var(--yta)); border: 1px solid var(--kant); border-radius: 16px; padding: 24px; transition: border-color .2s, transform .2s; }
@@ -112,7 +118,7 @@
 
     /* Om */
     .om { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
-    .om img { border-radius: 18px; border: 1px solid var(--kant); aspect-ratio: 4/5; object-fit: cover; width: 100%; height: auto; box-shadow: 0 20px 60px rgba(155,60,255,.3); }
+    .om img { border-radius: 18px; border: 1px solid var(--kant); aspect-ratio: 1; object-fit: cover; width: 100%; height: auto; box-shadow: 0 20px 60px rgba(155,60,255,.3); }
     .om p { color: var(--dampad); white-space: pre-line; }
 
     /* Omdömen */
@@ -159,7 +165,7 @@
       section { padding: 56px 0; }
       .mobilboka { display: flex; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 30; justify-content: center; }
     }
-    @media (prefers-reduced-motion: reduce) { .hero::before, .artist img { animation: none; } html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { .hero::before, .artist img, .warhol-inner { animation: none; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -189,6 +195,8 @@
     </div>
   </header>
 
+  <div class="warhol" aria-hidden="true"><div class="warhol-inner"></div></div>
+
   <section id="tjanster">
     <div class="wrap">
       <h2>Rätt musik för <span>rätt kväll</span></h2>
@@ -202,7 +210,7 @@
       <h2>DJ Stigge <span>Radio</span></h2>
       <p class="ingress">Egna låtar och remixer på rull. Tryck play och låt radion gå – DJ-kollegor laddar ner demos fritt.</p>
       <div class="radio" id="radio">
-        <div class="radio-bild"><img id="radioBild" src="../assets/dj/logo-liten.webp" alt=""><span class="onair"><i></i>ON AIR</span></div>
+        <div class="radio-bild"><img id="radioBild" src="../assets/dj/warhol-logo.jpg" alt=""><span class="onair"><i></i>ON AIR</span></div>
         <div class="radio-info">
           <small id="radioEtikett">DJ STIGGE RADIO</small>
           <b id="radioTitel">Tryck play</b>
@@ -224,7 +232,7 @@
 
   <section id="om">
     <div class="wrap om">
-      <img src="../assets/dj/stigge-dj.jpg" alt="DJ Stigge bakom spakarna" id="omBild" width="800" height="1000">
+      <img src="../assets/dj/warhol-9.jpg" alt="DJ Stigge i Andy Warhol-stil" id="omBild" width="900" height="900">
       <div>
         <h2>Om <span>DJ Stigge</span></h2>
         <p id="omText"></p>
@@ -445,7 +453,7 @@
       $("radioTitel").textContent = nu ? utanArtist(nu.titel) : "Tryck play";
       $("radioEtikett").textContent = nu ? (spelar ? "NU SPELAS" : "PAUSAD") + (arSmakprov(nu) ? " · SMAKPROV" : "") : "DJ STIGGE RADIO";
       const b = $("radioBild"), o = omslag(nu);
-      b.src = o || "../assets/dj/logo-liten.webp"; b.classList.toggle("logga", !o);
+      b.src = o || "../assets/dj/warhol-logo.jpg";
       if ("mediaSession" in navigator && nu) navigator.mediaSession.metadata = new MediaMetadata({ title: utanArtist(nu.titel), artist: "DJ Stigge", artwork: o ? [{ src: new URL(o, location.href).href }] : [] });
     }
     if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", nasta); navigator.mediaSession.setActionHandler("previoustrack", forra); }
