@@ -126,6 +126,13 @@
     .citat p { margin: 0 0 12px; font-size: 1.05rem; }
     .citat cite { color: var(--magenta); font-style: normal; font-weight: 600; }
 
+    /* Snabba frågor */
+    #citatRad { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .fragekort { background: linear-gradient(160deg, rgba(255,31,143,.14), rgba(155,60,255,.1)), var(--yta); border: 1px solid var(--kant); border-radius: 16px; padding: 22px; }
+    .fragekort h3 { font-size: 1.35rem; color: var(--cyan); margin-bottom: 8px; }
+    .fragekort p { margin: 0; font-size: 1.02rem; }
+    .kalla { color: var(--dampad); font-size: .88rem; margin-top: 18px; font-style: italic; }
+
     /* FAQ */
     details { background: var(--yta); border: 1px solid var(--kant); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
     summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
@@ -240,6 +247,14 @@
     </div>
   </section>
 
+  <section id="snabbt">
+    <div class="wrap">
+      <h2>Fem snabba <span>till Stigge</span></h2>
+      <div class="kort-rad" id="citatRad"></div>
+      <p class="kalla">Ur intervjun med Fredde i AIM Events nyhetsbrev. ”Det där är Stigge – med glimten i ögat.”</p>
+    </div>
+  </section>
+
   <section id="omdomen" hidden>
     <div class="wrap">
       <h2>Det säger <span>publiken</span></h2>
@@ -302,7 +317,7 @@
     // Standardtexter – ändras i backoffice under Låtar → 🎧 DJ Stigge-sidan
     const STD = {
       slogan: "Klubb · Fest · Event",
-      om: "DJ Stigge spelar allt från house och klubbmusik till de stora festklassikerna – och läser av dansgolvet hela kvällen.\n\nBakom spakarna står Stig Lindbom, som också skriver och producerar egen musik och står bakom festbandet De Evigt Unga å Vackra.",
+      om: "Det började på Submarine i Gränna. Storebror drev klubben, Stigge var tio år och fick följa med – det mörka dansgolvet, röken och musiken. Sen var han fast. Som elvaåring stod han bakom spelarna första gången, och första riktiga giget blev på 360 i Nässjö. Gaget: 300 spänn.\n\nI dag är det gamla dängor i nya remixer som gäller – låtar folk känner igen och har goa minnen till, men med ett sound som funkar i dag. Publiken styr: han testar, läser av och bygger upp kvällen. Rewind- och remixkvällar är det roligaste han vet.\n\nBakom spakarna står Stig Lindbom, som också skriver och producerar egen musik och står bakom festbandet De Evigt Unga å Vackra.",
       tjanster: [
         { ikon: "🪩", rubrik: "Klubb & krog", text: "House, dance och klubbhits som håller golvet fullt till stängning." },
         { ikon: "🏢", rubrik: "Företag & event", text: "Mingel, middag och fest – musiken växer med kvällen." },
@@ -311,11 +326,18 @@
       ],
       faq: [
         { fraga: "Hur långt i förväg ska jag boka?", svar: "Ju tidigare desto bättre – särskilt fredagar och lördagar under sommaren och december. Skicka en förfrågan så kollar jag datumet direkt." },
-        { fraga: "Har du med ljud och ljus?", svar: "Det går att lösa. Skriv i förfrågan hur stor lokalen är och hur många gäster ni blir." },
+        { fraga: "Vad behöver du på plats?", svar: "En Pioneer-spelare och ett glatt gäng. Resten – ljud, ljus och teknik – fixar vi via AIM Event om det behövs. Skriv i förfrågan hur stor lokalen är och hur många gäster ni blir." },
         { fraga: "Kan vi önska låtar?", svar: "Absolut. Skicka gärna en lista med favoriter – och låtar ni absolut inte vill höra." },
         { fraga: "Vilka områden spelar du i?", svar: "Hela Sverige – resa och eventuell övernattning tas med i offerten." }
       ],
-      omdomen: []
+      omdomen: [],
+      citat: [
+        { fraga: "Första riktiga giget?", svar: "På 360 i Nässjö – fick 300 spänn. Det var stort, men det föddes något där och då." },
+        { fraga: "Vad spelar du helst?", svar: "Gamla dängor i nya remixer. Man ska nästan bli nyförälskad i låten – då vet man att det sitter." },
+        { fraga: "Hur tänker du när du spelar?", svar: "Det är publiken som styr. Jag testar, läser av, bygger upp." },
+        { fraga: "En låt du alltid kan slänga in?", svar: "Modjo – Lady. Funkar alltid. Och ärligt talat … den är en personlig favorit också." },
+        { fraga: "Drömgiget?", svar: "Ett klubbgolv där publiken fattar grejen. Darude, Prodigy, Modjo, Faithless – och bra ljud som får håret på armarna att resa sig." }
+      ]
     };
 
     fetch(BAS + "musik/innehall.json", { cache: "no-store" }).then(r => r.json()).then(start).catch(() => start({}));
@@ -329,6 +351,8 @@
 
       const tj = (S.tjanster && S.tjanster.length ? S.tjanster : STD.tjanster);
       $("tjansterRad").innerHTML = tj.map(t => `<div class="kort"><div class="ikon">${esc(t.ikon || "🎧")}</div><h3>${esc(t.rubrik)}</h3><p>${esc(t.text)}</p></div>`).join("");
+      const ct = (S.citat && S.citat.length ? S.citat : STD.citat);
+      $("citatRad").innerHTML = ct.map(c => `<div class="fragekort"><h3>${esc(c.fraga)}</h3><p>”${esc(c.svar)}”</p></div>`).join("");
       const fq = (S.faq && S.faq.length ? S.faq : STD.faq);
       $("faqLista").innerHTML = fq.map(f => `<details><summary>${esc(f.fraga)}</summary><p>${esc(f.svar)}</p></details>`).join("");
       if (S.omdomen && S.omdomen.length) {
