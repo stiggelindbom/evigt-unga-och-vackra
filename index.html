@@ -403,6 +403,9 @@
     }
     @media (max-width: 480px) { nav .brand { display: none; } nav { justify-content: center; } .hero p.slogan { letter-spacing: .1em; } }
     @media (prefers-reduced-motion: reduce) { .hero, .hero .logo, .live i, .rulle-inner { animation: none !important; } .roterare .strocitat { transition: none; } }
+    nav a.till-dj { color: #ff5fb0; }
+    @media (max-width: 640px) { nav li:has(.till-dj) { display: none; } }
+    footer a { color: inherit; }
   </style>
 </head>
 <body>
@@ -416,6 +419,7 @@
       <li><a href="#socialt">Nytt</a></li>
       <li><a href="#kontakt">Boka</a></li>
       <li><a href="#spotify">Spotify</a></li>
+      <li><a href="dj/" class="till-dj">DJ Stigge</a></li>
     </ul>
     <button class="dela-pil" type="button" id="qrOppna" aria-label="Dela sidan (QR-kod)" title="Dela sidan"><svg viewBox="0 0 24 24"><path d="M14 4v4C7 9 4 14 3 20c2.5-3.5 6-5.1 11-5.1V19l7-7.5L14 4z"/></svg></button>
   </nav>
@@ -580,7 +584,7 @@
 
   <footer>
     <div class="sociala" id="sociala"></div>
-    © <span id="ar"></span> <span>De Evigt Unga å Vackra</span> · Musik av DJ Stigge
+    © <span id="ar"></span> <span>De Evigt Unga å Vackra</span> · Musik av <a href="dj/" class="till-dj">DJ Stigge</a> · <a href="valj/">Välj artist</a>
   </footer>
 
   <!-- Fast spelare längst ner -->
