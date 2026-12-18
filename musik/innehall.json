@@ -303,31 +303,6 @@
     },
     {
       "slappt": false,
-      "titel": "TORPA BOYS - Remember Me ",
-      "info": "December mix 1 ",
-      "typ": "Demo",
-      "spotify": "",
-      "fil": "torpa-boys-remember-me-dsg6.mp3",
-      "ladda": true,
-      "kredit": {
-        "artist": "TORPA BOYS ",
-        "kompositor": "Stig Lindbom/ Rickard Ivarsson",
-        "textforfattare": "Stig Lindbom/ Rickard Ivarsson",
-        "producent": "Stig Lindbom",
-        "mixning": "Stig Lindbom",
-        "mastering": "Stig Lindbom",
-        "ar": "2026",
-        "genre": "House"
-      },
-      "datum": "2026-12-18T17:16:58.314Z",
-      "omslag": "omslag-torpa-boys-remember-me.jpg",
-      "niva": {
-        "lufs": -11,
-        "topp": -0.1
-      }
-    },
-    {
-      "slappt": false,
       "titel": "DJ Stigges - Natten är vår",
       "info": "Ja, natten är vår",
       "typ": "Radio ",
@@ -425,6 +400,31 @@
       "niva": {
         "lufs": -11.1,
         "topp": 0
+      }
+    },
+    {
+      "slappt": false,
+      "titel": "TORPA BOYS - Remember Me ",
+      "info": "December mix 1 ",
+      "typ": "Demo",
+      "spotify": "",
+      "fil": "torpa-boys-remember-me-dsg6.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "TORPA BOYS ",
+        "kompositor": "Stig Lindbom/ Rickard Ivarsson",
+        "textforfattare": "Stig Lindbom/ Rickard Ivarsson",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House"
+      },
+      "datum": "2026-12-18T17:16:58.314Z",
+      "omslag": "omslag-torpa-boys-remember-me.jpg",
+      "niva": {
+        "lufs": -11,
+        "topp": -0.1
       }
     },
     {
