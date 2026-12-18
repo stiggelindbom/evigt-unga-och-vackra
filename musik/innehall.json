@@ -303,26 +303,26 @@
     },
     {
       "slappt": false,
-      "titel": "The Last To Leave (Natten är vår)",
-      "info": "We've got a night that'll make it all right (it's all right)",
-      "typ": "ENGLISH VERSION",
+      "titel": "TORPA BOYS - Remember Me ",
+      "info": "December mix 1 ",
+      "typ": "Demo",
       "spotify": "",
-      "fil": "the-last-to-leave-natten-ar-var-1ywp.mp3",
+      "fil": "torpa-boys-remember-me-dsg6.mp3",
       "ladda": true,
       "kredit": {
-        "artist": "DJ Stigge",
-        "kompositor": "Stig Lindbom",
-        "textforfattare": "Stig Lindbom",
+        "artist": "TORPA BOYS ",
+        "kompositor": "Stig Lindbom/ Rickard Ivarsson",
+        "textforfattare": "Stig Lindbom/ Rickard Ivarsson",
         "producent": "Stig Lindbom",
         "mixning": "Stig Lindbom",
         "mastering": "Stig Lindbom",
         "ar": "2026",
         "genre": "House"
       },
-      "datum": "2026-12-18T15:50:16.799Z",
-      "omslag": "omslag-the-last-to-leave-natten-ar-var.jpg",
+      "datum": "2026-12-18T17:16:58.314Z",
+      "omslag": "omslag-torpa-boys-remember-me.jpg",
       "niva": {
-        "lufs": -10.9,
+        "lufs": -11,
         "topp": -0.1
       }
     },
@@ -350,6 +350,31 @@
       "niva": {
         "lufs": -10.9,
         "topp": 0
+      }
+    },
+    {
+      "slappt": false,
+      "titel": "The Last To Leave (Natten är vår)",
+      "info": "We've got a night that'll make it all right (it's all right)",
+      "typ": "ENGLISH VERSION",
+      "spotify": "",
+      "fil": "the-last-to-leave-natten-ar-var-1ywp.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "DJ Stigge",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House"
+      },
+      "datum": "2026-12-18T15:50:16.799Z",
+      "omslag": "omslag-the-last-to-leave-natten-ar-var.jpg",
+      "niva": {
+        "lufs": -10.9,
+        "topp": -0.1
       }
     },
     {
