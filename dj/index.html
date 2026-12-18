@@ -344,6 +344,13 @@
     .kod-falt { color: var(--text); }
     .dela-pil { flex: none; }
     dialog { padding: 0; }
+    input[type=range] { padding: 0; border: 0; background: none; height: 20px; }
+    /* volymen på egen rad med ordentlig längd, knapparna under */
+    .spelar-val { flex-wrap: wrap; justify-content: center; gap: 10px 8px; margin-top: 12px; }
+    .volym { flex: 1 1 100%; margin: 0; gap: 10px; color: var(--text); }
+    .volym button { width: 34px; height: 34px; border: 1px solid var(--kant); border-radius: 50%; flex: none; }
+    .volym button:hover { border-color: var(--guld); }
+    .volym input { max-width: none; }
     .qr-ruta img { background: #fff; padding: 12px; box-shadow: 0 0 40px rgba(255,31,143,.45); }
     .qr-ruta small { color: var(--text); }
     .qr-ruta .mix-knapp { font-size: .85rem; padding: 10px 18px; text-decoration: none; color: var(--text); border-color: var(--guld); }
