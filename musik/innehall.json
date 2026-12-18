@@ -303,6 +303,31 @@
     },
     {
       "slappt": false,
+      "titel": "The Last To Leave (Natten är vår)",
+      "info": "We've got a night that'll make it all right (it's all right)",
+      "typ": "ENGLISH VERSION",
+      "spotify": "",
+      "fil": "the-last-to-leave-natten-ar-var-1ywp.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "DJ Stigge",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House"
+      },
+      "datum": "2026-12-18T15:50:16.799Z",
+      "omslag": "omslag-the-last-to-leave-natten-ar-var.jpg",
+      "niva": {
+        "lufs": -10.9,
+        "topp": -0.1
+      }
+    },
+    {
+      "slappt": false,
       "titel": "DJ Stigges - Natten är vår",
       "info": "Ja, natten är vår",
       "typ": "Radio ",
