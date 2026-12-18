@@ -796,6 +796,7 @@
 
     // --- Radion, låtlistan, nedladdning, delning, inlägg m.m. sköts av den gemensamma motorn (assets/sida.js) ---
     const utanArtist = t => String(t || "").trim().replace(/^dj\s*stigges?\s*[-–—:]?\s*/i, "");
+    window.goatcounter = { path: "/dj/" };   // besök på djstigge.se räknas som /dj/ i statistiken (annars blandas de med bandsidans förstasida)
     window.SIDA = {
       bas: BAS, dj: true, namn: "DJ Stigge", kortNamn: "DJ Stigge", radio: "DJ Stigge Radio", ls: "dj-",
       omslag: "../assets/dj/warhol-logo.jpg", farg: ["#9b3cff", "#ff1f8f", "#ff9be0"],
