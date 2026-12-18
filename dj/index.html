@@ -104,9 +104,9 @@
 
     /* Warhol-bandet */
     .warhol { --h: 220px; height: var(--h); overflow: hidden; border-block: 1px solid var(--kant); box-shadow: 0 0 40px rgba(255,31,143,.25); }
-    .warhol-inner { height: 100%; width: calc(var(--h) * 1600 / 642 * 3); background: url("../assets/dj/warhol-mosaik.jpg") left center / auto 100% repeat-x; animation: rulla 70s linear infinite; }
+    .warhol-inner { height: 100%; width: calc(var(--h) * 1600 / 642 * 12); background: url("../assets/dj/warhol-mosaik.jpg") left center / auto 100% repeat-x; animation: rulla 70s linear infinite; }
     @media (max-width: 760px) { .warhol { --h: 150px; } }
-    @keyframes rulla { to { transform: translateX(-33.333%); } }
+    @keyframes rulla { to { transform: translateX(-8.3333%); } }   /* en bildbredd av tolv – räcker även på riktigt breda skärmar */
 
     /* Tjänster */
     .kort-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
