@@ -429,6 +429,31 @@
     },
     {
       "slappt": false,
+      "titel": "TORPA BOYS - Remember Me ",
+      "info": "December mix 2",
+      "typ": "Demo",
+      "spotify": "",
+      "fil": "torpa-boys-remember-me-gw86.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "TORPA BOYS ",
+        "kompositor": "Stig Lindbom/ Rickard Ivarsson",
+        "textforfattare": "Stig Lindbom/ Rickard Ivarsson",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House"
+      },
+      "datum": "2026-12-18T17:26:14.538Z",
+      "omslag": "omslag-torpa-boys-remember-me.jpg",
+      "niva": {
+        "lufs": -10.9,
+        "topp": 0
+      }
+    },
+    {
+      "slappt": false,
       "titel": "Vilken härlig dag!",
       "info": "Reggaepop med strandkänsla.",
       "typ": "Demo Radio",
