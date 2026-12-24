@@ -354,7 +354,7 @@
     },
     {
       "slappt": false,
-      "titel": "Jag Försöker ...  ",
+      "titel": "Jag Försöker ...",
       "info": "Ett bra embryo att bygga vidare på. Grunden är stark: läggdags och klockan fyra, \"runt, runt, runt i mig\", den repiga skivan",
       "typ": "Demo",
       "spotify": "",
@@ -404,31 +404,6 @@
     },
     {
       "slappt": false,
-      "titel": "DJ Stigge - Villse bland miljoner",
-      "info": "Du fick nåt att vakna i mig",
-      "typ": "December mix 1",
-      "spotify": "",
-      "fil": "dj-stigge-villse-bland-miljoner-vgxc.mp3",
-      "ladda": true,
-      "kredit": {
-        "artist": "Dj Stigge",
-        "kompositor": "Stig Lindbom",
-        "textforfattare": "Stig Lindbom",
-        "producent": "Stig Lindbom",
-        "mixning": "Stig Lindbom",
-        "mastering": "Stig Lindbom",
-        "ar": "2026",
-        "genre": "House"
-      },
-      "datum": "2026-12-16T09:08:05.072Z",
-      "omslag": "omslag-dj-stigge-villse-bland-miljoner.jpg",
-      "niva": {
-        "lufs": -11.1,
-        "topp": 0
-      }
-    },
-    {
-      "slappt": false,
       "titel": "Remember Me 2.0",
       "info": "Remember Me fick en omgång till. Lite snabbare, lite rödare.",
       "typ": "Dance Mix",
@@ -449,31 +424,6 @@
       "omslag": "omslag-remember-me-2-0.jpg",
       "niva": {
         "lufs": -10.4,
-        "topp": -0.3
-      }
-    },
-    {
-      "slappt": false,
-      "titel": "Remember Me 2.0",
-      "info": "Remember Me fick en omgång till. Lite snabbare, lite rödare.",
-      "typ": "Club mix",
-      "spotify": "",
-      "fil": "remember-me-2-0-lflt.mp3",
-      "ladda": true,
-      "kredit": {
-        "artist": "TORPA BOYS ",
-        "kompositor": "Stig Lindbom/ Rickard Ivarsson",
-        "textforfattare": "Stig Lindbom/ Rickard Ivarsson",
-        "producent": "Stig Lindbom",
-        "mixning": "Stig Lindbom",
-        "mastering": "Stig Lindbom",
-        "ar": "2026",
-        "genre": "House"
-      },
-      "datum": "2026-12-18T17:26:14.538Z",
-      "omslag": "omslag-remember-me-2-0.jpg",
-      "niva": {
-        "lufs": -9.6,
         "topp": -0.3
       }
     },
