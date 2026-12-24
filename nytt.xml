@@ -6,6 +6,15 @@
 <description>Nya låtar och demos från De Evigt Unga å Vackra</description>
 <language>sv</language>
 <item>
+  <title>Ny demo: Jag Försöker ...  </title>
+  <description>Ny demo på Evigt Ung Radio: Jag Försöker ... . Ett bra embryo att bygga vidare på. Grunden är stark: läggdags och klockan fyra, &quot;runt, runt, runt i mig&quot;, den repiga skivan Lyssna och ladda ner på vår sida!</description>
+  <link>https://devigtunga.se/#radio</link>
+  <guid isPermaLink="false">demo-Jag Försöker ...  </guid>
+  <pubDate>Thu, 24 Dec 2026 20:00:46 GMT</pubDate>
+  <enclosure url="https://devigtunga.se/musik/omslag-jag-forsoker.jpg" type="image/jpeg" length="0"/>
+  <media:content url="https://devigtunga.se/musik/omslag-jag-forsoker.jpg" medium="image"/>
+</item>
+<item>
   <title>Ny demo: Remember Me 2.0</title>
   <description>Ny demo på Evigt Ung Radio: Remember Me 2.0. Remember Me fick en omgång till. Lite snabbare, lite rödare. Lyssna och ladda ner på vår sida!</description>
   <link>https://devigtunga.se/#radio</link>
@@ -173,15 +182,6 @@
   <link>https://open.spotify.com/track/1UPr39kDAQLmviaqteJwiJ</link>
   <guid isPermaLink="false">slappt-Tre brudar - Neon Mix</guid>
   <pubDate>Sat, 24 Oct 2026 10:33:53 GMT</pubDate>
-  <enclosure url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" type="image/jpeg" length="0"/>
-  <media:content url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" medium="image"/>
-</item>
-<item>
-  <title>Ute nu på Spotify: Tre Brudar</title>
-  <description>Tre Brudar är ute nu! Lyssna på Spotify – varje lyssning räknas.</description>
-  <link>https://open.spotify.com/track/4mvIeGEifgVTjG9Ghf9qIr</link>
-  <guid isPermaLink="false">slappt-Tre Brudar</guid>
-  <pubDate>Sat, 24 Oct 2026 10:31:22 GMT</pubDate>
   <enclosure url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" type="image/jpeg" length="0"/>
   <media:content url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" medium="image"/>
 </item>
