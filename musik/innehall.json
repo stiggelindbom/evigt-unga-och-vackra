@@ -303,31 +303,6 @@
     },
     {
       "slappt": false,
-      "titel": "Jag Försöker ...  ",
-      "info": "Ett bra embryo att bygga vidare på. Grunden är stark: läggdags och klockan fyra, \"runt, runt, runt i mig\", den repiga skivan",
-      "typ": "Demo",
-      "spotify": "",
-      "fil": "jag-forsoker-u8te.mp3",
-      "ladda": true,
-      "kredit": {
-        "artist": "De Evigt Unga å Vackra",
-        "kompositor": "Stig Lindbom",
-        "textforfattare": "Stig Lindbom",
-        "producent": "Stig Lindbom",
-        "mixning": "Stig Lindbom",
-        "mastering": "Stig Lindbom",
-        "ar": "2026",
-        "genre": "Reggae swing"
-      },
-      "datum": "2026-12-24T20:00:46.725Z",
-      "omslag": "omslag-jag-forsoker.jpg",
-      "niva": {
-        "lufs": -11.5,
-        "topp": -0.3
-      }
-    },
-    {
-      "slappt": false,
       "titel": "DJ Stigges - Natten är vår",
       "info": "Ja, natten är vår",
       "typ": "Radio ",
@@ -375,6 +350,31 @@
       "niva": {
         "lufs": -10.9,
         "topp": -0.1
+      }
+    },
+    {
+      "slappt": false,
+      "titel": "Jag Försöker ...  ",
+      "info": "Ett bra embryo att bygga vidare på. Grunden är stark: läggdags och klockan fyra, \"runt, runt, runt i mig\", den repiga skivan",
+      "typ": "Demo",
+      "spotify": "",
+      "fil": "jag-forsoker-u8te.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "De Evigt Unga å Vackra",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "Reggae swing"
+      },
+      "datum": "2026-12-24T20:00:46.725Z",
+      "omslag": "omslag-jag-forsoker.jpg",
+      "niva": {
+        "lufs": -11.5,
+        "topp": -0.3
       }
     },
     {
