@@ -6,22 +6,13 @@
 <description>Nya låtar och demos från De Evigt Unga å Vackra</description>
 <language>sv</language>
 <item>
-  <title>Ny demo: Jag Försöker ...  </title>
-  <description>Ny demo på Evigt Ung Radio: Jag Försöker ... . Ett bra embryo att bygga vidare på. Grunden är stark: läggdags och klockan fyra, &quot;runt, runt, runt i mig&quot;, den repiga skivan Lyssna och ladda ner på vår sida!</description>
+  <title>Ny demo: Jag Försöker ...</title>
+  <description>Ny demo på Evigt Ung Radio: Jag Försöker .... Ett bra embryo att bygga vidare på. Grunden är stark: läggdags och klockan fyra, &quot;runt, runt, runt i mig&quot;, den repiga skivan Lyssna och ladda ner på vår sida!</description>
   <link>https://devigtunga.se/#radio</link>
-  <guid isPermaLink="false">demo-Jag Försöker ...  </guid>
+  <guid isPermaLink="false">demo-Jag Försöker ...</guid>
   <pubDate>Thu, 24 Dec 2026 20:00:46 GMT</pubDate>
   <enclosure url="https://devigtunga.se/musik/omslag-jag-forsoker.jpg" type="image/jpeg" length="0"/>
   <media:content url="https://devigtunga.se/musik/omslag-jag-forsoker.jpg" medium="image"/>
-</item>
-<item>
-  <title>Ny demo: Remember Me 2.0</title>
-  <description>Ny demo på Evigt Ung Radio: Remember Me 2.0. Remember Me fick en omgång till. Lite snabbare, lite rödare. Lyssna och ladda ner på vår sida!</description>
-  <link>https://devigtunga.se/#radio</link>
-  <guid isPermaLink="false">demo-Remember Me 2.0</guid>
-  <pubDate>Fri, 18 Dec 2026 17:26:14 GMT</pubDate>
-  <enclosure url="https://devigtunga.se/musik/omslag-remember-me-2-0.jpg" type="image/jpeg" length="0"/>
-  <media:content url="https://devigtunga.se/musik/omslag-remember-me-2-0.jpg" medium="image"/>
 </item>
 <item>
   <title>Ny demo: Remember Me 2.0</title>
@@ -47,15 +38,6 @@
   <link>https://devigtunga.se/#radio</link>
   <guid isPermaLink="false">demo-DJ Stigge - Villse bland miljoner</guid>
   <pubDate>Wed, 16 Dec 2026 09:12:48 GMT</pubDate>
-  <enclosure url="https://devigtunga.se/musik/omslag-dj-stigge-villse-bland-miljoner.jpg" type="image/jpeg" length="0"/>
-  <media:content url="https://devigtunga.se/musik/omslag-dj-stigge-villse-bland-miljoner.jpg" medium="image"/>
-</item>
-<item>
-  <title>Ny demo: DJ Stigge - Villse bland miljoner</title>
-  <description>Ny demo på Evigt Ung Radio: DJ Stigge - Villse bland miljoner. Du fick nåt att vakna i mig Lyssna och ladda ner på vår sida!</description>
-  <link>https://devigtunga.se/#radio</link>
-  <guid isPermaLink="false">demo-DJ Stigge - Villse bland miljoner</guid>
-  <pubDate>Wed, 16 Dec 2026 09:08:05 GMT</pubDate>
   <enclosure url="https://devigtunga.se/musik/omslag-dj-stigge-villse-bland-miljoner.jpg" type="image/jpeg" length="0"/>
   <media:content url="https://devigtunga.se/musik/omslag-dj-stigge-villse-bland-miljoner.jpg" medium="image"/>
 </item>
@@ -184,6 +166,24 @@
   <pubDate>Sat, 24 Oct 2026 10:33:53 GMT</pubDate>
   <enclosure url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" type="image/jpeg" length="0"/>
   <media:content url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" medium="image"/>
+</item>
+<item>
+  <title>Ute nu på Spotify: Tre Brudar</title>
+  <description>Tre Brudar är ute nu! Lyssna på Spotify – varje lyssning räknas.</description>
+  <link>https://open.spotify.com/track/4mvIeGEifgVTjG9Ghf9qIr</link>
+  <guid isPermaLink="false">slappt-Tre Brudar</guid>
+  <pubDate>Sat, 24 Oct 2026 10:31:22 GMT</pubDate>
+  <enclosure url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" type="image/jpeg" length="0"/>
+  <media:content url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" medium="image"/>
+</item>
+<item>
+  <title>Ute nu på Spotify: Hon har</title>
+  <description>Hon har är ute nu! Lyssna på Spotify – varje lyssning räknas.</description>
+  <link>https://open.spotify.com/track/3lffx3nzRfxB2YNR1Qlsvx</link>
+  <guid isPermaLink="false">slappt-Hon har</guid>
+  <pubDate>Sat, 24 Oct 2026 10:20:07 GMT</pubDate>
+  <enclosure url="https://devigtunga.se/musik/omslag-hon-har.jpg" type="image/jpeg" length="0"/>
+  <media:content url="https://devigtunga.se/musik/omslag-hon-har.jpg" medium="image"/>
 </item>
 </channel>
 </rss>
