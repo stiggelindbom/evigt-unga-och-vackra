@@ -303,6 +303,31 @@
     },
     {
       "slappt": false,
+      "titel": "Jag Försöker ...  ",
+      "info": "Ett bra embryo att bygga vidare på. Grunden är stark: läggdags och klockan fyra, \"runt, runt, runt i mig\", den repiga skivan",
+      "typ": "Demo",
+      "spotify": "",
+      "fil": "jag-forsoker-u8te.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "De Evigt Unga å Vackra",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "Reggae swing"
+      },
+      "datum": "2026-12-24T20:00:46.725Z",
+      "omslag": "omslag-jag-forsoker.jpg",
+      "niva": {
+        "lufs": -11.5,
+        "topp": -0.3
+      }
+    },
+    {
+      "slappt": false,
       "titel": "DJ Stigges - Natten är vår",
       "info": "Ja, natten är vår",
       "typ": "Radio ",
@@ -981,6 +1006,25 @@
       "skickad": "2026-12-21T18:01:39.804Z"
     },
     {
+      "id": "2026-12-20-sondag-och-fem-dagar-kvar-den-har-refran-ur74",
+      "datum": "2026-12-20T18:00:00.000Z",
+      "text": "Söndag och fem dagar kvar. Den här refrängen fastnar, jag varnar er.\n\nSka ni ha fest i vinter? Boka DJ Stigge på djstigge.se\n\n#DJStigge #NattenÄrVår",
+      "artist": "DJ Stigge",
+      "lank": "https://djstigge.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "aiRealistisk": true,
+      "media": "inlagg/2026-12-20-sondag-och-fem-dagar-kvar-den-har-refran-ur74.mp4",
+      "mime": "video/mp4",
+      "storlek": 21975692,
+      "format": "staende",
+      "planerad": "2026-12-20T18:00:00.000Z",
+      "skickad": "2026-12-20T18:01:27.821Z"
+    },
+    {
       "id": "2026-12-19-det-borjar-lugnt-sen-hander-det-grejer-sl3l",
       "datum": "2026-12-19T18:00:00.000Z",
       "text": "Det börjar lugnt. Sen händer det grejer.\n\nNatten är vår, 25 december. Hela videon ligger redan på djstigge.se för den som inte kan vänta.\nPre-save: https://share.amuse.io/track/dj-stigge-natten-ar-var\n\n#DJStigge #NattenÄrVår",
@@ -1073,25 +1117,6 @@
       "media": "inlagg/2026-10-25-ah-vilken-harlig-dag-de-evigt-unga-a-vac-g0yn.mp4",
       "mime": "video/mp4",
       "storlek": 17216854
-    },
-    {
-      "id": "2026-12-20-sondag-och-fem-dagar-kvar-den-har-refran-ur74",
-      "datum": "2026-12-20T18:00:00.000Z",
-      "text": "Söndag och fem dagar kvar. Den här refrängen fastnar, jag varnar er.\n\nSka ni ha fest i vinter? Boka DJ Stigge på djstigge.se\n\n#DJStigge #NattenÄrVår",
-      "artist": "DJ Stigge",
-      "lank": "https://djstigge.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "aiRealistisk": true,
-      "media": "inlagg/2026-12-20-sondag-och-fem-dagar-kvar-den-har-refran-ur74.mp4",
-      "mime": "video/mp4",
-      "storlek": 21975692,
-      "format": "staende",
-      "planerad": "2026-12-20T18:00:00.000Z",
-      "skickad": "2026-12-20T18:01:27.821Z"
     }
   ],
   "artister": [
