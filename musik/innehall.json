@@ -1067,6 +1067,24 @@
       "media": "inlagg/2026-10-25-ah-vilken-harlig-dag-de-evigt-unga-a-vac-g0yn.mp4",
       "mime": "video/mp4",
       "storlek": 17216854
+    },
+    {
+      "id": "2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-mt35",
+      "datum": "2026-12-29T18:00:00.000Z",
+      "text": "Juldagen i Parkhallen, Tranås. Vilken kväll! Tack alla som kom och dansade, och tack Johan för att vi fick uppdraget. Ljud, ljus och LED från AIM Event.\nBoka: djstigge.se",
+      "artist": "DJ Stigge",
+      "lank": "https://djstigge.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "media": "inlagg/2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-mt35.mp4",
+      "mime": "video/mp4",
+      "storlek": 33887113,
+      "format": "staende",
+      "planerad": "2026-12-29T18:00:00.000Z",
+      "vantar": true
     }
   ],
   "artister": [
