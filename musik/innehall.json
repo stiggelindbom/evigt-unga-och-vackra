@@ -1085,6 +1085,23 @@
       "format": "staende",
       "planerad": "2026-12-29T18:00:00.000Z",
       "vantar": true
+    },
+    {
+      "id": "2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-nmoe",
+      "datum": "2026-12-29T18:00:00.000Z",
+      "text": "Juldagen i Parkhallen, Tranås. Vilken kväll! Tack alla som kom och dansade, och tack Johan för att vi fick uppdraget. Ljud, ljus och LED från AIM Event.\nBoka: djstigge.se",
+      "artist": "DJ Stigge",
+      "lank": "https://djstigge.se",
+      "typ": "video",
+      "kanaler": [
+        "youtube"
+      ],
+      "media": "inlagg/2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-nmoe.mp4",
+      "mime": "video/mp4",
+      "storlek": 35356076,
+      "format": "liggande",
+      "planerad": "2026-12-29T18:00:00.000Z",
+      "vantar": true
     }
   ],
   "artister": [
