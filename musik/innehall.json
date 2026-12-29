@@ -303,6 +303,31 @@
     },
     {
       "slappt": false,
+      "titel": "Tio centimeter ifrån dig",
+      "info": "Tio centimeter vägg. En hel värld av längtan.",
+      "typ": "Demo",
+      "spotify": "",
+      "fil": "tio-centimeter-ifran-dig-etps.mp3",
+      "ladda": true,
+      "kredit": {
+        "artist": "Dj stigge",
+        "kompositor": "Stig Lindbom",
+        "textforfattare": "Stig Lindbom",
+        "producent": "Stig Lindbom",
+        "mixning": "Stig Lindbom",
+        "mastering": "Stig Lindbom",
+        "ar": "2026",
+        "genre": "House"
+      },
+      "datum": "2026-12-29T14:09:45.193Z",
+      "omslag": "omslag-tio-centimeter-ifran-dig.jpg",
+      "niva": {
+        "lufs": -10.5,
+        "topp": 0
+      }
+    },
+    {
+      "slappt": false,
       "titel": "DJ Stigges - Natten är vår",
       "info": "Ja, natten är vår",
       "typ": "Radio ",
@@ -860,6 +885,41 @@
   ],
   "inlagg": [
     {
+      "id": "2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-mt35",
+      "datum": "2026-12-29T18:00:00.000Z",
+      "text": "Juldagen i Parkhallen, Tranås. Vilken kväll! Tack alla som kom och dansade, och tack Johan för att vi fick uppdraget. Ljud, ljus och LED från AIM Event.\nBoka: djstigge.se",
+      "artist": "DJ Stigge",
+      "lank": "https://djstigge.se",
+      "typ": "video",
+      "kanaler": [
+        "facebook",
+        "instagram"
+      ],
+      "media": "inlagg/2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-mt35.mp4",
+      "mime": "video/mp4",
+      "storlek": 33887113,
+      "format": "staende",
+      "planerad": "2026-12-29T18:00:00.000Z",
+      "vantar": true
+    },
+    {
+      "id": "2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-nmoe",
+      "datum": "2026-12-29T18:00:00.000Z",
+      "text": "Juldagen i Parkhallen, Tranås. Vilken kväll! Tack alla som kom och dansade, och tack Johan för att vi fick uppdraget. Ljud, ljus och LED från AIM Event.\nBoka: djstigge.se",
+      "artist": "DJ Stigge",
+      "lank": "https://djstigge.se",
+      "typ": "video",
+      "kanaler": [
+        "youtube"
+      ],
+      "media": "inlagg/2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-nmoe.mp4",
+      "mime": "video/mp4",
+      "storlek": 35356076,
+      "format": "liggande",
+      "planerad": "2026-12-29T18:00:00.000Z",
+      "vantar": true
+    },
+    {
       "id": "2026-12-25-nu-ar-den-ute-natten-ar-var-finns-pa-spo-ty1e",
       "datum": "2026-12-25T08:00:00.000Z",
       "text": "Nu är den ute! Natten är vår finns på Spotify, Apple Music och alla andra ställen. Spela den högt.\n\nLyssna här: https://share.amuse.io/track/dj-stigge-natten-ar-var\nHela videon och bokningar: djstigge.se\n\n#DJStigge #NattenÄrVår #DeEvigtUngaÅVackra",
@@ -1067,41 +1127,6 @@
       "media": "inlagg/2026-10-25-ah-vilken-harlig-dag-de-evigt-unga-a-vac-g0yn.mp4",
       "mime": "video/mp4",
       "storlek": 17216854
-    },
-    {
-      "id": "2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-mt35",
-      "datum": "2026-12-29T18:00:00.000Z",
-      "text": "Juldagen i Parkhallen, Tranås. Vilken kväll! Tack alla som kom och dansade, och tack Johan för att vi fick uppdraget. Ljud, ljus och LED från AIM Event.\nBoka: djstigge.se",
-      "artist": "DJ Stigge",
-      "lank": "https://djstigge.se",
-      "typ": "video",
-      "kanaler": [
-        "facebook",
-        "instagram"
-      ],
-      "media": "inlagg/2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-mt35.mp4",
-      "mime": "video/mp4",
-      "storlek": 33887113,
-      "format": "staende",
-      "planerad": "2026-12-29T18:00:00.000Z",
-      "vantar": true
-    },
-    {
-      "id": "2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-nmoe",
-      "datum": "2026-12-29T18:00:00.000Z",
-      "text": "Juldagen i Parkhallen, Tranås. Vilken kväll! Tack alla som kom och dansade, och tack Johan för att vi fick uppdraget. Ljud, ljus och LED från AIM Event.\nBoka: djstigge.se",
-      "artist": "DJ Stigge",
-      "lank": "https://djstigge.se",
-      "typ": "video",
-      "kanaler": [
-        "youtube"
-      ],
-      "media": "inlagg/2026-12-29-juldagen-i-parkhallen-tranas-vilken-kval-nmoe.mp4",
-      "mime": "video/mp4",
-      "storlek": 35356076,
-      "format": "liggande",
-      "planerad": "2026-12-29T18:00:00.000Z",
-      "vantar": true
     }
   ],
   "artister": [
