@@ -6,6 +6,15 @@
 <description>Nya låtar och demos från De Evigt Unga å Vackra</description>
 <language>sv</language>
 <item>
+  <title>Ny demo: Tio centimeter ifrån dig</title>
+  <description>Ny demo på Evigt Ung Radio: Tio centimeter ifrån dig. Tio centimeter vägg. En hel värld av längtan. Lyssna och ladda ner på vår sida!</description>
+  <link>https://devigtunga.se/#radio</link>
+  <guid isPermaLink="false">demo-Tio centimeter ifrån dig</guid>
+  <pubDate>Tue, 29 Dec 2026 14:09:45 GMT</pubDate>
+  <enclosure url="https://devigtunga.se/musik/omslag-tio-centimeter-ifran-dig.jpg" type="image/jpeg" length="0"/>
+  <media:content url="https://devigtunga.se/musik/omslag-tio-centimeter-ifran-dig.jpg" medium="image"/>
+</item>
+<item>
   <title>Ny demo: Jag Försöker ...</title>
   <description>Ny demo på Evigt Ung Radio: Jag Försöker .... Ett bra embryo att bygga vidare på. Grunden är stark: läggdags och klockan fyra, &quot;runt, runt, runt i mig&quot;, den repiga skivan Lyssna och ladda ner på vår sida!</description>
   <link>https://devigtunga.se/#radio</link>
@@ -175,15 +184,6 @@
   <pubDate>Sat, 24 Oct 2026 10:31:22 GMT</pubDate>
   <enclosure url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" type="image/jpeg" length="0"/>
   <media:content url="https://devigtunga.se/musik/omslag-tre-brudar.jpg" medium="image"/>
-</item>
-<item>
-  <title>Ute nu på Spotify: Hon har</title>
-  <description>Hon har är ute nu! Lyssna på Spotify – varje lyssning räknas.</description>
-  <link>https://open.spotify.com/track/3lffx3nzRfxB2YNR1Qlsvx</link>
-  <guid isPermaLink="false">slappt-Hon har</guid>
-  <pubDate>Sat, 24 Oct 2026 10:20:07 GMT</pubDate>
-  <enclosure url="https://devigtunga.se/musik/omslag-hon-har.jpg" type="image/jpeg" length="0"/>
-  <media:content url="https://devigtunga.se/musik/omslag-hon-har.jpg" medium="image"/>
 </item>
 </channel>
 </rss>
