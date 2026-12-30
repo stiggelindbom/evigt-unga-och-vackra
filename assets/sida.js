@@ -625,6 +625,8 @@
     // iPhone/iPad: Web Audio följer ljudlös-knappen. Be Safari behandla sidan som musik (iOS 16.4+);
     // på äldre iOS kopplas analysatorn bort så att ljudet alltid hörs.
     const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    // Safari på Mac: ljud som går genom Web Audio kan inte skickas med AirPlay – spela direkt där också
+    const SAFARI = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
     const forstarkning = new Map();
     function sattVolym(el, v, sek) {
       const g = forstarkning.get(el); if (!g) return;
@@ -681,7 +683,7 @@
       if (navigator.audioSession) { try { navigator.audioSession.type = "playback"; } catch {} }
       // iPhone/iPad: spela utan Web Audio. Annars tystnar musiken när skärmen låses eller man byter app,
       // och volymen följer ljudlös-knappen. Spektrumet visar då en animation i stället.
-      if (IOS) return;
+      if (IOS || SAFARI) return;
       if (!ac) {
         try {
           ac = new (window.AudioContext || window.webkitAudioContext)();
