@@ -668,12 +668,12 @@
         if (++matTick % 20 === 0) try { localStorage.setItem(C.ls + "hitnet-niva", hitnetNiva.toFixed(1)); } catch {}
       } else if (!station && lyft && egenMatare && nu >= 0 && !arSpotify() && !ljud.paused) {
         const db = rmsDb(egenMatare); if (db < -45) return;   // tyst parti: rör inte nivån
-        egenSnitt = egenSnitt == null ? db : egenSnitt * 0.8 + db * 0.2;
+        egenSnitt = egenSnitt == null ? db : egenSnitt * 0.95 + db * 0.05;
         const fel = (hitnetNiva ?? STANDARDNIVA) - egenSnitt;
-        if (Math.abs(fel) < 0.75) return;
-        const steg = Math.max(-1, Math.min(1, fel * 0.2));
-        const ny = Math.max(0.5, Math.min(4, lyft.gain.value * Math.pow(10, steg / 20)));
-        lyft.gain.setTargetAtTime(ny, ac.currentTime, 0.4); egenSnitt += steg;
+        if (Math.abs(fel) < 1.5) return;
+        const steg = Math.max(-0.3, Math.min(0.3, fel * 0.1));
+        const ny = Math.max(0.5, Math.min(1.4, lyft.gain.value * Math.pow(10, steg / 20)));
+        lyft.gain.setTargetAtTime(ny, ac.currentTime, 1.5); egenSnitt += steg;
       }
     }, 500);
     function startaAnalys() {
@@ -686,14 +686,13 @@
         try {
           ac = new (window.AudioContext || window.webkitAudioContext)();
           analys = ac.createAnalyser(); analys.fftSize = 512; analys.smoothingTimeConstant = 0.78;
-          // Kompressor: jämnar ut nivån så att alla låtar låter ungefär lika starka, sedan en begränsare mot spik
-          const komp = ac.createDynamicsCompressor();
-          komp.threshold.value = -26; komp.knee.value = 12; komp.ratio.value = 4; komp.attack.value = 0.006; komp.release.value = 0.3;
-          lyft = ac.createGain(); lyft.gain.value = 1.6;   // ca +4 dB tillbaka; justeras sedan mot HitNets nivå
+          // Ingen kompressor: låtarna spelas som de är mastrade. Bara en långsam nivåjustering mot HitNet
+          // och en begränsare som skydd mot klippning om en svag låt lyfts.
+          lyft = ac.createGain(); lyft.gain.value = 1;
           egenMatare = ac.createAnalyser(); egenMatare.fftSize = 2048; lyft.connect(egenMatare);
           const begr = ac.createDynamicsCompressor();
-          begr.threshold.value = -1.5; begr.knee.value = 0; begr.ratio.value = 20; begr.attack.value = 0.001; begr.release.value = 0.1;
-          komp.connect(lyft); lyft.connect(begr); begr.connect(analys);
+          begr.threshold.value = -1; begr.knee.value = 0; begr.ratio.value = 20; begr.attack.value = 0.001; begr.release.value = 0.1;
+          const komp = lyft; lyft.connect(begr); begr.connect(analys);
           for (const el of spelareEl) {   // varje spelare får en egen volym (för mixen)
             const g = ac.createGain(); ac.createMediaElementSource(el).connect(g); g.connect(komp); forstarkning.set(el, g);
           }
